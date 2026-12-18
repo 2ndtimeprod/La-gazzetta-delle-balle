@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { closeWriting, submitBluff } from '../../lib/api';
-import { needed, roles, type RoundProps } from '../../lib/round';
+import { CATEGORIE, everyone, needed, roles, type RoundProps } from '../../lib/round';
 import { useAct } from '../../lib/useAct';
 import { useCountdown } from '../../lib/useCountdown';
 import { vibrate } from '../../lib/drum';
@@ -36,6 +36,11 @@ export default function Writing({ session, state, refresh }: RoundProps) {
   const holes = r.holes ?? 1;
   const [parts, setParts] = useState<string[]>(() => r.my_bluff ?? Array(holes).fill(''));
   const closed = useRef(false);
+  const flagged = !!r.my_flagged;
+  const cat = r.category ? (CATEGORIE[r.category] ?? r.category) : null;
+
+  // il narratore ha segnalato la balla come troppo simile: una vibrazione per farsene accorgere
+  useEffect(() => { if (flagged) vibrate([20, 60, 20]); }, [flagged]);
 
   // Allo scadere chiunque chiude la scrittura (il server accetta solo dopo la scadenza).
   useEffect(() => {
@@ -46,13 +51,13 @@ export default function Writing({ session, state, refresh }: RoundProps) {
   const same = sent && r.my_bluff!.every((x, i) => x === parts[i].trim());
   const ready = parts.every((p) => p.trim().length > 0);
   // senza cronometro si aspettano tutti, anche chi risulta offline (telefono bloccato mentre pensa)
-  const total = r.deadline_at ? needed(state) : state.players.filter((p) => p.id !== r.narrator_id).length;
+  const total = r.deadline_at ? needed(state) : everyone(state);
 
   return (
     <main className="page">
       <RoundHeader state={state} />
       {(() => {
-        const title = isNarrator ? 'La verità, solo per te' : sent ? 'Balla in pagina' : 'Scrivi la tua balla';
+        const title = isNarrator ? 'La verità, solo per te' : flagged ? 'Cambia la tua balla' : sent ? 'Balla in pagina' : 'Scrivi la tua balla';
         return r.deadline_at
           ? <div className={`timer${left <= 10 ? ' low' : ''}`}><Ring left={left} total={r.write_secs ?? 60} /><h1 className="head sm">{title}</h1></div>
           : <div className="stack"><h1 className="head sm">{title}</h1><p className="label">Senza cronometro: si va avanti quando hanno scritto tutti</p></div>;
@@ -66,7 +71,10 @@ export default function Writing({ session, state, refresh }: RoundProps) {
         </>
       ) : (
         <>
-          <div className="news" data-label="Notizia vera, censurata"><Sentence frase={r.frase!} parts={sent && same ? r.my_bluff! : undefined} censor={r.custom} /></div>
+          <div className="news" data-label={`Notizia vera, censurata${cat ? ' · ' + cat : ''}`}><Sentence frase={r.frase!} parts={sent && same ? r.my_bluff! : undefined} censor={r.custom} /></div>
+          {flagged && (
+            <p className="flag-note" role="alert"><b>Il narratore ti chiede di cambiarla:</b> la tua balla somiglia troppo a un'altra risposta. Finché non la cambi non è consegnata.</p>
+          )}
           {parts.map((v, i) => (
             <div className="field" key={i}>
               <label className="label" htmlFor={`b${i}`}>{holes > 1 ? `Censura ${i + 1}` : 'La tua balla'}</label>
@@ -87,7 +95,7 @@ export default function Writing({ session, state, refresh }: RoundProps) {
         {!isNarrator && (
           <button className={`btn primary${busy ? ' busy' : ''}`} disabled={busy || !ready || same}
             onClick={() => run(async () => { await submitBluff(session, parts); vibrate(12); })}>
-            {sent ? (same ? 'Consegnata: puoi ancora cambiarla' : 'Correggi la balla') : 'Manda in stampa'}
+            {flagged ? (same ? 'Cambiala prima di rimandarla' : 'Manda la nuova balla') : sent ? (same ? 'Consegnata: puoi ancora cambiarla' : 'Correggi la balla') : 'Manda in stampa'}
           </button>
         )}
         {canAdvance && <button className="btn small" disabled={busy} onClick={() => run(() => closeWriting(session))}>Chiudi la scrittura ora</button>}

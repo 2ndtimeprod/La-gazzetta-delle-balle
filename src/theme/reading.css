@@ -19,3 +19,10 @@
 .read-card .sub.bad { color: var(--accent); }
 .live-edit { display: flex; flex-direction: column; gap: 8px; padding: 12px 0; border-bottom: 1px solid var(--rule-soft); }
 .live-wait { margin: 0; padding: 12px 0; border-bottom: 1px dashed var(--rule-soft); font-style: italic; color: var(--muted); }
+.flag-btn { display: inline-block; margin-top: 8px; padding: 6px 10px; border: 1px solid var(--edge); border-radius: 999px; background: var(--field); color: var(--ink);
+  font: var(--meta-w) 10px/1.2 var(--f-meta); letter-spacing: 1px; text-transform: uppercase; cursor: pointer; }
+.flag-btn:disabled { opacity: .5; cursor: default; }
+.read-card.flagged .flag-btn { border-color: var(--accent); color: var(--accent); }
+.read-card.flagged .sentence { opacity: .55; }
+.flag-note { margin: 0; padding: 12px 14px; border-left: 3px solid var(--accent); background: var(--tile); font-size: 15px; line-height: 1.4; }
+.flag-note b { color: var(--accent); }

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { advance, castVote } from '../../lib/api';
-import { needed, roles, type RoundProps } from '../../lib/round';
+import { everyone, roles, type RoundProps } from '../../lib/round';
 import { useAct } from '../../lib/useAct';
 import { vibrate } from '../../lib/drum';
 import RoundHeader from '../../components/RoundHeader';
@@ -38,7 +38,7 @@ export default function Voting({ session, state, refresh }: RoundProps) {
         ))}
       </div>
       <div className="actions">
-        {(isNarrator || voted) && <Waiting>Hanno votato {r.voted?.length ?? 0} di {needed(state)}</Waiting>}
+        {(isNarrator || voted) && <Waiting>Hanno votato {r.voted?.length ?? 0} di {everyone(state)}</Waiting>}
         {canVote && (
           <button className={`btn primary${busy ? ' busy' : ''}`} disabled={busy || pick == null}
             onClick={() => run(async () => { await castVote(session, pick!); vibrate([10, 40, 10]); })}>
