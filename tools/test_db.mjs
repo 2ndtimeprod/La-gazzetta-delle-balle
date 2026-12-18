@@ -210,7 +210,8 @@ ok(await fails_with('unauthorized', 'heartbeat', C, a.player_id, b.secret), 'hea
   await hb(ps, ps[0]);
   ok((await gs(ps, ps[2])).players.find(p => p.id === ps[0].player_id).connected === true, 'presenza: rientro con battito');
 
-  // Scrittura: un presente sparisce, gli altri rispondono e si passa avanti
+  // Scrittura (cronometro acceso): un presente sparisce, gli altri rispondono e si passa avanti
+  await act(ps, 'update_settings', ps[1], JSON.stringify({ timer: true }));
   const sp = await act(ps, 'spin', ps[1]); if (sp.face === 'Jolly') await act(ps, 'pick_category', ps[1], 'Science'); await act(ps, 'start_writing', ps[1]);
   const holes = (await gs(ps, ps[1])).round.holes;
   await stale(ps[3]); await hb(ps, ps[2]);
@@ -395,6 +396,47 @@ ok((await db.query(`select count(*) c from public.facts where private.fact_ok(st
   const s = await gs(ps, ps.find((p) => p !== nar));
   ok(s.round.drum_face && s.round.drum_at, 'tamburo: gli altri ricevono la faccia estratta');
   ok(!JSON.stringify(s).includes('fact_id'), 'tamburo: nessun fatto trapela');
+}
+
+// --- Segnalazione del narratore e voto senza chiusura per inattività (migration 0020)
+{ const ps = await mkRoom(['H', 'A', 'B', 'C']); for (const p of ps) await hb(ps, p);
+  ok((await gs(ps, ps[1])).room.settings.timer === false, 'stanza nuova: cronometro spento di default');
+  await act(ps, 'start_game', ps[0]);
+  const nar = ps[0], [x, y, z] = ps.slice(1);
+  const sp = await act(ps, 'spin', nar); if (sp.face === 'Jolly') await act(ps, 'pick_category', nar, 'Science'); await act(ps, 'start_writing', nar);
+  const h = (await gs(ps, nar)).round.holes;
+  const mk = (t) => Array.from({ length: h }, (_, i) => `${t} ${i}`);
+  await act(ps, 'submit_bluff', x, mk('Alfa')); await act(ps, 'submit_bluff', y, mk('Beta'));
+  ok(await fails_with('not_narrator', 'flag_bluff', ps[0].code, y.player_id, y.secret, x.player_id, true), 'segnalazione: solo il narratore');
+  await act(ps, 'flag_bluff', nar, x.player_id, true);
+  { const sx = await gs(ps, x), sy = await gs(ps, y), sn = await gs(ps, nar);
+    ok(sx.round.my_flagged === true && sy.round.my_flagged === false, 'segnalazione: arriva solo a chi è segnalato');
+    ok(sn.round.live.find((b) => b.player_id === x.player_id).flagged === true && sn.round.bluff_count === 1, 'segnalazione: il narratore la vede, la balla non conta come consegnata');
+    ok(!JSON.stringify(sx).includes(JSON.stringify(sn.round.truth)), 'segnalazione: nessun indizio sulla vera'); }
+  await act(ps, 'submit_bluff', z, mk('Gamma'));
+  ok((await gs(ps, nar)).round.phase === 'writing', 'segnalazione: si aspetta che la balla segnalata venga riscritta');
+  await act(ps, 'submit_bluff', x, mk('Delta'));
+  { const sn = await gs(ps, nar);
+    ok(sn.round.phase === 'reading' && sn.round.options.length === 4, 'balla riscritta: segnalazione tolta, si passa alla lettura'); }
+  await act(ps, 'advance', nar);
+  const opts = (await gs(ps, x)).round.options; const tr = (await db.query(`select id from public.round_options where is_true and round_id=(select id from public.rounds where room_code=$1)`, [ps[0].code])).rows[0].id;
+  await stale(z); await hb(ps, nar);
+  await act(ps, 'cast_vote', x, Number(tr)); await act(ps, 'cast_vote', y, Number(tr)); await hb(ps, nar);
+  ok((await gs(ps, nar)).round.phase === 'voting', 'voto: chi è inattivo non fa chiudere le votazioni');
+  await act(ps, 'cast_vote', z, Number(tr));
+  ok((await gs(ps, nar)).round.phase === 'reveal' && opts.length === 4, 'voto: chiude quando hanno votato tutti');
+}
+// Segnalazione mai tolta: alla chiusura manuale la balla segnalata non diventa una card
+{ const ps = await mkRoom(['H', 'A', 'B']); for (const p of ps) await hb(ps, p);
+  await act(ps, 'start_game', ps[0]);
+  const sp = await act(ps, 'spin', ps[0]); if (sp.face === 'Jolly') await act(ps, 'pick_category', ps[0], 'Science'); await act(ps, 'start_writing', ps[0]);
+  const h = (await gs(ps, ps[0])).round.holes;
+  await act(ps, 'submit_bluff', ps[1], Array.from({ length: h }, (_, i) => `Alfa ${i}`));
+  await act(ps, 'flag_bluff', ps[0], ps[1].player_id, true);
+  await act(ps, 'submit_bluff', ps[2], Array.from({ length: h }, (_, i) => `Beta ${i}`));
+  ok((await gs(ps, ps[0])).round.phase === 'writing', 'segnalazione: chi è segnalato non chiude la scrittura');
+  await act(ps, 'flag_bluff', ps[0], ps[1].player_id, false);
+  ok((await gs(ps, ps[0])).round.phase === 'reading', 'segnalazione tolta all\'ultima balla: si passa alla lettura');
 }
 
 // --- Archivio completo (supabase/seed/facts_all.sql): carico, riesecuzione e filtro per categoria

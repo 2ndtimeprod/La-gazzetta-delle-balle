@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { editBluff, type LiveBluff } from '../../lib/api';
+import { editBluff, flagBluff, type LiveBluff } from '../../lib/api';
 import { nameOf, type RoundProps } from '../../lib/round';
 import { useAct } from '../../lib/useAct';
 import { vibrate } from '../../lib/drum';
@@ -9,6 +9,8 @@ import Pen from '../../components/PenIcon';
 
 // Solo il narratore, durante la scrittura: ogni balla appare appena consegnata e si può già correggere.
 // Se l'autore la riscrive, la correzione si perde e la balla è segnata come cambiata.
+// "Troppo simile" avvisa in privato l'autore (senza dire se somiglia alla vera o a un'altra balla):
+// finché non la riscrive la balla non conta come consegnata.
 export default function LiveBluffs({ session, state, refresh }: RoundProps) {
   const r = state.round!;
   const { err, busy, run } = useAct(refresh);
@@ -40,13 +42,17 @@ export default function LiveBluffs({ session, state, refresh }: RoundProps) {
       );
     }
     return (
-      <div key={b.player_id} className="read-card live">
+      <div key={b.player_id} className={`read-card in-arrivo${b.flagged ? ' flagged' : ''}`}>
         <span className="letter">{name.slice(0, 1).toUpperCase()}</span>
         <div>
           <Sentence frase={r.frase!} parts={b.parts} small />
-          <span className={`sub${b.changed ? ' bad' : b.original ? ' k' : ''}`}>
-            {name}{b.original ? ' · corretta da te' : ''}{b.changed ? ' · cambiata' : ''}
+          <span className={`sub${b.changed || b.flagged ? ' bad' : b.original ? ' k' : ''}`}>
+            {name}{b.original ? ' · corretta da te' : ''}{b.changed ? ' · cambiata' : ''}{b.flagged ? ' · deve cambiarla' : ''}
           </span>
+          <button className="flag-btn" disabled={busy || !!edit}
+            onClick={() => run(async () => { await flagBluff(session, b.player_id, !b.flagged); vibrate(8); })}>
+            {b.flagged ? 'Togli la segnalazione' : 'Troppo simile: fagliela cambiare'}
+          </button>
         </div>
         <button className="pen" aria-label={`Correggi la balla di ${name}`} disabled={busy || !!edit}
           onClick={() => setEdit({ id: b.player_id, parts: [...b.parts] })}><Pen /></button>

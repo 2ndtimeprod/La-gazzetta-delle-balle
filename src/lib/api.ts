@@ -1,13 +1,13 @@
 import { supabase } from './supabase';
 import { saveSession, type Session } from './session';
 
-export type Settings = { giri: number; dark: boolean; estremi: boolean; timer?: boolean; dibattito?: boolean }; // timer assente = acceso
+export type Settings = { giri: number; dark: boolean; estremi: boolean; timer?: boolean; dibattito?: boolean }; // timer assente = acceso (stanze vecchie); le nuove nascono con timer false
 export type Player = { id: string; name: string; score: number; seat: number; connected: boolean; debate_used?: boolean; kicked?: boolean };
 export type Option = {
   id: number; parts: string[]; mine?: boolean;
   is_true?: boolean; authors?: string[]; voters?: string[]; original?: string[] | null;
 };
-export type LiveBluff = { player_id: string; parts: string[]; original: string[] | null; changed: boolean };
+export type LiveBluff = { player_id: string; parts: string[]; original: string[] | null; changed: boolean; flagged?: boolean };
 export type Token = { t: string; sp: boolean; h: number; w: boolean }; // parola della frase intera (h: buco dell'archivio)
 export type RoundState = {
   id: number; idx: number; total: number; narrator_id: string; phase: string;
@@ -17,7 +17,7 @@ export type RoundState = {
   revealed?: boolean; live_rev?: number; live?: LiveBluff[];
   custom?: boolean; write_secs?: number; pending?: boolean; pending_category?: string; tokens?: Token[];
   frase?: string; holes?: number; truth?: string[]; spiegazione?: string;
-  my_bluff?: string[] | null; submitted?: string[];
+  my_bluff?: string[] | null; my_flagged?: boolean; submitted?: string[];
   options?: Option[]; option_count?: number; voted?: string[]; my_vote?: number | null; points?: Record<string, number>;
 };
 export type GameState = {
@@ -47,6 +47,7 @@ const MESSAGES: Record<string, string> = {
   nothing_kept: 'Lascia almeno una parola visibile.',
   too_many_holes: 'Al massimo 3 censure: unisci le parole censurate.',
   edit_true: 'La risposta vera non si corregge.',
+  still_close: 'È ancora troppo simile: cambiala di più.',
   duplicate: 'Un altro giocatore ha già scritto una risposta uguale: scrivine una diversa.',
   bad_text: 'Testo non valido (1-80 caratteri).',
   bad_parts: 'Compila tutti i campi.',
@@ -102,5 +103,6 @@ export const startDebate = (s: Session) => rpc<void>('start_debate', who(s));
 export const castVote = (s: Session, option: number) => rpc<void>('cast_vote', { ...who(s), p_option: option });
 // `from`: la fase vista sullo schermo; se nel frattempo è cambiata il server non fa nulla (niente salti da doppio tocco).
 export const advance = (s: Session, from?: string) => rpc<void>('advance', { ...who(s), p_from: from ?? null });
+export const flagBluff = (s: Session, target: string, on: boolean) => rpc<void>('flag_bluff', { ...who(s), p_target: target, p_on: on });
 export const editBluff = (s: Session, target: string, parts: string[]) => rpc<void>('edit_bluff', { ...who(s), p_target: target, p_parts: parts });
 export const editOption = (s: Session, option: number, parts: string[]) => rpc<void>('edit_option', { ...who(s), p_option: option, p_parts: parts });

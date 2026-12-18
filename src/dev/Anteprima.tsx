@@ -16,7 +16,7 @@ import RoundHeader from '../components/RoundHeader';
 import Drum from '../components/Drum';
 import CategoryReveal from '../components/CategoryReveal';
 
-// Solo in sviluppo (npm run dev): /?anteprima=lobby|tamburo|censura|censurato|scrive|narratore|lettura|ascolta|vota|rivela|spiega|punti|fine
+// Solo in sviluppo (npm run dev): /?anteprima=lobby|tamburo|censura|censurato|scrive|segnalata|narratore|lettura|ascolta|vota|rivela|spiega|punti|fine
 const S: Session = { code: 'KUBO', playerId: 'p1', secret: 's' };
 const P = ['Dom', 'Giulia', 'Ale', 'Bea', 'Marco'].map((name, i) => ({ id: `p${i + 1}`, name, score: [7, 9, 4, 6, 2][i], seat: i, connected: i !== 4 }));
 const FRASE = "Alla fine degli anni Novanta l'NSA vietò il Furby nei suoi uffici perché temeva che ____.";
@@ -50,8 +50,9 @@ export default function Anteprima({ which }: { which: string }) {
     narratore: state({ truth: ['imparasse segreti e li ripetesse in giro'], live: [
       { player_id: 'p3', parts: ["cantasse l'inno sovietico al buio"], original: null, changed: false },
       { player_id: 'p1', parts: ['le sue pile mandassero in tilt i radar'], original: ['le sue pile mandasero in tilt i radar'], changed: false },
-      { player_id: 'p4', parts: ['gli impiegati ci giocassero invece di lavorare'], original: null, changed: true },
+      { player_id: 'p4', parts: ['gli impiegati ci giocassero invece di lavorare'], original: null, changed: true, flagged: true },
     ] }, 'p2'),
+    segnalata: state({ my_bluff: ['gli impiegati ci giocassero invece di lavorare'], my_flagged: true }),
     lettura: state({ phase: 'reading', options: [
       { ...OPTS[0], authors: ['p3'] }, { ...OPTS[1] },
       { ...OPTS[2], authors: ['p1'], original: ['le sue pile mandasero in tilt i radar'] }, { ...OPTS[3], authors: ['p4'] },
@@ -89,6 +90,7 @@ export default function Anteprima({ which }: { which: string }) {
     case 'censura': return <Censor {...p} state={st.censura} onDone={noop} />;
     case 'censurato': return <Writing {...p} state={st.censurato} />;
     case 'narratore': return <Writing {...p} state={st.narratore} />;
+    case 'segnalata': return <Writing {...p} state={st.segnalata} />;
     case 'lettura': return <Reading {...p} state={st.lettura} />;
     case 'ascolta': return <Reading {...p} state={st.ascolta} />;
     case 'vota': return <Voting {...p} state={st.vota} />;

@@ -31,3 +31,7 @@ export const timerOn = (state: GameState) => state.room.settings.timer !== false
 // Giocatori che devono scrivere/votare: connessi e non narratore.
 export const needed = (state: GameState) =>
   state.players.filter((p) => p.connected && p.id !== state.round?.narrator_id).length;
+
+// Tutti quelli che giocano la mano (non narratore, non tolti), anche se offline: senza cronometro si aspettano tutti.
+export const everyone = (state: GameState) =>
+  state.players.filter((p) => !p.kicked && p.id !== state.round?.narrator_id).length;
