@@ -15,6 +15,9 @@ export default function LiveBluffs({ session, state, refresh }: RoundProps) {
   const r = state.round!;
   const { err, busy, run } = useAct(refresh);
   const [edit, setEdit] = useState<{ id: string; parts: string[] } | null>(null);
+  // scelta delle censure da segnalare (solo con più censure): id dell'autore e censure scelte (da 1)
+  const [pick, setPick] = useState<{ id: string; sel: number[] } | null>(null);
+  const flag = (id: string, sel: number[]) => run(async () => { await flagBluff(session, id, sel); vibrate(8); setPick(null); });
   const live = r.live ?? [];
   const writers = state.players.filter((p) => p.id !== r.narrator_id && !p.kicked);
   const pending = writers.filter((p) => !live.some((b) => b.player_id === p.id));
@@ -49,10 +52,29 @@ export default function LiveBluffs({ session, state, refresh }: RoundProps) {
           <span className={`sub${b.changed || b.flagged ? ' bad' : b.original ? ' k' : ''}`}>
             {name}{b.original ? ' · corretta da te' : ''}{b.changed ? ' · cambiata' : ''}{b.flagged ? ' · deve cambiarla' : ''}
           </span>
-          <button className="flag-btn" disabled={busy || !!edit}
-            onClick={() => run(async () => { await flagBluff(session, b.player_id, !b.flagged); vibrate(8); })}>
-            {b.flagged ? 'Togli la segnalazione' : 'Troppo simile: fagliela cambiare'}
-          </button>
+          {pick?.id === b.player_id ? (
+            <div className="flag-pick">
+              <span className="label">Quali censure sono troppo simili?</span>
+              {b.parts.map((part, i) => {
+                const on = pick.sel.includes(i + 1);
+                return (
+                  <button key={i} className={`flag-part${on ? ' on' : ''}`} aria-pressed={on}
+                    onClick={() => setPick({ ...pick, sel: on ? pick.sel.filter((x) => x !== i + 1) : [...pick.sel, i + 1] })}>
+                    <small>Censura {i + 1}</small>{part}
+                  </button>
+                );
+              })}
+              <div className="row2">
+                <button className="btn small" disabled={busy} onClick={() => setPick(null)}>Annulla</button>
+                <button className="btn small primary" disabled={busy || !pick.sel.length} onClick={() => flag(b.player_id, pick.sel)}>Fagliela cambiare</button>
+              </div>
+            </div>
+          ) : (
+            <button className="flag-btn" disabled={busy || !!edit || !!pick}
+              onClick={() => b.flagged ? flag(b.player_id, []) : b.parts.length > 1 ? setPick({ id: b.player_id, sel: [] }) : flag(b.player_id, [1])}>
+              {b.flagged ? `Togli la segnalazione${b.parts.length > 1 ? ` (${(b.flag_parts ?? b.parts.map((_, i) => i + 1)).map((x) => 'censura ' + x).join(', ')})` : ''}` : 'Troppo simile: fagliela cambiare'}
+            </button>
+          )}
         </div>
         <button className="pen" aria-label={`Correggi la balla di ${name}`} disabled={busy || !!edit}
           onClick={() => setEdit({ id: b.player_id, parts: [...b.parts] })}><Pen /></button>

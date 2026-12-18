@@ -439,6 +439,32 @@ ok((await db.query(`select count(*) c from public.facts where private.fact_ok(st
   ok((await gs(ps, ps[0])).round.phase === 'reading', 'segnalazione tolta all\'ultima balla: si passa alla lettura');
 }
 
+// --- Segnalazione per singola censura (migration 0021)
+{ const ps = await mkRoom(['H', 'A', 'B']); for (const p of ps) await hb(ps, p);
+  await act(ps, 'start_game', ps[0]);
+  const n = ps[0], o1 = ps[1], o2 = ps[2];
+  const sp = await act(ps, 'spin', n); if (sp.face === 'Jolly') await act(ps, 'pick_category', n, 'Science');
+  const fid = (await db.query(`select id from public.facts where frase like 'L''elio fu scoperto%' limit 1`)).rows[0].id;
+  await db.query(`update public.round_pending set fact_id = $1`, [fid]);
+  await act(ps, 'start_writing', n, [0, 1, 2, 3, 4, 6, 7, 8]);
+  await act(ps, 'submit_bluff', o1, ['Una bambina inglese trovò', 'nel tè del nonno']);
+  ok(await fails_with('not_narrator', 'flag_bluff_parts', ps[0].code, o2.player_id, o2.secret, o1.player_id, [2]), 'censura segnalata: solo il narratore');
+  await act(ps, 'flag_bluff_parts', n, o1.player_id, [2, 2, 7]);
+  { const s1 = await gs(ps, o1), sn = await gs(ps, n);
+    ok(s1.round.my_flagged === true && JSON.stringify(s1.round.my_flag_parts) === '[2]', 'censura segnalata: il giocatore sa quale cambiare (doppioni e indici fuori scala tolti)');
+    ok(JSON.stringify(sn.round.live[0].flag_parts) === '[2]' && sn.round.bluff_count === 0, 'censura segnalata: il narratore la vede, la balla non conta'); }
+  ok(await fails_with('still_close', 'submit_bluff', ps[0].code, o1.player_id, o1.secret, ['Un bambino scozzese vide', 'nel te del nonno']), 'censura segnalata: cambiare solo l\'altra non basta');
+  await act(ps, 'submit_bluff', o1, ['Una bambina inglese trovò', 'nella pipa dello zio']);
+  { const s1 = await gs(ps, o1);
+    ok(s1.round.my_flagged === false && s1.round.my_flag_parts === null && (await gs(ps, n)).round.bluff_count === 1, 'censura segnalata cambiata: la censura non segnalata può restare uguale'); }
+  await act(ps, 'flag_bluff_parts', n, o1.player_id, [1, 2]);
+  await act(ps, 'flag_bluff_parts', n, o1.player_id, []);
+  ok((await gs(ps, o1)).round.my_flagged === false, 'censura segnalata: lista vuota = segnalazione tolta');
+  await act(ps, 'flag_bluff', n, o1.player_id, true);
+  ok((await gs(ps, o1)).round.my_flag_parts === null && (await gs(ps, o1)).round.my_flagged, 'vecchia flag_bluff: tutte le censure (flag_parts null)');
+  ok(await fails_with('still_close', 'submit_bluff', ps[0].code, o1.player_id, o1.secret, ['Un bambino scozzese vide', 'nella pipa dello zio']), 'tutte segnalate: vanno cambiate tutte');
+}
+
 // --- Archivio completo (supabase/seed/facts_all.sql): carico, riesecuzione e filtro per categoria
 await db.exec(readFileSync('supabase/seed/facts_all.sql', 'utf8'));
 await db.exec(readFileSync('supabase/seed/facts_all.sql', 'utf8'));

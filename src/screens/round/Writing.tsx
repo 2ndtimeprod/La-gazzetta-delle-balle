@@ -38,12 +38,17 @@ export default function Writing({ session, state, refresh }: RoundProps) {
   const [parts, setParts] = useState<string[]>(() => r.my_bluff ?? Array(holes).fill(''));
   const closed = useRef(false);
   const flagged = !!r.my_flagged;
+  // censure da cambiare (da 1): quelle segnalate, o tutte se il narratore non ha scelto
+  const toFix = flagged ? (r.my_flag_parts ?? Array.from({ length: holes }, (_, i) => i + 1)) : [];
+  const what = holes > 1 && toFix.length < holes
+    ? (toFix.length === 1 ? `la censura ${toFix[0]}` : `le censure ${toFix.join(' e ')}`) : 'la tua balla';
   const cat = r.category ? (CATEGORIE[r.category] ?? r.category) : null;
 
   // il narratore ha segnalato la balla come troppo simile: una vibrazione per farsene accorgere
   // e un avviso a tutto schermo che resta finché non lo tocca (torna se viene segnalato di nuovo)
   const [alertOn, setAlertOn] = useState(false);
-  useEffect(() => { setAlertOn(flagged); if (flagged) vibrate([20, 60, 20]); }, [flagged]);
+  const fixKey = toFix.join(',');
+  useEffect(() => { setAlertOn(flagged); if (flagged) vibrate([20, 60, 20]); }, [flagged, fixKey]);
 
   // Allo scadere chiunque chiude la scrittura (il server accetta solo dopo la scadenza).
   useEffect(() => {
@@ -52,6 +57,7 @@ export default function Writing({ session, state, refresh }: RoundProps) {
 
   const sent = r.my_bluff != null;
   const same = sent && r.my_bluff!.every((x, i) => x === parts[i].trim());
+  const fixed = toFix.every((n) => parts[n - 1].trim() !== r.my_bluff?.[n - 1]);
   const ready = parts.every((p) => p.trim().length > 0);
   // senza cronometro si aspettano tutti, anche chi risulta offline (telefono bloccato mentre pensa)
   const total = r.deadline_at ? needed(state) : everyone(state);
@@ -76,13 +82,13 @@ export default function Writing({ session, state, refresh }: RoundProps) {
         <>
           <div className="news" data-label={`Notizia vera, censurata${cat ? ' · ' + cat : ''}`}><Sentence frase={r.frase!} parts={sent && same ? r.my_bluff! : undefined} censor={r.custom} /></div>
           {flagged && (
-            <p className="flag-note" role="alert"><b>Il narratore ti chiede di cambiarla:</b> la tua balla somiglia troppo a un'altra risposta. Finché non la cambi non è consegnata.</p>
+            <p className="flag-note" role="alert"><b>Il narratore ti chiede di cambiare {what}:</b> somiglia troppo a un'altra risposta. Finché non la cambi la balla non è consegnata.</p>
           )}
           {parts.map((v, i) => (
             <div className="field" key={i}>
-              <label className="label" htmlFor={`b${i}`}>{holes > 1 ? `Censura ${i + 1}` : 'La tua balla'}</label>
+              <label className="label" htmlFor={`b${i}`}>{holes > 1 ? `Censura ${i + 1}` : 'La tua balla'}{toFix.includes(i + 1) ? ' · da cambiare' : ''}</label>
               {(() => {
-                const fp = { id: `b${i}`, className: 'input', maxLength: r.custom ? 200 : 80, value: v, autoComplete: 'off', autoCapitalize: 'none',
+                const fp = { id: `b${i}`, className: `input${toFix.includes(i + 1) ? ' to-fix' : ''}`, maxLength: r.custom ? 200 : 80, value: v, autoComplete: 'off', autoCapitalize: 'none',
                   autoFocus: i === 0 && !sent, placeholder: 'Deve sembrare vera', enterKeyHint: (i === holes - 1 ? 'send' : 'next') as 'send' | 'next',
                   onChange: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => setParts(parts.map((x, j) => (j === i ? e.target.value : x))) };
                 // nel round censurato dal narratore le censure possono essere lunghe: campo su più righe
@@ -93,13 +99,13 @@ export default function Writing({ session, state, refresh }: RoundProps) {
         </>
       )}
 
-      {alertOn && !isNarrator && <FlagAlert onClose={() => setAlertOn(false)} />}
+      {alertOn && !isNarrator && <FlagAlert what={what} onClose={() => setAlertOn(false)} />}
       <div className="actions">
         <div className="progress"><span className="label">Balle consegnate</span><Pips done={r.bluff_count} total={total} />{r.bluff_count < total && <i className="live" />}</div>
         {!isNarrator && (
-          <button className={`btn primary${busy ? ' busy' : ''}`} disabled={busy || !ready || same}
+          <button className={`btn primary${busy ? ' busy' : ''}`} disabled={busy || !ready || same || !fixed}
             onClick={() => run(async () => { await submitBluff(session, parts); vibrate(12); })}>
-            {flagged ? (same ? 'Cambiala prima di rimandarla' : 'Manda la nuova balla') : sent ? (same ? 'Consegnata: puoi ancora cambiarla' : 'Correggi la balla') : 'Manda in stampa'}
+            {flagged ? (!fixed ? `Prima cambia ${what}` : 'Manda la nuova balla') : sent ? (same ? 'Consegnata: puoi ancora cambiarla' : 'Correggi la balla') : 'Manda in stampa'}
           </button>
         )}
         {canAdvance && <button className="btn small" disabled={busy} onClick={() => run(() => closeWriting(session))}>Chiudi la scrittura ora</button>}

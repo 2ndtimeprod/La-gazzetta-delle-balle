@@ -7,7 +7,7 @@ export type Option = {
   id: number; parts: string[]; mine?: boolean;
   is_true?: boolean; authors?: string[]; voters?: string[]; original?: string[] | null;
 };
-export type LiveBluff = { player_id: string; parts: string[]; original: string[] | null; changed: boolean; flagged?: boolean };
+export type LiveBluff = { player_id: string; parts: string[]; original: string[] | null; changed: boolean; flagged?: boolean; flag_parts?: number[] | null };
 export type Token = { t: string; sp: boolean; h: number; w: boolean }; // parola della frase intera (h: buco dell'archivio)
 export type RoundState = {
   id: number; idx: number; total: number; narrator_id: string; phase: string;
@@ -17,7 +17,7 @@ export type RoundState = {
   revealed?: boolean; live_rev?: number; live?: LiveBluff[];
   custom?: boolean; write_secs?: number; pending?: boolean; pending_category?: string; tokens?: Token[];
   frase?: string; holes?: number; truth?: string[]; spiegazione?: string;
-  my_bluff?: string[] | null; my_flagged?: boolean; submitted?: string[];
+  my_bluff?: string[] | null; my_flagged?: boolean; my_flag_parts?: number[] | null; submitted?: string[];
   options?: Option[]; option_count?: number; voted?: string[]; my_vote?: number | null; points?: Record<string, number>;
 };
 export type GameState = {
@@ -103,6 +103,7 @@ export const startDebate = (s: Session) => rpc<void>('start_debate', who(s));
 export const castVote = (s: Session, option: number) => rpc<void>('cast_vote', { ...who(s), p_option: option });
 // `from`: la fase vista sullo schermo; se nel frattempo è cambiata il server non fa nulla (niente salti da doppio tocco).
 export const advance = (s: Session, from?: string) => rpc<void>('advance', { ...who(s), p_from: from ?? null });
-export const flagBluff = (s: Session, target: string, on: boolean) => rpc<void>('flag_bluff', { ...who(s), p_target: target, p_on: on });
+// parts: censure da cambiare (da 1); vuoto = segnalazione tolta
+export const flagBluff = (s: Session, target: string, parts: number[]) => rpc<void>('flag_bluff_parts', { ...who(s), p_target: target, p_parts: parts });
 export const editBluff = (s: Session, target: string, parts: string[]) => rpc<void>('edit_bluff', { ...who(s), p_target: target, p_parts: parts });
 export const editOption = (s: Session, option: number, parts: string[]) => rpc<void>('edit_option', { ...who(s), p_option: option, p_parts: parts });
