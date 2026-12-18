@@ -40,8 +40,9 @@ export default function Writing({ session, state, refresh }: RoundProps) {
   const flagged = !!r.my_flagged;
   // censure da cambiare (da 1): quelle segnalate, o tutte se il narratore non ha scelto
   const toFix = flagged ? (r.my_flag_parts ?? Array.from({ length: holes }, (_, i) => i + 1)) : [];
-  const what = holes > 1 && toFix.length < holes
-    ? (toFix.length === 1 ? `la censura ${toFix[0]}` : `le censure ${toFix.join(' e ')}`) : 'la tua balla';
+  // con più censure si dice sempre quali, anche se sono tutte: "le censure 1, 2 e 3"
+  const what = holes > 1
+    ? (toFix.length === 1 ? `la censura ${toFix[0]}` : `le censure ${toFix.slice(0, -1).join(', ')} e ${toFix[toFix.length - 1]}`) : 'la tua balla';
   const cat = r.category ? (CATEGORIE[r.category] ?? r.category) : null;
 
   // il narratore ha segnalato la balla come troppo simile: una vibrazione per farsene accorgere
