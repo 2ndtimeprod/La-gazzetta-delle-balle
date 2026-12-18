@@ -88,7 +88,7 @@ mockups/     sorgenti dei mockup
 Aggiornato al 18/12/2026 (round senza fretta). Cronologia completa in `docs/STORIA.md`.
 - Gioco completo e provato con gli amici: lobby, tamburo condiviso, censura scelta dal narratore, scrittura con balle in diretta, lettura e correzione, voto, rivelazione, spiegazione, classifica, dibattito, tutorial, stanza di prova. La modalità attuale resta finché non arriva un nuovo feedback.
 - Database: migration 0001-0020 (l'ultima: `0020_narrator_flags_no_rush.sql`, da eseguire a mano prima del merge). La prossima è la 0021.
-- Segnalazione "troppo simile" del narratore, voto che aspetta tutti, cronometro spento di default, categoria nell'etichetta della notizia: non ancora provati su telefoni veri.
+- Segnalazione "troppo simile" del narratore, voto che aspetta tutti, cronometro spento di default, categoria nell'etichetta della notizia: provati da Dom (18/12). L'avviso della segnalazione ora è a tutto schermo finché non lo si tocca.
 - Archivio: 531 fatti importati con `facts_all.sql`, 250 verificati; si usano tutti (`fact_filter = all`). Con `verified` Animali (0), Geografia (3), Dark (16) e Scienza (17) restano quasi vuote.
 - Obiettivo finale: stampare Sotto Censura come gioco fisico; l'app è il banco di prova.
 

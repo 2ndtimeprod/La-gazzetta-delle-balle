@@ -8,6 +8,7 @@ import RoundHeader from '../../components/RoundHeader';
 import Sentence from '../../components/Sentence';
 import Toast from '../../components/Toast';
 import LiveBluffs from './LiveBluffs';
+import FlagAlert from '../../components/FlagAlert';
 
 const C = 2 * Math.PI * 34;
 
@@ -40,7 +41,9 @@ export default function Writing({ session, state, refresh }: RoundProps) {
   const cat = r.category ? (CATEGORIE[r.category] ?? r.category) : null;
 
   // il narratore ha segnalato la balla come troppo simile: una vibrazione per farsene accorgere
-  useEffect(() => { if (flagged) vibrate([20, 60, 20]); }, [flagged]);
+  // e un avviso a tutto schermo che resta finché non lo tocca (torna se viene segnalato di nuovo)
+  const [alertOn, setAlertOn] = useState(false);
+  useEffect(() => { setAlertOn(flagged); if (flagged) vibrate([20, 60, 20]); }, [flagged]);
 
   // Allo scadere chiunque chiude la scrittura (il server accetta solo dopo la scadenza).
   useEffect(() => {
@@ -90,6 +93,7 @@ export default function Writing({ session, state, refresh }: RoundProps) {
         </>
       )}
 
+      {alertOn && !isNarrator && <FlagAlert onClose={() => setAlertOn(false)} />}
       <div className="actions">
         <div className="progress"><span className="label">Balle consegnate</span><Pips done={r.bluff_count} total={total} />{r.bluff_count < total && <i className="live" />}</div>
         {!isNarrator && (
