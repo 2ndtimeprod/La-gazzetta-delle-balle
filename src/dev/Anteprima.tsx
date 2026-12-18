@@ -16,7 +16,7 @@ import RoundHeader from '../components/RoundHeader';
 import Drum from '../components/Drum';
 import CategoryReveal from '../components/CategoryReveal';
 
-// Solo in sviluppo (npm run dev): /?anteprima=lobby|tamburo|censura|censurato|scrive|segnalata|narratore|lettura|ascolta|vota|rivela|spiega|punti|fine
+// Solo in sviluppo (npm run dev): /?anteprima=lobby|tamburo|censura|censurato|scrive|segnalata|segnalata2|narratore|narratore2|lettura|ascolta|vota|rivela|spiega|punti|fine
 const S: Session = { code: 'KUBO', playerId: 'p1', secret: 's' };
 const P = ['Dom', 'Giulia', 'Ale', 'Bea', 'Marco'].map((name, i) => ({ id: `p${i + 1}`, name, score: [7, 9, 4, 6, 2][i], seat: i, connected: i !== 4 }));
 const FRASE = "Alla fine degli anni Novanta l'NSA vietò il Furby nei suoi uffici perché temeva che ____.";
@@ -53,6 +53,11 @@ export default function Anteprima({ which }: { which: string }) {
       { player_id: 'p4', parts: ['gli impiegati ci giocassero invece di lavorare'], original: null, changed: true, flagged: true },
     ] }, 'p2'),
     segnalata: state({ my_bluff: ['gli impiegati ci giocassero invece di lavorare'], my_flagged: true }),
+    segnalata2: state({ frase: '____ Sole ____.', holes: 2, custom: true, my_bluff: ['Una bambina inglese trovò', 'nel tè del nonno'], my_flagged: true, my_flag_parts: [2] }),
+    narratore2: state({ frase: '____ Sole ____.', holes: 2, custom: true, truth: ["L'elio fu scoperto prima nel", 'che sulla Terra'], live: [
+      { player_id: 'p3', parts: ['Una bambina inglese trovò', 'nel tè del nonno'], original: null, changed: false },
+      { player_id: 'p1', parts: ['Il primo nome era', 'perché brillava'], original: null, changed: false, flagged: true, flag_parts: [1] },
+    ] }, 'p2'),
     lettura: state({ phase: 'reading', options: [
       { ...OPTS[0], authors: ['p3'] }, { ...OPTS[1] },
       { ...OPTS[2], authors: ['p1'], original: ['le sue pile mandasero in tilt i radar'] }, { ...OPTS[3], authors: ['p4'] },
@@ -91,6 +96,8 @@ export default function Anteprima({ which }: { which: string }) {
     case 'censurato': return <Writing {...p} state={st.censurato} />;
     case 'narratore': return <Writing {...p} state={st.narratore} />;
     case 'segnalata': return <Writing {...p} state={st.segnalata} />;
+    case 'segnalata2': return <Writing {...p} state={st.segnalata2} />;
+    case 'narratore2': return <Writing {...p} state={st.narratore2} />;
     case 'lettura': return <Reading {...p} state={st.lettura} />;
     case 'ascolta': return <Reading {...p} state={st.ascolta} />;
     case 'vota': return <Voting {...p} state={st.vota} />;

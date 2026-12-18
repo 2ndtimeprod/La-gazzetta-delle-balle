@@ -14,7 +14,7 @@ Rispondi a Dom sempre in italiano. Dom vuole onestà diretta: digli quando sbagl
 1. Il narratore non gioca la mano. Di norma si gira a turno nell'ordine della lobby; il direttore può scegliere un narratore fisso che narra ogni round e non è in classifica.
 2. Il narratore gira il tamburo a rulli: la categoria la sceglie il server, gli altri vedono lo stesso tamburo girare e fermarsi, poi la categoria a tutta pagina.
 3. Il narratore vede la frase intera senza censure e tocca le parole da censurare (parole di fila = una censura, massimo 3, almeno una parola tenuta), oppure applica la censura consigliata dall'archivio. Gli altri vedono solo le parole tenute.
-4. Gli altri scrivono una balla per ogni censura: 60 s (90 s con più di 6 parole censurate) a cronometro acceso; a cronometro spento (default) si aspetta che scrivano tutti. Il narratore vede le balle in diretta, può correggerle e segnalarle come "troppo simili": l'autore riceve un avviso privato (senza sapere se somiglia alla vera o a un'altra balla) e deve cambiarla; finché non la cambia non conta come consegnata e non diventa una card.
+4. Gli altri scrivono una balla per ogni censura: 60 s (90 s con più di 6 parole censurate) a cronometro acceso; a cronometro spento (default) si aspetta che scrivano tutti. Il narratore vede le balle in diretta, può correggerle e segnalarle come "troppo simili" (con più censure sceglie quali): l'autore riceve un avviso privato (senza sapere se somiglia alla vera o a un'altra balla) e deve cambiare le censure segnalate; finché non la cambia non conta come consegnata e non diventa una card.
 5. Il narratore legge ad alta voce tutte le risposte mescolate, vera compresa, come frasi intere che vede solo lui, e può correggere maiuscole e refusi; poi le manda a tutti e gli altri votano (non la propria). Il voto aspetta tutti, anche chi è offline; il narratore può chiuderlo prima.
 6. Punti: 1 a chi vota la vera; 1 all'autore di una balla per ogni voto ricevuto.
 7. Rivelazione (prima la vede solo il narratore, poi "Mostra a tutti"), spiegazione del fatto (campo `spiegazione`), punteggi, narratore successivo.
@@ -55,7 +55,7 @@ Formato di ogni fatto:
 - `rooms`: code, host_player_id, settings (giri, dark, estremi, timer, dibattito), phase, round_index, fixed_narrator, created_at.
 - `players`: id, room_code, name, score, seat_order (ordine dei narratori), connected, debate_used, kicked. Il segreto sta in `player_secrets` (mai leggibile): il client salva `{playerId, secret}` per stanza e li passa a ogni RPC. Presenza in `player_presence` (battito ogni 15 s, offline dopo 90 s).
 - `rounds`: id, room_code, narrator_id, category, fact_id, phase, deadline_at, write_secs, frase_custom/truth_custom (censura del narratore), drum_face/drum_at, debate_by/debate_until, revealed, contatori `bluff_count`/`vote_count` (fanno scattare Realtime).
-- `bluffs` (con `fix_parts`, correzione del narratore, e `flagged`, segnalazione "troppo simile"), `votes`, `facts`.
+- `bluffs` (con `fix_parts`, correzione del narratore, e `flagged`/`flag_parts`, segnalazione "troppo simile" e censure da cambiare), `votes`, `facts`.
 - Tabelle segrete: `round_pending` (categoria e fatto estratti prima della scrittura), `round_options` (card mescolate, `original_parts`), `round_points`, `app_config`. `anon` legge solo `rooms`, `players`, `rounds`; il resto passa da `get_state` e dalle RPC (`supabase/migrations/`).
 Fasi del round: `picking` → `writing` → `reading` → `voting` → `reveal` → `explain` → `scores`.
 
@@ -71,7 +71,7 @@ Nome dell'app: "Sotto Censura" (decisione di Dom, 21/11/2026; prima "La Gazzetta
 - Edizione della sera (scura): sfondo #0A0A0A, testo #F1E9D8, rosso #D9574B; font Anton, Source Serif 4, IBM Plex Mono.
 - Il Quotidiano (chiara): sfondo #FAF7F0, testo #111111, rosso #9E2A36; font Playfair Display, Inter, Source Serif 4.
 Mockup di riferimento in `mockups/` e nei canvas di Claude Design. Font inclusi con `@fontsource` (`src/theme/fonts.ts`), niente Google Fonts.
-Anteprime con dati finti solo in `npm run dev` (`src/dev/Anteprima.tsx`): `/?anteprima=home|categoria|edizione|tutorial|lobby|tamburo|tamburo-dark|censura|censurato|scrive|segnalata|narratore|lettura|ascolta|vota|rivela|rivela-narratore|spiega|punti|fine` (per `categoria`: `&cat=Science`). Stanza di prova con 4 giocatori su un solo telefono: `/?prova` (funziona anche in produzione e nelle anteprime Vercel).
+Anteprime con dati finti solo in `npm run dev` (`src/dev/Anteprima.tsx`): `/?anteprima=home|categoria|edizione|tutorial|lobby|tamburo|tamburo-dark|censura|censurato|scrive|segnalata|segnalata2|narratore|narratore2|lettura|ascolta|vota|rivela|rivela-narratore|spiega|punti|fine` (per `categoria`: `&cat=Science`). Stanza di prova con 4 giocatori su un solo telefono: `/?prova` (funziona anche in produzione e nelle anteprime Vercel).
 
 ## Struttura del repo
 ```
@@ -87,8 +87,8 @@ mockups/     sorgenti dei mockup
 ## Stato
 Aggiornato al 18/12/2026 (round senza fretta). Cronologia completa in `docs/STORIA.md`.
 - Gioco completo e provato con gli amici: lobby, tamburo condiviso, censura scelta dal narratore, scrittura con balle in diretta, lettura e correzione, voto, rivelazione, spiegazione, classifica, dibattito, tutorial, stanza di prova. La modalità attuale resta finché non arriva un nuovo feedback.
-- Database: migration 0001-0020 (l'ultima: `0020_narrator_flags_no_rush.sql`, da eseguire a mano prima del merge). La prossima è la 0021.
-- Segnalazione "troppo simile" del narratore, voto che aspetta tutti, cronometro spento di default, categoria nell'etichetta della notizia: provati da Dom (18/12). L'avviso della segnalazione ora è a tutto schermo finché non lo si tocca.
+- Database: migration 0001-0021 (l'ultima: `0021_flag_single_censor.sql`, da eseguire a mano prima del merge). La prossima è la 0022.
+- Segnalazione "troppo simile" del narratore, voto che aspetta tutti, cronometro spento di default, categoria nell'etichetta della notizia: provati da Dom (18/12). L'avviso della segnalazione è a tutto schermo finché non lo si tocca; con più censure il narratore segnala solo quelle da cambiare (non ancora provato su telefono).
 - Archivio: 531 fatti importati con `facts_all.sql`, 250 verificati; si usano tutti (`fact_filter = all`). Con `verified` Animali (0), Geografia (3), Dark (16) e Scienza (17) restano quasi vuote.
 - Obiettivo finale: stampare Sotto Censura come gioco fisico; l'app è il banco di prova.
 
