@@ -5,8 +5,8 @@ import { useAct } from '../lib/useAct';
 import Toast from './Toast';
 
 // Solo il direttore: togliere un giocatore (per rientrare dopo un problema di sincronizzazione) o chiudere la stanza.
-// Ogni azione chiede conferma con un secondo tocco.
-export default function HostTools({ session, state, refresh, folded }: { session: Session; state: GameState; refresh: () => void; folded?: boolean }) {
+// Ogni azione chiede conferma con un secondo tocco. `onClose`: aperto e chiuso da chi lo usa (lobby).
+export default function HostTools({ session, state, refresh, folded, onClose }: { session: Session; state: GameState; refresh: () => void; folded?: boolean; onClose?: () => void }) {
   const [open, setOpen] = useState(!folded);
   const [sure, setSure] = useState<string | null>(null); // id del giocatore, oppure 'room'
   const { err, busy, run } = useAct(refresh);
@@ -17,7 +17,7 @@ export default function HostTools({ session, state, refresh, folded }: { session
 
   return (
     <section className="host-tools">
-      <h2 className="section-title"><span>Strumenti del direttore</span>{folded && <button className="btn link" onClick={() => { setOpen(false); setSure(null); }}>Chiudi</button>}</h2>
+      <h2 className="section-title"><span>Strumenti del direttore</span>{(folded || onClose) && <button className="btn link" onClick={() => { setSure(null); if (onClose) onClose(); else setOpen(false); }}>Chiudi</button>}</h2>
       <p className="muted small">{lobby
         ? 'Chi viene tolto può rientrare subito con il codice.'
         : 'Chi viene tolto torna alla home e rientra con il codice e lo stesso nome: riprende il suo posto e i suoi punti.'}</p>

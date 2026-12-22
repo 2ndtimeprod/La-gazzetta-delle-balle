@@ -33,7 +33,7 @@ export default function Voting({ session, state, refresh }: RoundProps) {
           <button key={o.id} className={`opt${chosen === o.id ? ' on' : ''}${o.mine ? ' mine' : ''}`}
             disabled={!canVote || o.mine} onClick={() => { setPick(o.id); vibrate(6); }}>
             <span className="letter">{LETTERS[i]}</span>
-            <span><span className="txt"><Sentence frase={r.frase!} parts={o.parts} small /></span>{o.mine && <span className="sub">Firmata da te · non votabile</span>}</span>
+            {o.mine ? <span>La tua balla: non puoi votarla</span> : <Sentence frase={r.frase!} parts={o.parts} small />}
           </button>
         ))}
       </div>

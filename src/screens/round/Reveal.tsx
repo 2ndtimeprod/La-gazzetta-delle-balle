@@ -16,7 +16,10 @@ export default function Reveal({ session, state, refresh }: RoundProps) {
   const shown = !!r.revealed;
   const names = (ids?: string[]) => (ids ?? []).map((i) => nameOf(state.players, i));
   const opts = [...(r.options ?? [])].sort((a, b) => Number(a.is_true) - Number(b.is_true) || (a.voters?.length ?? 0) - (b.voters?.length ?? 0));
+  const lies = opts.filter((o) => !o.is_true);
+  const truth = opts.find((o) => o.is_true);
   const step = 0.55;
+  const faces = (ids: string[]) => ids.map((id) => { const p = state.players.find((x) => x.id === id); return p && <Avatar key={id} p={p} />; });
 
   return (
     <main className="page">
@@ -26,27 +29,34 @@ export default function Reveal({ session, state, refresh }: RoundProps) {
         <Sentence frase={r.frase!} quote censor={r.custom} />
       </div>
       {!shown && !isNarrator ? <Waiting>{nameOf(state.players, r.narrator_id)} sta guardando chi ci è cascato: tra poco lo svela a tutti</Waiting> : (
-      <div className="reveal">
-        {opts.map((o, i) => {
-          const d = i * step;
-          return (
-            <article key={o.id} className={`rv${o.is_true ? ' true' : o.voters?.length ? ' fooled' : ''}`} style={{ animationDelay: `${d}s` }}>
-              <div className="stampbox"><span className={`stamp ${o.is_true ? 'true' : 'lie'}`} style={{ animationDelay: `${d + 0.35}s` }}>
-                {o.is_true ? 'Vera' : 'Balla'}</span></div>
-              <div className="txt">{o.parts.join(' · ')}</div>
-              <div className="by">{o.is_true ? 'La notizia autentica' : `Firmata da ${names(o.authors).join(', ')}`}</div>
-              <div className="votes">
-                {o.voters?.length
-                  ? (o.voters ?? []).map((id, j) => {
-                      const p = state.players.find((x) => x.id === id);
-                      return <span key={j} className="chip" style={{ animationDelay: `${d + 0.5 + j * 0.06}s` }}>{p && <Avatar p={p} />}{nameOf(state.players, id)}</span>;
-                    })
-                  : <span className="tag">Nessuno ci è cascato</span>}
-              </div>
-            </article>
-          );
-        })}
-      </div>)}
+      <>
+        <ul className="lies">
+          {lies.map((o, i) => {
+            const v = o.voters ?? [];
+            return (
+              <li key={o.id} className={v.length ? 'hit' : ''} style={{ animationDelay: `${i * step}s` }}>
+                <b>{o.parts.join(' · ')}</b>
+                <div className="rv-row">
+                  <span>di {names(o.authors).join(', ')}</span>
+                  {v.length
+                    ? <><span className="rv-who">{faces(v)}{v.length > 1 ? 'ci cascano' : 'ci casca'} {names(v).join(', ')}</span><span className="plus">+{v.length}</span></>
+                    : <span>nessuno ci casca</span>}
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+        {truth && (
+          <section className="slab" style={{ animationDelay: `${lies.length * step}s` }}>
+            <div className="slab-top"><h2>{truth.parts.join(' · ')}</h2><span className="stamp" style={{ animationDelay: `${lies.length * step + 0.35}s` }}>Vera</span></div>
+            <div className="rv-row">
+              {truth.voters?.length
+                ? <><span className="rv-who">{faces(truth.voters)}{names(truth.voters).join(', ')} {truth.voters.length > 1 ? 'indovinano' : 'indovina'}</span><span className="plus">+1</span></>
+                : <span>Nessuno ha indovinato</span>}
+            </div>
+          </section>
+        )}
+      </>)}
       <div className="actions">
         {isNarrator && !shown && <p className="label center">Per ora lo vedi solo tu</p>}
         {canAdvance

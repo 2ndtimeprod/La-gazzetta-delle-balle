@@ -1,15 +1,19 @@
 /* Lettura del narratore (card con frase intera e correzione) e frasi intere al voto. */
-.sentence.sm { display: block; font-size: 16px; font-weight: 400; line-height: 1.38; }
+/* Contesto piccolo e smorzato, risposta grande: si confrontano le risposte, non la frase ripetuta. */
+.sentence.sm { display: block; font-size: 14px; font-weight: 400; line-height: 1.3; color: var(--muted); }
+.sentence.sm .fill { padding: 0; box-shadow: none; font-size: 21px; line-height: 1.22; }
+.read-card .sentence.sm .fill, .live-edit .sentence.sm .fill { font-size: 19px; }
+.sentence.sm .fill.true { color: var(--true); }
 .fill.true { color: var(--true); box-shadow: inset 0 -.32em 0 var(--true-soft); }
-.opt.on .fill { color: inherit; box-shadow: inset 0 -.32em 0 color-mix(in srgb, currentColor 22%, transparent); }
+.opt.on .sentence.sm .fill { color: var(--slab-accent); }
 .read-list { display: flex; flex-direction: column; }
-.read-card { display: grid; grid-template-columns: 24px 1fr auto; gap: 10px; align-items: start; padding: 10px 0; border-bottom: 1px solid var(--rule-soft); animation: rise .45s cubic-bezier(.2,.8,.2,1) both; }
+.read-card { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; overflow-wrap: anywhere; gap: 10px; align-items: start; padding: 10px 0; border-bottom: 1px solid var(--rule-soft); animation: rise .45s cubic-bezier(.2,.8,.2,1) both; }
 .read-card:last-child { border-bottom: 0; }
-.read-card .letter { font: var(--num-w) 21px/1 var(--f-num); font-style: var(--num-style); color: var(--accent); padding-top: 2px; }
-.read-card .sub { display: block; margin-top: 5px; font: var(--meta-w) 9.5px/1.3 var(--f-meta); letter-spacing: 1.2px; text-transform: uppercase; color: var(--muted); }
+.read-card .letter { font: var(--head-w) 24px/1 var(--f-head); color: var(--accent); padding-top: 2px; }
+.read-card .sub { display: block; margin-top: 5px; font: var(--meta-w) 12px/1.3 var(--f-meta); letter-spacing: var(--meta-track); color: var(--muted); }
 .read-card .sub.v { color: var(--true); }
 .read-card .sub.k { color: var(--gold); }
-.pen { width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; padding: 0; border: 1px solid var(--edge); border-radius: 12px; background: var(--field); color: var(--ink); cursor: pointer; }
+.pen { width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; padding: 0; border: 1px solid var(--edge); border-radius: 4px; background: transparent; color: var(--ink); cursor: pointer; }
 .pen:disabled { opacity: .5; cursor: default; }
 .orig { margin: 0; font-style: italic; font-size: 16px; line-height: 1.4; color: var(--muted); }
 .lede.small { font-size: 14px; }
@@ -19,17 +23,17 @@
 .read-card .sub.bad { color: var(--accent); }
 .live-edit { display: flex; flex-direction: column; gap: 8px; padding: 12px 0; border-bottom: 1px solid var(--rule-soft); }
 .live-wait { margin: 0; padding: 12px 0; border-bottom: 1px dashed var(--rule-soft); font-style: italic; color: var(--muted); }
-.flag-btn { display: inline-block; margin-top: 8px; padding: 6px 10px; border: 1px solid var(--edge); border-radius: 999px; background: var(--field); color: var(--ink);
-  font: var(--meta-w) 10px/1.2 var(--f-meta); letter-spacing: 1px; text-transform: uppercase; cursor: pointer; }
+.flag-btn { display: inline-block; margin-top: 8px; min-height: 40px; padding: 6px 8px; border: 1px solid var(--edge); border-radius: 4px; background: transparent; color: var(--ink);
+  font: var(--meta-w) 12px/1.2 var(--f-meta); letter-spacing: 0; cursor: pointer; }
 .flag-btn:disabled { opacity: .5; cursor: default; }
 .read-card.flagged .flag-btn { border-color: var(--accent); color: var(--accent); }
 .read-card.flagged .sentence { opacity: .55; }
-.flag-note { margin: 0; padding: 12px 14px; border-left: 3px solid var(--accent); background: var(--tile); font-size: 15px; line-height: 1.4; }
+.flag-note { margin: 0; padding: 12px 14px; border: 1.5px solid var(--accent); border-radius: 4px; font-size: 15px; line-height: 1.4; }
 .flag-note b { color: var(--accent); }
 .flag-alert { position: fixed; inset: 0; z-index: 80; display: flex; align-items: center; justify-content: center; padding: 24px;
   background: color-mix(in srgb, var(--bg) 78%, transparent); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); animation: flag-bg .25s ease both; }
 .flag-alert-card { width: 100%; max-width: 360px; display: flex; flex-direction: column; gap: 14px; padding: 26px 22px 22px; text-align: center;
-  border: 2px solid var(--accent); border-radius: var(--r-tile); background: var(--tile); box-shadow: var(--shadow); animation: flag-in .4s cubic-bezier(.2,.8,.2,1) both; }
+  border: 2px solid var(--accent); border-radius: var(--r-tile); background: var(--bg); animation: flag-in .4s cubic-bezier(.2,.8,.2,1) both; }
 .flag-alert-card h2 { margin: 0; color: var(--accent); font: var(--head-w) clamp(34px, 10vw, 46px)/1 var(--f-head); text-transform: var(--head-case); letter-spacing: var(--head-track); }
 .flag-alert-card p { margin: 0; font-size: 17px; line-height: 1.4; }
 @keyframes flag-bg { from { opacity: 0; } }
@@ -38,8 +42,8 @@
 .flag-alert-card .kicker { align-self: center; }
 .input.to-fix { border-color: var(--accent); box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 25%, transparent); }
 .flag-pick { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
-.flag-part { display: flex; flex-direction: column; gap: 3px; padding: 9px 12px; text-align: left; border: 1.5px solid var(--edge); border-radius: 12px; background: var(--field); color: var(--ink);
+.flag-part { display: flex; flex-direction: column; gap: 3px; padding: 9px 12px; text-align: left; border: 1.5px solid var(--edge); border-radius: 4px; background: transparent; color: var(--ink);
   font: 400 15px/1.3 var(--f-body); cursor: pointer; }
-.flag-part small { font: var(--meta-w) 9.5px/1 var(--f-meta); letter-spacing: 1.2px; text-transform: uppercase; color: var(--muted); }
+.flag-part small { font: var(--meta-w) 12px/1 var(--f-meta); letter-spacing: var(--meta-track); color: var(--muted); }
 .flag-part.on { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, var(--field)); }
 .flag-part.on small { color: var(--accent); }
