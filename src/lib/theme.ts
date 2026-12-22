@@ -2,7 +2,7 @@ import { useCallback, useState } from 'react';
 
 export type Theme = 'sera' | 'quotidiano';
 const KEY = 'balle:theme';
-const COLORS: Record<Theme, string> = { sera: '#15120E', quotidiano: '#FAF7F0' };
+const COLORS: Record<Theme, string> = { sera: '#0A0A0A', quotidiano: '#FAF7F0' };
 
 const current = (): Theme => (document.documentElement.dataset.theme === 'quotidiano' ? 'quotidiano' : 'sera');
 

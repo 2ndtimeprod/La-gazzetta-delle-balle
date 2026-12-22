@@ -67,7 +67,7 @@ Fasi del round: `picking` → `writing` → `reading` → `voting` → `reveal` 
 - Chi non scrive in tempo non ha una card.
 
 ## Look
-Nome dell'app: "Sotto Censura" (decisione di Dom, 21/11/2026; prima "La Gazzetta delle Balle"). Testata e testatina in Anton piatto ("Sotto" + "Censura" rosso); CENSURA sparisce a intervalli dietro un alone rosso con la linea sotto (`components/Title.tsx`, `theme/title.css`). Le censure nelle frasi sono una linea rossa con riflesso. Stile giornale/tabloid, professionale, senza emoji come icone, soggetti originali. Due edizioni come set di token CSS (`src/theme/tokens.css`), scelta per dispositivo:
+Nome dell'app: "Sotto Censura" (decisione di Dom, 21/11/2026; prima "La Gazzetta delle Balle"). Testata e testatina in Anton piatto ("Sotto" + "Censura" rosso); CENSURA sparisce a intervalli dietro un alone rosso con la linea sotto (`components/Title.tsx`, `theme/title.css`). Le censure nelle frasi sono una linea rossa con riflesso. Stile "pagina stampata" (scelta di Dom, 22/12/2026): filetti al posto delle card, angoli netti, niente sfumature né ombre (fa eccezione il tamburo), etichette da almeno 12px senza maiuscoletto; rosso su risposte, censure, categoria e punti; scelte attive e notizia vera su fascia invertita (`--slab`). Stile giornale/tabloid, professionale, senza emoji come icone, soggetti originali. Due edizioni come set di token CSS (`src/theme/tokens.css`), scelta per dispositivo, si cambia dalla home:
 - Edizione della sera (scura): sfondo #0A0A0A, testo #F1E9D8, rosso #D9574B; font Anton, Source Serif 4, IBM Plex Mono.
 - Il Quotidiano (chiara): sfondo #FAF7F0, testo #111111, rosso #9E2A36; font Playfair Display, Inter, Source Serif 4.
 Mockup di riferimento in `mockups/` e nei canvas di Claude Design. Font inclusi con `@fontsource` (`src/theme/fonts.ts`), niente Google Fonts.
@@ -85,15 +85,16 @@ mockups/     sorgenti dei mockup
 ```
 
 ## Stato
-Aggiornato al 18/12/2026 (round senza fretta). Cronologia completa in `docs/STORIA.md`.
+Aggiornato al 22/12/2026 (pagina stampata). Cronologia completa in `docs/STORIA.md`.
 - Gioco completo e provato con gli amici: lobby, tamburo condiviso, censura scelta dal narratore, scrittura con balle in diretta, lettura e correzione, voto, rivelazione, spiegazione, classifica, dibattito, tutorial, stanza di prova. La modalità attuale resta finché non arriva un nuovo feedback.
 - Database: migration 0001-0021 (l'ultima: `0021_flag_single_censor.sql`, da eseguire a mano prima del merge). La prossima è la 0022.
 - Segnalazione "troppo simile" del narratore, voto che aspetta tutti, cronometro spento di default, categoria nell'etichetta della notizia: provati da Dom (18/12). L'avviso della segnalazione è a tutto schermo finché non lo si tocca; con più censure il narratore segnala solo quelle da cambiare (non ancora provato su telefono).
+- Restyling "pagina stampata" su tutte le schermate (22/12): controllato con screenshot nelle due edizioni, anche a 320px con 12 giocatori; non ancora provato su telefoni veri. Nessuna migration.
 - Archivio: 531 fatti importati con `facts_all.sql`, 250 verificati; si usano tutti (`fact_filter = all`). Con `verified` Animali (0), Geografia (3), Dark (16) e Scienza (17) restano quasi vuote.
 - Obiettivo finale: stampare Sotto Censura come gioco fisico; l'app è il banco di prova.
 
 Problemi aperti:
 - Nessun rate limit per IP (servirebbe una Edge Function); il tetto di 300 stanze e la pulizia sono solo un freno.
 - Riaccendere il cronometro a metà scrittura riparte sempre da 60 s.
-- Criterio "Estremi" da definire (l'opzione c'è ma non fa nulla).
+- Criterio "Estremi" da definire (l'opzione resta nei dati ma è stata tolta dalla lobby finché non fa qualcosa).
 - Tamburo condiviso, dibattito e restyling non provati a fondo su telefoni veri.

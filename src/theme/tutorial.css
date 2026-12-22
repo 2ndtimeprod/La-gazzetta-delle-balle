@@ -5,7 +5,7 @@
   padding: 18px 20px 20px; background: var(--bg); color: var(--ink); border-top: var(--mast-top); box-shadow: 0 30px 60px -20px rgba(0,0,0,.7);
   animation: tu-in .45s cubic-bezier(.2,.9,.3,1.15) both; touch-action: pan-y; }
 .tu-top { display: flex; justify-content: space-between; align-items: center; }
-.tu-top .theme-btn { font: var(--meta-w) 10.5px/1 var(--f-meta); letter-spacing: var(--meta-track); text-transform: uppercase; padding: 7px 10px; }
+.tu-top .theme-btn { font: var(--meta-w) 12px/1 var(--f-meta); letter-spacing: var(--meta-track); padding: 7px 10px; }
 .tu-slide { display: flex; flex-direction: column; gap: 10px; min-height: 452px; animation: tu-slide .4s cubic-bezier(.2,.8,.2,1) both; }
 .tu-slide .kicker { align-self: flex-start; }
 .tu-body { font-size: 17px; line-height: 1.5; text-wrap: pretty; }

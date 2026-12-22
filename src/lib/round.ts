@@ -20,6 +20,13 @@ export function roles(state: GameState) {
   return { me, isNarrator, isHost, narratorOff, canAdvance: isNarrator || (isHost && narratorOff) };
 }
 
+// Chi narra il round dopo: il narratore fisso, o il prossimo nell'ordine della lobby (stessa regola di `private.start_round`).
+export const nextNarrator = (state: GameState) => {
+  const { fixed_narrator: fixed } = state.room;
+  const order = [...state.players].sort((a, b) => a.seat - b.seat);
+  return fixed ? order.find((p) => p.id === fixed) : order[(state.round!.idx + 1) % order.length];
+};
+
 // Un dibattito è in corso (orologio del server).
 export const debateLive = (state: GameState) => {
   const u = state.round?.debate_until;
