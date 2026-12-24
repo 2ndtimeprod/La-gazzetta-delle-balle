@@ -4,7 +4,7 @@
 # Il filtro "solo verificati" non richiede reimport: update app_config set value='verified' where key='fact_filter';
 import collections, json, subprocess, sys, tempfile, os
 args = [a for a in sys.argv[1:] if not a.startswith('--')]
-xlsx = args[0] if args else 'data/Balle_credibili_archivio_v12.xlsx'
+xlsx = args[0] if args else 'data/Balle_credibili_archivio_v14.xlsx'
 dry = '--dry-run' in sys.argv
 here = os.path.dirname(os.path.abspath(__file__))
 tmp = tempfile.mkdtemp()

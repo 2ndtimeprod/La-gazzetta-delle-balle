@@ -469,10 +469,10 @@ ok((await db.query(`select count(*) c from public.facts where private.fact_ok(st
 await db.exec(readFileSync('supabase/seed/facts_all.sql', 'utf8'));
 await db.exec(readFileSync('supabase/seed/facts_all.sql', 'utf8'));
 const cnt = async (w) => (await db.query(`select count(*)::int c from public.facts where ${w}`)).rows[0].c;
-ok(await cnt('true') >= 531, 'archivio completo importato (upsert rieseguibile, >= 531 fatti)');
+ok(await cnt('true') >= 830, 'archivio completo importato (upsert rieseguibile, >= 830 fatti)');
 for (const cat of ['History', 'Pop culture', 'Geography', 'Animal kingdom', 'Science', 'Food & Drink', 'Dark/Politically incorrect']) {
   const q = `categoria='${cat}'`;
-  ok(await cnt(q) >= 40, `${cat}: almeno 40 fatti con filtro "all"`);
+  ok(await cnt(q) >= 117, `${cat}: almeno 117 fatti con filtro "all"`);
   console.log(`     (nota: ${cat} con "verified" = ${await cnt(q + ` and stato='Verificato'`)} fatti)`);
 }
 await db.exec(`update public.app_config set value='all' where key='fact_filter'`);
