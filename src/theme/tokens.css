@@ -1,4 +1,4 @@
-/* Due edizioni, stesso impianto. La testata è sempre Playfair Display corsivo 900.
+/* Due edizioni, stesso impianto. Niente corsivi (Dom, 24/12/2026): note, etichette e segnaposto in IBM Plex Mono (--f-note).
    "Pagina stampata" (22/12/2026): filetti al posto delle card, niente sfumature né ombre; il rosso resta a censure, risposte, categoria e punti (Dom, 22/12/2026).
    --slab è la carta invertita: scelte attive e notizia vera. */
 :root, [data-theme="quotidiano"] {
@@ -17,18 +17,18 @@
   --capsule: linear-gradient(180deg, #2A2520 0%, #141210 100%);
   --r-tile: 4px; --r-btn: 4px; --r-field: 4px;
   --tx: rgba(17,17,17,.08); --tsh: rgba(17,17,17,.12); --shine: #E58A93;
-  --f-mast: 'Playfair Display', Georgia, serif;
+  --f-note: 'IBM Plex Mono', ui-monospace, monospace;
   --f-head: 'Playfair Display', Georgia, serif; --head-w: 900; --head-case: none; --head-track: -.6px; --head-size: 40px;
   --f-body: 'Source Serif 4', Georgia, serif;
-  --f-meta: 'Inter', system-ui, sans-serif; --meta-w: 600; --meta-track: .2px;
+  --f-meta: var(--f-note); --meta-w: 500; --meta-track: .4px;
   --f-btn: 'Inter', system-ui, sans-serif; --btn-w: 800; --btn-size: 16px; --btn-track: 0;
-  --f-num: 'Source Serif 4', Georgia, serif; --num-style: italic; --num-w: 700;
+  --f-num: 'Source Serif 4', Georgia, serif; --num-w: 700;
   --mast-top: 4px double var(--rule);
   --shadow: 0 0 transparent;
   --tray-bg: linear-gradient(180deg, #FFFFFF 0%, #F6F0E4 100%);
   --tray-ring: 0 0 0 1px rgba(17,17,17,.1), inset 0 1px 0 #FFFFFF, 0 22px 40px -22px rgba(17,17,17,.45);
   --strip: #FFFDF8; --strip-alt: #F1EBDD; --strip-ink: #111111; --strip-special: #1E1B18; --strip-special-ink: #FAF7F0;
-  --strip-font: 'Playfair Display', serif; --strip-style: italic; --strip-w: 900; --strip-case: none; --strip-size: 27px;
+  --strip-font: 'Playfair Display', serif; --strip-w: 900; --strip-case: none; --strip-size: 27px;
   --strip-rule: 1px solid rgba(17,17,17,.12); --drum-back: #2A2520;
   --bezel: rgba(17,17,17,.12); --bezel-dark: rgba(17,17,17,.06); --tray-ink: #5C574E;
   --stud: radial-gradient(circle at 35% 30%, #FFFFFF 0%, #D9CFB8 45%, #7A6F58 100%);
@@ -53,15 +53,14 @@
   --r-tile: 4px; --r-btn: 4px; --r-field: 4px;
   --tx: rgba(241,233,216,.07); --tsh: rgba(0,0,0,.6); --shine: #F3D2A8;
   --f-head: 'Anton', Impact, sans-serif; --head-w: 400; --head-case: uppercase; --head-track: .3px; --head-size: 44px;
-  --f-meta: 'IBM Plex Mono', ui-monospace, monospace; --meta-w: 500; --meta-track: .4px;
   --f-btn: 'Anton', Impact, sans-serif; --btn-w: 400; --btn-size: 20px; --btn-track: .6px;
-  --f-num: 'Anton', Impact, sans-serif; --num-style: normal; --num-w: 400;
+  --f-num: 'Anton', Impact, sans-serif; --num-w: 400;
   --mast-top: 3px solid var(--rule);
   --shadow: 0 0 transparent;
   --tray-bg: linear-gradient(180deg, #1C1C1C 0%, #111111 100%);
   --tray-ring: 0 0 0 1px rgba(241,233,216,.09), inset 0 1px 0 rgba(255,244,220,.07), 0 26px 44px -22px rgba(0,0,0,.95);
   --strip: #EEE5D2; --strip-alt: #E2D8C3; --strip-ink: #0A0A0A; --strip-special: #DDB85A; --strip-special-ink: #0A0A0A;
-  --strip-font: 'Anton', Impact, sans-serif; --strip-style: normal; --strip-w: 400; --strip-case: uppercase; --strip-size: 29px;
+  --strip-font: 'Anton', Impact, sans-serif; --strip-w: 400; --strip-case: uppercase; --strip-size: 29px;
   --strip-rule: 1px solid rgba(21,18,14,.18); --drum-back: #060606;
   --bezel: rgba(241,233,216,.1); --bezel-dark: rgba(0,0,0,.6); --tray-ink: #B8AE9A;
   --stud: radial-gradient(circle at 35% 30%, #FFF1C8 0%, #C9A866 45%, #5A4626 100%);

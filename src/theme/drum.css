@@ -17,7 +17,7 @@
 .face.dark { background: var(--accent); color: var(--accent-ink); }
 .face .code, .face .num { width: 36px; font: var(--meta-w) 12px/1 var(--f-meta); letter-spacing: var(--meta-track); }
 .face .num { text-align: right; }
-.face .lbl { flex: 1; text-align: center; white-space: nowrap; font-family: var(--strip-font); font-style: var(--strip-style); font-weight: var(--strip-w);
+.face .lbl { flex: 1; text-align: center; white-space: nowrap; font-family: var(--strip-font); font-weight: var(--strip-w);
   text-transform: var(--strip-case); font-size: var(--strip-size); line-height: 1.05; }
 .face .shade { position: absolute; inset: -4px 0; background: #000; opacity: 0; pointer-events: none; }
 .stud { position: absolute; top: -5px; width: 10px; height: 10px; border-radius: 50%; background: var(--stud); box-shadow: 0 1px 1px rgba(0,0,0,.6); z-index: 1; }
