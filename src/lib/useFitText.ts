@@ -6,6 +6,7 @@ export function useFitText<T extends HTMLElement>(dep: string) {
   useLayoutEffect(() => {
     const fit = () => {
       const el = ref.current; if (!el) return;
+      el.style.transition = 'none'; // con meno animazioni attivo, base.css dà a tutto una transizione: si misurerebbe il corpo vecchio
       el.style.fontSize = '';
       const k = el.clientWidth / el.scrollWidth;
       if (k < 1) el.style.fontSize = `${Math.max(16, Math.floor(parseFloat(getComputedStyle(el).fontSize) * k) - 1)}px`;
