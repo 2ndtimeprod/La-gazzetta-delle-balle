@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { startWriting } from '../../lib/api';
 import { archiveHole, censorPreview } from '../../lib/censor';
 import { CATEGORIE, type RoundProps } from '../../lib/round';
@@ -6,6 +6,7 @@ import { useAct } from '../../lib/useAct';
 import { vibrate } from '../../lib/drum';
 import RoundHeader from '../../components/RoundHeader';
 import Sentence from '../../components/Sentence';
+import ReportFact from '../../components/ReportFact';
 import Toast from '../../components/Toast';
 
 // Tamburo fermo: il narratore vede la frase intera, senza nulla censurato, e tocca le parole da nascondere.
@@ -16,7 +17,16 @@ export default function Censor({ session, state, refresh, onDone }: RoundProps &
   const tokens = r.tokens!;
   const archive = useMemo(() => archiveHole(tokens), [tokens]);
   const [sel, setSel] = useState<Set<number>>(() => new Set());
-  const { err, busy, run } = useAct(refresh);
+  const [swapped, setSwapped] = useState(false); // frase scartata: tutto fermo finché non arriva la nuova
+  const act = useAct(refresh);
+  const { err, run } = act;
+  const busy = act.busy || swapped;
+  useEffect(() => { // se la rilettura fallisce si riprova, altrimenti la schermata resterebbe ferma
+    if (!swapped) return;
+    const t = setInterval(refresh, 3000);
+    return () => clearInterval(t);
+  }, [swapped, refresh]);
+  useEffect(() => { window.scrollTo(0, 0); }, []); // anche quando arriva una frase nuova
   const pv = censorPreview(tokens, sel);
   const isArchive = sel.size === archive.size && [...sel].every((i) => archive.has(i));
   const problem = sel.size === 0 ? 'Tocca almeno una parola da censurare'
@@ -63,6 +73,7 @@ export default function Censor({ session, state, refresh, onDone }: RoundProps &
       <div className="actions">
         <button className={`btn primary${busy ? ' busy' : ''}`} disabled={busy || !!problem} onClick={publish}>Manda in stampa</button>
         <Toast msg={err} />
+        <ReportFact session={session} disabled={busy} refresh={refresh} onSwapped={() => setSwapped(true)} />
       </div>
     </main>
   );

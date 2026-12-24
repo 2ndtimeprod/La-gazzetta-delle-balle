@@ -24,7 +24,7 @@ const fails_with = async (msg, fn, ...args) => { try { await rpc(fn, ...args); r
   catch (e) { return e.message.includes(msg); } };
 
 // --- Sicurezza: anon non legge i dati segreti
-for (const t of ['facts', 'bluffs', 'votes', 'round_options', 'player_secrets', 'app_config', 'round_points', 'player_presence', 'round_pending']) {
+for (const t of ['facts', 'bluffs', 'votes', 'round_options', 'player_secrets', 'app_config', 'round_points', 'player_presence', 'round_pending', 'fact_reports']) {
   let denied = false;
   try { await as('anon', `select * from public.${t}`); } catch { denied = true; }
   ok(denied, `anon non può leggere ${t}`);
@@ -474,6 +474,33 @@ ok((await db.query(`select count(*) c from public.facts where private.fact_ok(st
   ok((await gs(ps, o1)).round.my_flag_parts === null && (await gs(ps, o1)).round.my_flagged, 'vecchia flag_bluff: tutte le censure (flag_parts null)');
   ok(await fails_with('still_close', 'submit_bluff', ps[0].code, o1.player_id, o1.secret, ['Un bambino scozzese vide', 'nella pipa dello zio']), 'tutte segnalate: vanno cambiate tutte');
 }
+
+// --- Frasi segnalate (0023): registro, cambio frase, fuori da tutte le partite finché non sono riviste
+{ const ps = await mkRoom(['H', 'A', 'B']); for (const p of ps) await hb(ps, p);
+  await act(ps, 'start_game', ps[0]);
+  const n = ps[0], o = ps[1], q1 = async (sql, x = []) => (await db.query(sql, x)).rows;
+  ok(await fails_with('bad_phase', 'report_fact', ps[0].code, n.player_id, n.secret, 'altro'), 'segnalata: non prima del tamburo');
+  const sp = await act(ps, 'spin', n); if (sp.face === 'Jolly') await act(ps, 'pick_category', n, 'Science');
+  const pend = async () => (await q1(`select p.* from public.round_pending p join public.rounds r on r.id = p.round_id where r.room_code = $1`, [ps[0].code]))[0];
+  const p0 = await pend();
+  ok(await fails_with('not_narrator', 'report_fact', ps[0].code, o.player_id, o.secret, 'altro'), 'segnalata: solo il narratore');
+  ok(await fails_with('bad_reason', 'report_fact', ps[0].code, n.player_id, n.secret, 'boh'), 'segnalata: motivo non valido rifiutato');
+  await db.query(`insert into public.facts (id, categoria, frase, risposte, spiegazione, stato) values ('TST-1', $1, 'Prova ____.', '{uno}', '', 'Verificato')`, [p0.category]);
+  const before = JSON.stringify((await gs(ps, n)).round.tokens);
+  ok(await act(ps, 'report_fact', n, 'scritta_male') === true, 'segnalata: arriva un\'altra frase');
+  const p1 = await pend(), rep = await q1(`select * from public.fact_reports`);
+  ok(p1.fact_id !== p0.fact_id && p1.category === p0.category && JSON.stringify((await gs(ps, n)).round.tokens) !== before, 'segnalata: frase nuova, stessa categoria');
+  ok(rep.length === 1 && rep[0].fact_id === p0.fact_id && rep[0].motivo === 'scritta_male' && rep[0].frase && rep[0].room_code === ps[0].code, 'segnalata: registro con id, testo, motivo e stanza');
+  let more = true, k = 0; while (more && k++ < 200) more = await act(ps, 'report_fact', n, 'altro');
+  const last = await pend();
+  ok(more === false && last.fact_id, 'segnalata: categoria esaurita, il narratore tiene la frase che ha');
+  const draw = async () => (await q1(`select private.draw_fact('ZZZZ', $1) d`, [p0.category]))[0].d;
+  ok(await draw() === null, 'segnalata: fuori anche dalle altre stanze');
+  await db.query(`update public.fact_reports set rivista = true where fact_id = $1`, [p0.fact_id]);
+  ok(await draw() === p0.fact_id, 'segnalata: rivista, torna nel gioco');
+  await act(ps, 'start_writing', n);
+  ok((await gs(ps, n)).round.phase === 'writing', 'segnalata: il round prosegue');
+  await db.exec(`delete from public.fact_reports`); }
 
 // --- Archivio completo (supabase/seed/facts_all.sql): carico, riesecuzione e filtro per categoria
 await db.exec(readFileSync('supabase/seed/facts_all.sql', 'utf8'));

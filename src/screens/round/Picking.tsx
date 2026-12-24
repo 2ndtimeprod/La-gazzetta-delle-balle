@@ -53,7 +53,8 @@ export default function Picking({ session, state, refresh, onHold, onReveal }: R
   const chooser = isNarrator && r.phase === 'picking' && r.jolly && !r.pending && (landed === 'Jolly' || landed === null);
   const censor = isNarrator && r.phase === 'picking' && !!r.tokens && (ready || !spun.current);
 
-  if (censor) return <Censor session={session} state={state} refresh={refresh} onDone={() => onHold(false)} />;
+  // key: con una frase nuova (segnalata la vecchia) la scelta delle parole riparte da zero
+  if (censor) return <Censor key={r.tokens!.map((t) => t.t).join(' ')} session={session} state={state} refresh={refresh} onDone={() => onHold(false)} />;
 
   if (chooser && landed === null) {
     // rientro dopo un Jolly: niente tamburo, si sceglie e basta
