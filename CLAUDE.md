@@ -71,7 +71,7 @@ Nome dell'app: "Sotto Censura" (decisione di Dom, 21/11/2026; prima "La Gazzetta
 - Edizione della sera (scura): sfondo #0A0A0A, testo #F1E9D8, rosso #D9574B; font Anton, Source Serif 4, IBM Plex Mono.
 - Il Quotidiano (chiara): sfondo #FAF7F0, testo #111111, rosso #9E2A36; font Playfair Display, Inter (pulsanti), Source Serif 4, IBM Plex Mono.
 Mockup di riferimento in `mockups/` e nei canvas di Claude Design. Font inclusi con `@fontsource` (`src/theme/fonts.ts`), niente Google Fonts.
-Anteprime con dati finti solo in `npm run dev` (`src/dev/Anteprima.tsx`): `/?anteprima=home|categoria|edizione|tutorial|lobby|tamburo|tamburo-dark|censura|censurato|scrive|segnalata|segnalata2|narratore|narratore2|lettura|ascolta|vota|rivela|rivela-narratore|spiega|punti|fine` (per `categoria`: `&cat=Science`). Stanza di prova con 4 giocatori su un solo telefono: `/?prova` (funziona anche in produzione e nelle anteprime Vercel).
+Anteprime con dati finti solo in `npm run dev` (`src/dev/Anteprima.tsx`): `/?anteprima=home|categoria|edizione|tutorial|lobby|tamburo|tamburo-dark|censura|censurato|scrive|segnalata|segnalata2|narratore|narratore2|lettura|ascolta|vota|rivela|rivela-narratore|spiega|punti|fine|fine-pari|fine-12|fine-zero|fine-senza` (per `categoria`: `&cat=Science`). Stanza di prova con 4 giocatori su un solo telefono: `/?prova` (funziona anche in produzione e nelle anteprime Vercel).
 
 ## Struttura del repo
 ```
@@ -87,12 +87,13 @@ mockups/     sorgenti dei mockup
 ## Stato
 Aggiornato al 24/12/2026 (archivio v14). Cronologia completa in `docs/STORIA.md`.
 - Gioco completo e provato con gli amici: lobby, tamburo condiviso, censura scelta dal narratore, scrittura con balle in diretta, lettura e correzione, voto, rivelazione, spiegazione, classifica, dibattito, tutorial, stanza di prova. La modalità attuale resta finché non arriva un nuovo feedback.
-- Database: migration 0001-0021 (l'ultima: `0021_flag_single_censor.sql`, da eseguire a mano prima del merge). La prossima è la 0022.
+- Database: migration 0001-0022 (l'ultima: `0022_final_stats.sql`, statistiche di fine partita in sola lettura, da applicare prima del merge). La prossima è la 0023.
 - Segnalazione "troppo simile" del narratore, voto che aspetta tutti, cronometro spento di default, categoria nell'etichetta della notizia: provati da Dom (18/12). L'avviso della segnalazione è a tutto schermo finché non lo si tocca; con più censure il narratore segnala solo quelle da cambiare (non ancora provato su telefono).
 - Restyling "pagina stampata" su tutte le schermate (22/12): controllato con screenshot nelle due edizioni, anche a 320px con 12 giocatori; non ancora provato su telefoni veri. Nessuna migration.
 - Archivio v14 (24/12): 840 fatti, 120 per categoria (obiettivo di Dom); nel gioco 830, fuori i 10 dell'Ultim'ora. Da importare nel database con `facts_all.sql`. 253 verificati, i 299 nuovi quasi tutti a memoria; si usano tutti (`fact_filter = all`). Con `verified` Animali (1), Geografia (4), Dark (17), Scienza (17) e Storia (26) restano quasi vuote.
 - Stanza di prova (24/12): cambio giocatore senza "Caricamento" né animazioni d'ingresso, un solo canale Realtime per stanza, battiti di tutti i giocatori finti (prima partivano solo per quello attivo, gli altri finivano offline). Nessuna migration; non ancora provato su telefono.
-- Via tutti i corsivi (24/12): IBM Plex Mono al loro posto nelle due edizioni, controllato con screenshot su tutte le schermate a 390 e 320px. La schermata finale (podio) è da ridisegnare, in un thread a parte.
+- Via tutti i corsivi (24/12): IBM Plex Mono al loro posto nelle due edizioni, controllato con screenshot su tutte le schermate a 390 e 320px.
+- Fine partita: "Le pagelle" al posto del podio (scelta di Dom, 24/12). Titolo e commento per ogni giocatore ricavati dai voti (`lib/pagelle.ts`, regole e testi), con la balla più creduta di chi vince. Senza la 0022 restano solo nomi e punti.
 - Obiettivo finale: stampare Sotto Censura come gioco fisico; l'app è il banco di prova.
 
 Problemi aperti:

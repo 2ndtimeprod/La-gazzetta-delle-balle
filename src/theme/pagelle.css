@@ -1,0 +1,23 @@
+/* Pagelle di fine partita (screens/Finished.tsx): chi vince a tutta riga, poi punti grandi, titolo rosso e commento. */
+.pagelle { display: flex; flex-direction: column; }
+.pagelle p { margin: 0; font-size: 15px; line-height: 1.35; color: var(--muted); text-wrap: pretty; }
+.pagelle .nm, .pagelle .pts { font-family: var(--f-head); font-weight: var(--head-w); letter-spacing: var(--head-track); font-variant-numeric: lining-nums; }
+.pagelle .nm { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; text-transform: var(--head-case); }
+.pagelle .tag { flex-shrink: 0; }
+.pg-titolo { color: var(--accent); font-weight: 700; font-size: 17px; line-height: 1.25; }
+
+.pg-primo { display: flex; flex-direction: column; gap: 6px; padding: 4px 0 16px; border-bottom: 3px double var(--rule); }
+.pg-testa { display: flex; align-items: baseline; gap: 16px; font-size: calc(min(112px, 29vw) * var(--board-k) * var(--board-k)); }
+.pg-testa .nm { margin: 0; flex: 1; font-size: 1em; line-height: 1.15; }
+.pg-testa .pts { line-height: 1.15; }
+.pg-primo .pg-titolo { font: var(--head-w) calc(30px * var(--board-k))/1.1 var(--f-head); letter-spacing: var(--head-track); text-transform: var(--head-case); }
+.pg-primo p { font-size: 16px; }
+.pari .pg-testa { font-size: calc(64px * var(--board-k)); }
+
+.pagelle ol { list-style: none; margin: 0; padding: 0; }
+.pagelle li { display: flex; gap: 14px; padding: 13px 0; border-bottom: 1px solid var(--hair); animation: rise .5s cubic-bezier(.2,.8,.2,1) both; }
+.pagelle li > .pts { flex-shrink: 0; min-width: 44px; font-size: calc(56px * var(--board-k)); line-height: 1; }
+.pagelle li > div { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.pg-nome { display: flex; align-items: baseline; gap: 8px; }
+.pg-nome .nm { font-size: 24px; line-height: 1.15; }
+.pagelle li:nth-child(2) { animation-delay: .07s } .pagelle li:nth-child(3) { animation-delay: .14s } .pagelle li:nth-child(4) { animation-delay: .21s } .pagelle li:nth-child(n+5) { animation-delay: .28s }

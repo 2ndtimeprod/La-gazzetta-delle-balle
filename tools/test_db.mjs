@@ -168,6 +168,8 @@ if (s.round.narrator_id !== host.player_id) {
   ok(await fails_with('narrator_online', 'skip_narrator', C, host.player_id, host.secret), 'il direttore non salta un narratore presente');
 }
 
+ok(await fails_with('bad_phase', 'final_stats', C, host.player_id, host.secret), 'pagelle: non disponibili a partita in corso');
+
 // --- Fine partita: gioca i round restanti con balle subito sbagliate e voti per la vera
 for (let i = 1; i < 3; i++) {
   s = await st(host); narr = narrIs(s);
@@ -180,6 +182,14 @@ for (let i = 1; i < 3; i++) {
   await call('advance', narr); await call('advance', narr); await call('advance', narr); await call('advance', narr);
 }
 s = await st(host);
+{ // Pagelle (0022): nel round 0 i due hanno votato la vera; poi un voto spostato a mano su una balla
+  const z = others[0], y = others[1];
+  const f1 = await call('final_stats', host);
+  ok(Object.keys(f1).length === 3 && f1[z.player_id].truths === 1 && f1[z.player_id].cast === 1 && f1[z.player_id].lies === 1 && f1[z.player_id].fooled === 0 && f1[z.player_id].best === null, 'pagelle: notizie vere, voti e balle contati');
+  await db.query(`update public.votes set option_id = $1 where voter_id = $2`, [bluffOpt, y.player_id]);
+  const f2 = await call('final_stats', a);
+  ok(f2[y.player_id].truths === 0 && f2[z.player_id].fooled === 1 && f2[z.player_id].best.parts[0] === 'zébra 0' && f2[z.player_id].best.frase.includes('____'), 'pagelle: voti presi e balla più creduta');
+  ok(await fails_with('unauthorized', 'final_stats', C, a.player_id, b.secret), 'pagelle: segreto sbagliato rifiutato'); }
 ok(s.room.phase === 'finished', 'partita finita dopo giri x giocatori round');
 ok(s.players.reduce((t, p) => t + p.score, 0) === 2, 'punteggi totali coerenti (2)');
 

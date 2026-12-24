@@ -20,6 +20,8 @@ export type RoundState = {
   my_bluff?: string[] | null; my_flagged?: boolean; my_flag_parts?: number[] | null; submitted?: string[];
   options?: Option[]; option_count?: number; voted?: string[]; my_vote?: number | null; points?: Record<string, number>;
 };
+// Statistiche di fine partita (final_stats): voti dati, notizie vere riconosciute, balle scritte, voti presi, balla più creduta.
+export type Stats = { cast: number; truths: number; lies: number; fooled: number; best: { frase: string; parts: string[]; votes: number } | null };
 export type GameState = {
   now: string; me: string;
   room: { code: string; host_player_id: string; settings: Settings; phase: string; round_index: number; fixed_narrator?: string | null };
@@ -85,6 +87,7 @@ export async function joinRoom(code: string, name: string): Promise<Session> {
 const who = (s: Session) => ({ p_code: s.code, p_player: s.playerId, p_secret: s.secret });
 
 export const getState = (s: Session) => rpc<GameState>('get_state', who(s));
+export const finalStats = (s: Session) => rpc<Record<string, Stats>>('final_stats', who(s));
 export const startGame = (s: Session) => rpc<void>('start_game', who(s));
 export const heartbeat = (s: Session) => rpc<void>('heartbeat', who(s));
 export const skipNarrator = (s: Session) => rpc<void>('skip_narrator', who(s));

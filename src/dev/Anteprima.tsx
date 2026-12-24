@@ -15,8 +15,9 @@ import Scores from '../screens/round/Scores';
 import RoundHeader from '../components/RoundHeader';
 import Drum from '../components/Drum';
 import CategoryReveal from '../components/CategoryReveal';
+import { FINALI } from './finale';
 
-// Solo in sviluppo (npm run dev): /?anteprima=lobby|tamburo|censura|censurato|scrive|segnalata|segnalata2|narratore|narratore2|lettura|ascolta|vota|rivela|spiega|punti|fine
+// Solo in sviluppo (npm run dev): /?anteprima=lobby|tamburo|censura|censurato|scrive|segnalata|segnalata2|narratore|narratore2|lettura|ascolta|vota|rivela|spiega|punti|fine|fine-pari|fine-12|fine-zero|fine-senza
 const S: Session = { code: 'KUBO', playerId: 'p1', secret: 's' };
 const P = ['Dom', 'Giulia', 'Ale', 'Bea', 'Marco'].map((name, i) => ({ id: `p${i + 1}`, name, score: [7, 9, 4, 6, 2][i], seat: i, connected: i !== 4 }));
 const FRASE = "Alla fine degli anni Novanta l'NSA vietò il Furby nei suoi uffici perché temeva che ____.";
@@ -79,12 +80,13 @@ export default function Anteprima({ which }: { which: string }) {
     spiega: state({ phase: 'explain', truth: ['imparasse segreti e li ripetesse in giro'],
       spiegazione: "Nel 1999 un memorandum interno dell'agenzia vietò i Furby negli edifici di Fort Meade: si credeva, a torto, che il pupazzo registrasse le conversazioni. In realtà non aveva alcuna memoria audio, ma il divieto restò in vigore per anni." }),
     punti: state({ phase: 'scores', points: { p1: 1, p2: 0, p3: 2, p4: 1 } }),
-    fine: state(null, 'p1', 'finished'),
     tamburo: state({ phase: 'picking', category: null }, 'p2'),
     censura: state({ phase: 'picking', category: null, pending: true, pending_category: 'Pop culture', tokens: TOKENS }, 'p2'),
     censurato: state({ custom: true, frase: '____ il Furby ____.', holes: 2, write_secs: 90, my_bluff: null }),
   }), []);
   const p = { session: S, refresh: noop };
+  const fine = FINALI[which];
+  if (fine) return <Finished session={S} state={{ ...state(null, 'p1', 'finished'), players: fine.players }} demo={fine.stats} onLeft={noop} />;
   switch (which) {
     case 'home': return <Home onSession={noop} />;
     case 'categoria': return <CategoryReveal face={new URLSearchParams(location.search).get('cat') ?? 'Food & Drink'} onDone={noop} />;
@@ -105,7 +107,6 @@ export default function Anteprima({ which }: { which: string }) {
     case 'rivela': return <Reveal {...p} state={st.rivela} />;
     case 'spiega': return <Explain {...p} state={st.spiega} />;
     case 'punti': return <Scores {...p} state={st.punti} />;
-    case 'fine': return <Finished {...p} state={st.fine} onLeft={noop} />;
     default: {
       const dark = which === 'tamburo-dark';
       return (
