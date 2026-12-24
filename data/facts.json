@@ -5033,7 +5033,7 @@
   "categoria": "Pop culture",
   "frase": "____ nacque nel 1963 per la pubblicità di un detersivo.",
   "risposte": [
-   "detersivo"
+   "Calimero"
   ],
   "spiegazione": "Il pulcino nero debuttò a Carosello per il detersivo Ava.",
   "stato": "Verificato"
@@ -5063,7 +5063,7 @@
   "categoria": "Pop culture",
   "frase": "Nel 1970 Raffaella Carrà fece scandalo in TV mostrando ____.",
   "risposte": [
-   "ombelico"
+   "l'ombelico"
   ],
   "spiegazione": "Successe a Canzonissima, sulla sigla “Ma che musica maestro”.",
   "stato": "Verificato"
@@ -5073,7 +5073,7 @@
   "categoria": "Pop culture",
   "frase": "Mina non ____ dal 1978",
   "risposte": [
-   "1978"
+   "performa in pubblico"
   ],
   "spiegazione": "L'ultimo concerto fu il 23 agosto 1978 alla Bussoladomani; da allora solo dischi.",
   "stato": "Verificato"
@@ -5093,7 +5093,7 @@
   "categoria": "Pop culture",
   "frase": "Sophia Loren è stata la prima a vincere l'Oscar per un ruolo ____.",
   "risposte": [
-   "inglese"
+   "non recitato in inglese"
   ],
   "spiegazione": "Vinse nel 1962 per “La ciociara”.",
   "stato": "Verificato"
@@ -5143,7 +5143,7 @@
   "categoria": "Pop culture",
   "frase": "Bud Spencer fu il primo italiano a ____ in meno di un minuto.",
   "risposte": [
-   "un minuto"
+   "nuotare i 100 metri stile libero"
   ],
   "spiegazione": "Fece 59\"5 nel 1950 a Salsomaggiore; poi nuotò alle Olimpiadi del 1952.",
   "stato": "Verificato"
@@ -5153,7 +5153,7 @@
   "categoria": "Pop culture",
   "frase": "Il nome Bud Spencer unisce l'attore Spencer Tracy e ____.",
   "risposte": [
-   "birra"
+   "una marca di birra"
   ],
   "spiegazione": "“Bud” viene dalla Budweiser, la sua birra preferita.",
   "stato": "Verificato"
@@ -5173,7 +5173,7 @@
   "categoria": "Pop culture",
   "frase": "Mike Bongiorno, simbolo della TV italiana, era ____.",
   "risposte": [
-   "New York"
+   "nato a New York"
   ],
   "spiegazione": "Nacque nel 1924 da famiglia italoamericana e diventò cittadino italiano solo nel 2003.",
   "stato": "Verificato"
@@ -5183,7 +5183,7 @@
   "categoria": "Pop culture",
   "frase": "Il cavallino della Ferrari era dipinto ____ della Prima guerra mondiale.",
   "risposte": [
-   "aereo"
+   "su un aereo"
   ],
   "spiegazione": "Era il simbolo di Francesco Baracca; la madre lo regalò a Enzo Ferrari come portafortuna.",
   "stato": "Verificato"
@@ -5193,7 +5193,7 @@
   "categoria": "Pop culture",
   "frase": "Prima delle auto, ____ costruiva trattori.",
   "risposte": [
-   "trattori"
+   "Ferruccio Lamborghini"
   ],
   "spiegazione": "Secondo la storia più nota, iniziò a fare auto dopo una lite con Enzo Ferrari per una frizione.",
   "stato": "Verificato"
@@ -5234,7 +5234,7 @@
   "categoria": "Pop culture",
   "frase": "Il volto di ____ è ispirato all'attore Rupert Everett.",
   "risposte": [
-   "Rupert Everett"
+   "Dylan Dog"
   ],
   "spiegazione": "Il disegnatore Claudio Villa lo prese a modello su suggerimento di Sclavi.",
   "stato": "Verificato"
@@ -5264,7 +5264,7 @@
   "categoria": "Pop culture",
   "frase": "Gigliola Cinquetti vinse l'Eurovision 1964 a soli ____.",
   "risposte": [
-   "16"
+   "16 anni"
   ],
   "spiegazione": "Con “Non ho l'età” portò all'Italia la prima vittoria all'Eurovision.",
   "stato": "Verificato"
@@ -5284,7 +5284,7 @@
   "categoria": "Pop culture",
   "frase": "Emilio Salgari descrisse la Malesia di Sandokan ____.",
   "risposte": [
-   "vista"
+   "senza averla mai vista"
   ],
   "spiegazione": "Non lasciò mai l'Italia: si documentava su libri, atlanti e giornali.",
   "stato": "Verificato"
@@ -5325,7 +5325,7 @@
   "categoria": "Pop culture",
   "frase": "Paolo Villaggio creò Fantozzi pensando a quando lavorava come ____.",
   "risposte": [
-   "acciaieria"
+   "impiegato in un'acciaieria"
   ],
   "spiegazione": "Lavorò per alcuni anni all'Italsider di Genova.",
   "stato": "Verificato"
@@ -5335,9 +5335,3021 @@
   "categoria": "Pop culture",
   "frase": "Paperinik, l'eroe mascherato di Paperino, è stato inventato ____.",
   "risposte": [
-   "Italia"
+   "in Italia"
   ],
   "spiegazione": "Nacque su Topolino nel 1969, da Elisa Penna, Guido Martina e Giovan Battista Carpi.",
   "stato": "Verificato"
+ },
+ {
+  "id": "GEO-053",
+  "categoria": "Geography",
+  "frase": "Oltre alla Torre, a Pisa ci sono ____.",
+  "risposte": [
+   "altri due campanili pendenti"
+  ],
+  "spiegazione": "Tutta la città poggia su un terreno molle.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "GEO-054",
+  "categoria": "Geography",
+  "frase": "La Cascata delle Marmore, in Umbria, è ____.",
+  "risposte": [
+   "artificiale"
+  ],
+  "spiegazione": "La crearono i Romani nel 271 a.C. per svuotare una palude.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "GEO-055",
+  "categoria": "Geography",
+  "frase": "A Roma c'è una collina fatta ____.",
+  "risposte": [
+   "di cocci di anfore"
+  ],
+  "spiegazione": "È il Monte Testaccio: i Romani ci buttavano i vasi dell'olio, circa 50 milioni.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "GEO-056",
+  "categoria": "Geography",
+  "frase": "Viganella, in Piemonte, ha uno specchio gigante sulla montagna per ____.",
+  "risposte": [
+   "avere il sole d'inverno"
+  ],
+  "spiegazione": "Da novembre a febbraio il paese restava all'ombra: ora lo specchio illumina la piazza.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "GEO-057",
+  "categoria": "Geography",
+  "frase": "In Liguria un paese di 300 abitanti sostiene di essere ____.",
+  "risposte": [
+   "uno stato indipendente"
+  ],
+  "spiegazione": "È Seborga: ha una principessa, una moneta e le guardie al confine.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "GEO-058",
+  "categoria": "Geography",
+  "frase": "Nel 1968 un ingegnere fondò uno stato su ____ davanti a Rimini.",
+  "risposte": [
+   "una piattaforma in mare"
+  ],
+  "spiegazione": "Era l'Isola delle Rose, con lingua e francobolli propri. L'Italia la fece saltare in aria.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "GEO-059",
+  "categoria": "Geography",
+  "frase": "Nel 1831 davanti alla Sicilia ____, e dopo pochi mesi sparì.",
+  "risposte": [
+   "spuntò un'isola"
+  ],
+  "spiegazione": "Era l'Isola Ferdinandea, la cima di un vulcano: tre paesi fecero in tempo a litigarsela.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "GEO-060",
+  "categoria": "Geography",
+  "frase": "Secondo la tradizione, i trulli si costruivano senza malta per ____.",
+  "risposte": [
+   "non pagare le tasse"
+  ],
+  "spiegazione": "Si smontavano in fretta: quando arrivavano gli ispettori non c'era più niente da tassare.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "GEO-061",
+  "categoria": "Geography",
+  "frase": "Nel 2012 il sindaco di un paese vicino a Caserta vietò ____.",
+  "risposte": [
+   "di morire"
+  ],
+  "spiegazione": "Falciano del Massico non aveva un cimitero: era una protesta per ottenerlo.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "GEO-062",
+  "categoria": "Geography",
+  "frase": "Roma si trova più a nord di ____.",
+  "risposte": [
+   "New York"
+  ],
+  "spiegazione": "New York è più o meno all'altezza di Napoli.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "GEO-063",
+  "categoria": "Geography",
+  "frase": "L'Etna ogni tanto soffia ____.",
+  "risposte": [
+   "anelli di fumo"
+  ],
+  "spiegazione": "Sono cerchi di vapore: nel 2024 ne ha sparati centinaia in pochi giorni.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "GEO-064",
+  "categoria": "Geography",
+  "frase": "A Trieste, nei giorni di bora, lungo le strade si tendevano ____.",
+  "risposte": [
+   "corde per aggrapparsi"
+  ],
+  "spiegazione": "Le raffiche più forti superano i 150 km/h.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "GEO-065",
+  "categoria": "Geography",
+  "frase": "A Roma ci sono più ____ che in tutto l'Egitto.",
+  "risposte": [
+   "obelischi antichi"
+  ],
+  "spiegazione": "Sono tredici: gli imperatori se li portavano a casa come trofei.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "GEO-066",
+  "categoria": "Geography",
+  "frase": "Nel 2011 gli abitanti di Samoa andarono a dormire ____ e si svegliarono ____.",
+  "risposte": [
+   "giovedì",
+   "sabato"
+  ],
+  "spiegazione": "Il paese cambiò fuso orario per commerciare meglio con l'Australia: quel venerdì non è mai esistito.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "GEO-067",
+  "categoria": "Geography",
+  "frase": "Tra due isole distanti solo 4 km c'è ____.",
+  "risposte": [
+   "quasi un giorno di fuso orario"
+  ],
+  "spiegazione": "Sono le Diomede, una russa e una americana.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "GEO-068",
+  "categoria": "Geography",
+  "frase": "Nel punto più isolato dell'oceano le persone più vicine sono spesso ____.",
+  "risposte": [
+   "gli astronauti"
+  ],
+  "spiegazione": "È il Punto Nemo, nel Pacifico: la terra più vicina è a 2.700 km.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "GEO-069",
+  "categoria": "Geography",
+  "frase": "In Alaska quasi tutti gli abitanti di una cittadina vivono ____.",
+  "risposte": [
+   "nello stesso palazzo"
+  ],
+  "spiegazione": "È Whittier: nel palazzo ci sono anche il negozio, la posta e la polizia.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "GEO-070",
+  "categoria": "Geography",
+  "frase": "In un paese tra Belgio e Olanda il confine passa ____.",
+  "risposte": [
+   "dentro le case"
+  ],
+  "spiegazione": "È Baarle: conta dove si trova la porta d'ingresso.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "GEO-071",
+  "categoria": "Geography",
+  "frase": "Tra Egitto e Sudan c'è un pezzo di deserto che ____.",
+  "risposte": [
+   "nessuno stato vuole"
+  ],
+  "spiegazione": "Chi reclama Bir Tawil deve rinunciare a una zona vicina, più ricca.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "GEO-072",
+  "categoria": "Geography",
+  "frase": "Per anni Canada e Danimarca si contesero un'isoletta lasciandoci ____.",
+  "risposte": [
+   "bottiglie di liquore"
+  ],
+  "spiegazione": "Ogni volta i militari cambiavano anche la bandiera. Nel 2022 se la sono divisa a metà.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "GEO-073",
+  "categoria": "Geography",
+  "frase": "Nel 2021 un contadino belga ____ per far passare il trattore.",
+  "risposte": [
+   "spostò il confine con la Francia"
+  ],
+  "spiegazione": "Una pietra del 1819 gli dava fastidio: il Belgio si allargò di due metri.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "GEO-074",
+  "categoria": "Geography",
+  "frase": "Nel 2007 l'esercito svizzero, per sbaglio, ____.",
+  "risposte": [
+   "invase il Liechtenstein"
+  ],
+  "spiegazione": "Circa 170 soldati si persero di notte, e nessuno se ne accorse.",
+  "stato": "Verificato"
+ },
+ {
+  "id": "GEO-075",
+  "categoria": "Geography",
+  "frase": "Nel 2012 si scoprì che un'isola segnata sulle mappe ____.",
+  "risposte": [
+   "non esisteva"
+  ],
+  "spiegazione": "Era Sandy Island, nel Pacifico: c'era anche su Google Maps.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "GEO-076",
+  "categoria": "Geography",
+  "frase": "In Turchia c'è una città che si chiama ____.",
+  "risposte": [
+   "Batman"
+  ],
+  "spiegazione": "Nel 2008 il sindaco minacciò di fare causa al regista del film.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "GEO-077",
+  "categoria": "Geography",
+  "frase": "Un paese austriaco ha dovuto cambiare nome perché ____.",
+  "risposte": [
+   "i turisti rubavano i cartelli"
+  ],
+  "spiegazione": "Si chiamava Fucking, che in inglese è una parolaccia.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "GEO-078",
+  "categoria": "Geography",
+  "frase": "Alle Olimpiadi del 1936 Haiti e Liechtenstein scoprirono di avere ____.",
+  "risposte": [
+   "la stessa bandiera"
+  ],
+  "spiegazione": "L'anno dopo il Liechtenstein aggiunse una corona alla sua.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "GEO-079",
+  "categoria": "Geography",
+  "frase": "Sulla bandiera del Mozambico c'è ____.",
+  "risposte": [
+   "un kalashnikov"
+  ],
+  "spiegazione": "Rappresenta la difesa del paese, accanto a una zappa e a un libro.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "GEO-080",
+  "categoria": "Geography",
+  "frase": "La Bolivia ha una Marina militare ma non ha ____.",
+  "risposte": [
+   "il mare"
+  ],
+  "spiegazione": "Perse la costa in una guerra nell'Ottocento: i marinai si allenano su un lago.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "GEO-081",
+  "categoria": "Geography",
+  "frase": "In Bolivia c'è un albergo costruito ____.",
+  "risposte": [
+   "con blocchi di sale"
+  ],
+  "spiegazione": "Agli ospiti chiedono di non leccare i muri.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "GEO-082",
+  "categoria": "Geography",
+  "frase": "La cima più lontana dal centro della Terra non è l'Everest ma ____.",
+  "risposte": [
+   "un vulcano dell'Ecuador"
+  ],
+  "spiegazione": "È il Chimborazo: la Terra è un po' più larga all'equatore.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "GEO-083",
+  "categoria": "Geography",
+  "frase": "La cascata più alta del mondo si trova ____.",
+  "risposte": [
+   "sott'acqua"
+  ],
+  "spiegazione": "È tra la Groenlandia e l'Islanda: l'acqua fredda precipita sotto quella calda per oltre 3 km.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "GEO-084",
+  "categoria": "Geography",
+  "frase": "In Etiopia l'anno ha ____.",
+  "risposte": [
+   "13 mesi"
+  ],
+  "spiegazione": "Il loro calendario è indietro di sette-otto anni: il 2000 l'hanno festeggiato nel 2007.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "GEO-085",
+  "categoria": "Geography",
+  "frase": "Nel 2016 la Svezia attivò un numero di telefono per parlare con ____.",
+  "risposte": [
+   "uno svedese a caso"
+  ],
+  "spiegazione": "Rispondevano dei volontari: in meno di tre mesi arrivarono quasi 200.000 chiamate.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "GEO-086",
+  "categoria": "Geography",
+  "frase": "In Svezia stanno spostando di qualche chilometro ____.",
+  "risposte": [
+   "un'intera città"
+  ],
+  "spiegazione": "È Kiruna: la miniera di ferro lì sotto fa cedere il terreno.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "GEO-087",
+  "categoria": "Geography",
+  "frase": "In un villaggio giapponese gli abitanti vengono sostituiti da ____.",
+  "risposte": [
+   "bambole a grandezza naturale"
+  ],
+  "spiegazione": "A Nagoro una donna ne cuce una per chi muore o se ne va.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "GEO-088",
+  "categoria": "Geography",
+  "frase": "Al confine con il Sud, la Corea del Nord ha costruito ____.",
+  "risposte": [
+   "un villaggio finto"
+  ],
+  "spiegazione": "Secondo il Sud le case sono vuote e le luci si accendono con un timer.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "GEO-089",
+  "categoria": "Geography",
+  "frase": "In Cina hanno costruito la copia identica di ____.",
+  "risposte": [
+   "un intero paese austriaco"
+  ],
+  "spiegazione": "È Hallstatt, chiesa compresa: gli abitanti di quello vero non ne sapevano niente.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "GEO-090",
+  "categoria": "Geography",
+  "frase": "Dove oggi c'è l'aeroporto di Amsterdam, nel 1573 si combatté ____.",
+  "risposte": [
+   "una battaglia navale"
+  ],
+  "spiegazione": "Lì c'era un lago, prosciugato nell'Ottocento.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "GEO-091",
+  "categoria": "Geography",
+  "frase": "Nel 1968 un americano comprò ____ e lo portò in Arizona.",
+  "risposte": [
+   "il ponte di Londra"
+  ],
+  "spiegazione": "Fu smontato pietra per pietra e rimontato su un lago, in mezzo al deserto.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "GEO-092",
+  "categoria": "Geography",
+  "frase": "Nell'isola abitata più isolata del mondo due dei pochi cognomi sono ____.",
+  "risposte": [
+   "italiani"
+  ],
+  "spiegazione": "Nel 1892 a Tristan da Cunha naufragarono due marinai di Camogli, e ci restarono.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "GEO-093",
+  "categoria": "Geography",
+  "frase": "A Churchill, in Canada, le auto restano aperte per ____.",
+  "risposte": [
+   "chi scappa da un orso polare"
+  ],
+  "spiegazione": "La città è sulla rotta degli orsi, e ha anche una prigione per loro.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "GEO-094",
+  "categoria": "Geography",
+  "frase": "Nel 1977 l'Argentina mandò in Antartide una donna incinta per ____.",
+  "risposte": [
+   "farla partorire lì"
+  ],
+  "spiegazione": "Voleva rafforzare le sue pretese sul territorio. Nacque Emilio Palma.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "GEO-095",
+  "categoria": "Geography",
+  "frase": "Una piccola isola dei Caraibi si è arricchita grazie ai ____.",
+  "risposte": [
+   "siti internet che finiscono in .ai"
+  ],
+  "spiegazione": "È la sigla di Anguilla, assegnata per caso molto prima del boom dell'intelligenza artificiale.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "GEO-096",
+  "categoria": "Geography",
+  "frase": "In Svizzera ci sono abbastanza ____ per tutti gli abitanti.",
+  "risposte": [
+   "rifugi antiatomici"
+  ],
+  "spiegazione": "Lo prevede una legge degli anni '60. Molti li usano come cantina.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "GEO-097",
+  "categoria": "Geography",
+  "frase": "Nella Valle della Morte, in California, alcuni sassi ____.",
+  "risposte": [
+   "si spostano da soli"
+  ],
+  "spiegazione": "Li spinge il vento su un velo di ghiaccio: si è capito solo nel 2014.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "GEO-098",
+  "categoria": "Geography",
+  "frase": "La grotta più grande del mondo, in Vietnam, ha dentro ____.",
+  "risposte": [
+   "una foresta e le nuvole"
+  ],
+  "spiegazione": "È Son Doong: ci starebbe un grattacielo di 40 piani.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "GEO-099",
+  "categoria": "Geography",
+  "frase": "Il lago d'Aral è quasi scomparso per coltivare ____.",
+  "risposte": [
+   "il cotone"
+  ],
+  "spiegazione": "L'URSS deviò i suoi fiumi: oggi le navi arrugginiscono nel deserto.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "GEO-100",
+  "categoria": "Geography",
+  "frase": "Dubai, in mezzo al deserto, deve importare ____.",
+  "risposte": [
+   "la sabbia"
+  ],
+  "spiegazione": "Quella del deserto è troppo liscia e fine per fare il cemento.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "GEO-101",
+  "categoria": "Geography",
+  "frase": "A Zara, in Croazia, c'è un organo suonato ____.",
+  "risposte": [
+   "dalle onde del mare"
+  ],
+  "spiegazione": "Ha 35 canne nascoste sotto i gradini del lungomare.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "GEO-102",
+  "categoria": "Geography",
+  "frase": "In Vaticano i bancomat hanno le istruzioni anche ____.",
+  "risposte": [
+   "in latino"
+  ],
+  "spiegazione": "È ancora la lingua ufficiale della Santa Sede.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "ANI-050",
+  "categoria": "Animal kingdom",
+  "frase": "La lingua del picchio fa il giro ____.",
+  "risposte": [
+   "del cranio"
+  ],
+  "spiegazione": "Quando è ritirata passa dietro la testa e arriva quasi al becco.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "ANI-051",
+  "categoria": "Animal kingdom",
+  "frase": "Sotto il pelo bianco, l'orso polare ha ____.",
+  "risposte": [
+   "la pelle nera"
+  ],
+  "spiegazione": "Nemmeno il pelo è davvero bianco: è trasparente.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "ANI-052",
+  "categoria": "Animal kingdom",
+  "frase": "Le femmine di canguro hanno ____.",
+  "risposte": [
+   "tre vagine"
+  ],
+  "spiegazione": "Due servono per il concepimento, quella al centro per il parto.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "ANI-053",
+  "categoria": "Animal kingdom",
+  "frase": "Le aragoste fanno la pipì ____.",
+  "risposte": [
+   "dalla faccia"
+  ],
+  "spiegazione": "Se la spruzzano addosso quando litigano o si corteggiano.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "ANI-054",
+  "categoria": "Animal kingdom",
+  "frase": "Le farfalle sentono ____ con ____.",
+  "risposte": [
+   "i sapori",
+   "le zampe"
+  ],
+  "spiegazione": "Capiscono subito se la foglia è quella giusta per le uova.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "ANI-055",
+  "categoria": "Animal kingdom",
+  "frase": "Per rinfrescarsi alcuni avvoltoi ____.",
+  "risposte": [
+   "si fanno la pipì sulle zampe"
+  ],
+  "spiegazione": "Evaporando le raffredda, e in più le disinfetta dopo le carcasse.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "ANI-056",
+  "categoria": "Animal kingdom",
+  "frase": "D'inverno il toporagno rimpicciolisce ____.",
+  "risposte": [
+   "il cervello"
+  ],
+  "spiegazione": "Così consuma meno energia. In primavera ricresce.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "ANI-057",
+  "categoria": "Animal kingdom",
+  "frase": "La lingua di una balenottera azzurra pesa ____.",
+  "risposte": [
+   "quanto un elefante"
+  ],
+  "spiegazione": "È l'animale più grande mai esistito, dinosauri compresi.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "ANI-058",
+  "categoria": "Animal kingdom",
+  "frase": "Lo squalo della Groenlandia può vivere ____.",
+  "risposte": [
+   "fino a 400 anni"
+  ],
+  "spiegazione": "È il vertebrato più longevo del mondo: diventa adulto a 150 anni.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "ANI-059",
+  "categoria": "Animal kingdom",
+  "frase": "Una rana dell'Alaska d'inverno ____ e in primavera torna a saltare.",
+  "risposte": [
+   "si congela"
+  ],
+  "spiegazione": "Il cuore si ferma per mesi: un antigelo naturale le protegge le cellule.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "ANI-060",
+  "categoria": "Animal kingdom",
+  "frase": "Una rana africana, per difendersi, ____ e le usa come artigli.",
+  "risposte": [
+   "si rompe le ossa delle dita"
+  ],
+  "spiegazione": "Le punte bucano la pelle e spuntano fuori: la chiamano \"rana Wolverine\".",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "ANI-061",
+  "categoria": "Animal kingdom",
+  "frase": "Una lucertola americana si difende spruzzando ____ dagli ____.",
+  "risposte": [
+   "sangue",
+   "occhi"
+  ],
+  "spiegazione": "Il getto supera il metro, e ai predatori fa schifo.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "ANI-062",
+  "categoria": "Animal kingdom",
+  "frase": "Se si spaventa, il cetriolo di mare ____.",
+  "risposte": [
+   "butta fuori i suoi organi"
+  ],
+  "spiegazione": "Mentre il nemico si distrae, lui scappa. In qualche settimana gli ricrescono.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "ANI-063",
+  "categoria": "Animal kingdom",
+  "frase": "Il coleottero bombardiere si difende spruzzando ____.",
+  "risposte": [
+   "un liquido bollente"
+  ],
+  "spiegazione": "Mescola due sostanze nella pancia: il getto esce a quasi 100 gradi.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "ANI-064",
+  "categoria": "Animal kingdom",
+  "frase": "Le mucche hanno ____.",
+  "risposte": [
+   "una migliore amica"
+  ],
+  "spiegazione": "Se le separano si agitano e il cuore batte più forte.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "ANI-065",
+  "categoria": "Animal kingdom",
+  "frase": "I delfini si chiamano tra loro ____.",
+  "risposte": [
+   "per nome"
+  ],
+  "spiegazione": "Ognuno ha un fischio tutto suo, e gli altri lo imitano per chiamarlo.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "ANI-066",
+  "categoria": "Animal kingdom",
+  "frase": "Gli elefanti hanno paura ____.",
+  "risposte": [
+   "delle api"
+  ],
+  "spiegazione": "In Africa i contadini mettono gli alveari intorno ai campi per tenerli lontani.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "ANI-067",
+  "categoria": "Animal kingdom",
+  "frase": "Un pinguino antartico dorme ____ al giorno, per ____ alla volta.",
+  "risposte": [
+   "10.000 volte",
+   "4 secondi"
+  ],
+  "spiegazione": "Così non perde mai di vista il nido.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "ANI-068",
+  "categoria": "Animal kingdom",
+  "frase": "In Marocco le capre ____.",
+  "risposte": [
+   "si arrampicano sugli alberi"
+  ],
+  "spiegazione": "Vanno a caccia dei frutti dell'argan, anche in dieci alla volta.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "ANI-069",
+  "categoria": "Animal kingdom",
+  "frase": "Una razza di capre, quando si spaventa, ____.",
+  "risposte": [
+   "cade a terra rigida"
+  ],
+  "spiegazione": "I muscoli si bloccano per qualche secondo, ma restano sveglie.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "ANI-070",
+  "categoria": "Animal kingdom",
+  "frase": "I capodogli dormono ____.",
+  "risposte": [
+   "in verticale"
+  ],
+  "spiegazione": "Restano sospesi in gruppo, immobili, per una decina di minuti.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "ANI-071",
+  "categoria": "Animal kingdom",
+  "frase": "Nel 1987 tra le orche andò di moda portare ____.",
+  "risposte": [
+   "un salmone morto in testa"
+  ],
+  "spiegazione": "Cominciò una femmina e la copiarono in tante. L'estate dopo era già finita.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "ANI-072",
+  "categoria": "Animal kingdom",
+  "frase": "Le aringhe comunicano tra loro ____.",
+  "risposte": [
+   "con le scoregge"
+  ],
+  "spiegazione": "La Svezia scambiò rumori simili per sottomarini russi.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "ANI-073",
+  "categoria": "Animal kingdom",
+  "frase": "Per marcare il territorio il panda maschio fa ____ stando ____.",
+  "risposte": [
+   "la pipì",
+   "a testa in giù"
+  ],
+  "spiegazione": "Più in alto arriva, più sembra grosso ai rivali.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "ANI-074",
+  "categoria": "Animal kingdom",
+  "frase": "Per scambiarsi le conchiglie i paguri ____.",
+  "risposte": [
+   "si mettono in fila per altezza"
+  ],
+  "spiegazione": "Il più grosso prende quella nuova, e ognuno si infila in quella del vicino.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "ANI-075",
+  "categoria": "Animal kingdom",
+  "frase": "Per corteggiare la femmina, alcuni ragni le regalano ____.",
+  "risposte": [
+   "un insetto incartato nella seta"
+  ],
+  "spiegazione": "C'è anche chi imbroglia, e nel pacchetto mette solo gli avanzi.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "ANI-076",
+  "categoria": "Animal kingdom",
+  "frase": "Per conquistare la femmina, un pesce palla giapponese ____.",
+  "risposte": [
+   "disegna cerchi perfetti nella sabbia"
+  ],
+  "spiegazione": "Ci lavora per una settimana: per anni i sub non capirono chi fosse l'autore.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "ANI-077",
+  "categoria": "Animal kingdom",
+  "frase": "L'uccello lira imita ____.",
+  "risposte": [
+   "motoseghe e allarmi delle auto"
+  ],
+  "spiegazione": "Vive in Australia e ripete tutto quello che sente.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "ANI-078",
+  "categoria": "Animal kingdom",
+  "frase": "Quando canta, il gallo ____.",
+  "risposte": [
+   "si tappa le orecchie"
+  ],
+  "spiegazione": "Aprendo il becco chiude il canale dell'orecchio: altrimenti diventerebbe sordo.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "ANI-079",
+  "categoria": "Animal kingdom",
+  "frase": "Per sapere di che colore farà le uova una gallina, si guardano ____.",
+  "risposte": [
+   "i lobi delle orecchie"
+  ],
+  "spiegazione": "Di solito lobo bianco vuol dire uova bianche, lobo rosso uova marroni.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "ANI-080",
+  "categoria": "Animal kingdom",
+  "frase": "I gatti adulti miagolano quasi solo ____.",
+  "risposte": [
+   "per parlare con noi"
+  ],
+  "spiegazione": "Tra loro usano soprattutto odori, gesti e soffi.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "ANI-081",
+  "categoria": "Animal kingdom",
+  "frase": "Quattro gatti rossi su cinque sono ____.",
+  "risposte": [
+   "maschi"
+  ],
+  "spiegazione": "Il gene del pelo rosso sta sul cromosoma X: ai maschi ne basta uno.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "ANI-082",
+  "categoria": "Animal kingdom",
+  "frase": "Quando fanno la cacca, i cani tendono a mettersi ____.",
+  "risposte": [
+   "in direzione nord-sud"
+  ],
+  "spiegazione": "Lo dice uno studio su 70 cani: forse sentono il campo magnetico della Terra.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "ANI-083",
+  "categoria": "Animal kingdom",
+  "frase": "Nel 1975 un fisico americano pubblicò una ricerca firmata anche ____.",
+  "risposte": [
+   "dal suo gatto"
+  ],
+  "spiegazione": "Aveva scritto \"noi\" al posto di \"io\": per non ribattere tutto aggiunse il gatto.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "ANI-084",
+  "categoria": "Animal kingdom",
+  "frase": "Nell'Ottocento a Liegi, in Belgio, provarono a consegnare la posta usando ____.",
+  "risposte": [
+   "i gatti"
+  ],
+  "spiegazione": "Erano 37 e tornarono tutti, ma con i loro tempi.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "ANI-085",
+  "categoria": "Animal kingdom",
+  "frase": "Per vent'anni il sindaco onorario di un paese dell'Alaska fu ____.",
+  "risposte": [
+   "un gatto"
+  ],
+  "spiegazione": "Si chiamava Stubbs, e beveva acqua ed erba gatta da un calice.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "ANI-086",
+  "categoria": "Animal kingdom",
+  "frase": "Dei ricercatori giapponesi insegnarono ai piccioni a distinguere ____ da ____.",
+  "risposte": [
+   "un Monet",
+   "un Picasso"
+  ],
+  "spiegazione": "Ci riuscivano anche con quadri che non avevano mai visto.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "ANI-087",
+  "categoria": "Animal kingdom",
+  "frase": "Nel 1907 un farmacista tedesco attaccava ai piccioni ____.",
+  "risposte": [
+   "una macchina fotografica"
+  ],
+  "spiegazione": "Scattava da sola durante il volo: furono tra le prime foto aeree.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "ANI-088",
+  "categoria": "Animal kingdom",
+  "frase": "Nel 2022 in Israele degli scienziati insegnarono a un pesce rosso a ____.",
+  "risposte": [
+   "guidare"
+  ],
+  "spiegazione": "L'acquario era su un carrello che seguiva i suoi movimenti.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "ANI-089",
+  "categoria": "Animal kingdom",
+  "frase": "La pecora Dolly si chiama così in onore di ____.",
+  "risposte": [
+   "una cantante dal seno grande"
+  ],
+  "spiegazione": "Fu clonata da una cellula di mammella: la cantante è Dolly Parton.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "ANI-090",
+  "categoria": "Animal kingdom",
+  "frase": "In Cambogia un ratto ricevette una medaglia per ____.",
+  "risposte": [
+   "aver trovato decine di mine"
+  ],
+  "spiegazione": "Si chiamava Magawa: le fiutava, ed era troppo leggero per farle esplodere.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "ANI-091",
+  "categoria": "Animal kingdom",
+  "frase": "Nell'Ottocento in Sudafrica un babbuino lavorò per nove anni come ____.",
+  "risposte": [
+   "ferroviere"
+  ],
+  "spiegazione": "Azionava gli scambi al posto del padrone invalido. Lo pagavano anche in birra.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "ANI-092",
+  "categoria": "Animal kingdom",
+  "frase": "A Montecassino, con l'esercito polacco, combatté anche ____.",
+  "risposte": [
+   "un orso"
+  ],
+  "spiegazione": "Si chiamava Wojtek e portava le casse di munizioni. Aveva anche la matricola.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "ANI-093",
+  "categoria": "Animal kingdom",
+  "frase": "Nel 1948 negli USA 76 castori furono trasferiti ____.",
+  "risposte": [
+   "con il paracadute"
+  ],
+  "spiegazione": "Davano fastidio alle case e la nuova zona non aveva strade. Ne morì soltanto uno.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "ANI-094",
+  "categoria": "Animal kingdom",
+  "frase": "In Botswana, contro i leoni, i contadini dipingono ____ sul sedere ____.",
+  "risposte": [
+   "due occhi",
+   "delle mucche"
+  ],
+  "spiegazione": "Il leone si sente visto e rinuncia all'agguato.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "ANI-095",
+  "categoria": "Animal kingdom",
+  "frase": "In Africa i rinoceronti vengono spostati in elicottero ____.",
+  "risposte": [
+   "appesi a testa in giù"
+  ],
+  "spiegazione": "Respirano meglio che da sdraiati: lo studio vinse un premio per le ricerche più assurde.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "ANI-096",
+  "categoria": "Animal kingdom",
+  "frase": "Nel 2021 più di 40 cammelli furono esclusi da un concorso di bellezza per ____.",
+  "risposte": [
+   "il botox"
+  ],
+  "spiegazione": "Successe in Arabia Saudita: labbra gonfiate, nasi ritoccati e milioni di dollari in palio.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "ANI-097",
+  "categoria": "Animal kingdom",
+  "frase": "Quando in Florida fa freddo, dagli alberi cadono ____.",
+  "risposte": [
+   "le iguane"
+  ],
+  "spiegazione": "Sotto i 7 gradi circa si paralizzano, ma non sono morte.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "ANI-098",
+  "categoria": "Animal kingdom",
+  "frase": "A Varsavia l'acqua del rubinetto è controllata da ____.",
+  "risposte": [
+   "otto cozze"
+  ],
+  "spiegazione": "Hanno un sensore sul guscio: se si chiudono in quattro, l'acqua viene bloccata.",
+  "stato": "Verificato"
+ },
+ {
+  "id": "ANI-099",
+  "categoria": "Animal kingdom",
+  "frase": "Da studente, a Trieste, ____ sezionò 400 anguille per cercare ____.",
+  "risposte": [
+   "Freud",
+   "i loro testicoli"
+  ],
+  "spiegazione": "Alle anguille si sviluppano solo quando partono per riprodursi.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "ANI-100",
+  "categoria": "Animal kingdom",
+  "frase": "Nel 1822 si capì dove migrano le cicogne perché una tornò ____.",
+  "risposte": [
+   "con una lancia africana nel collo"
+  ],
+  "spiegazione": "Prima c'era chi credeva che d'inverno dormissero sott'acqua.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "ANI-101",
+  "categoria": "Animal kingdom",
+  "frase": "Per un documentario del 1958 la Disney ____ giù da una scogliera.",
+  "risposte": [
+   "buttò decine di roditori"
+  ],
+  "spiegazione": "Erano lemming: voleva mostrare un suicidio di massa che in natura non esiste. Il film vinse l'Oscar.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "ANI-102",
+  "categoria": "Animal kingdom",
+  "frase": "Il vero velociraptor era grande ____.",
+  "risposte": [
+   "come un tacchino"
+  ],
+  "spiegazione": "E aveva le penne. Quelli di \"Jurassic Park\" sono copiati da un dinosauro più grosso.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "ANI-103",
+  "categoria": "Animal kingdom",
+  "frase": "Le renne di Babbo Natale, a guardare le corna, sono ____.",
+  "risposte": [
+   "femmine"
+  ],
+  "spiegazione": "I maschi adulti a Natale le hanno già perse.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "ANI-104",
+  "categoria": "Animal kingdom",
+  "frase": "Molte spiagge bianche tropicali sono fatte in buona parte di ____.",
+  "risposte": [
+   "cacca di pesce"
+  ],
+  "spiegazione": "Il pesce pappagallo sgranocchia il corallo ed espelle sabbia.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "DRK-086",
+  "categoria": "Dark/Politically incorrect",
+  "frase": "Tra i Toraja, un popolo dell'Indonesia, i morti restano ____ anche per mesi.",
+  "risposte": [
+   "in casa con la famiglia"
+  ],
+  "spiegazione": "Fino al funerale sono considerati malati: gli si porta da mangiare e ci si parla.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "DRK-087",
+  "categoria": "Dark/Politically incorrect",
+  "frase": "In Madagascar ogni tot anni le famiglie ____ i morti e ____.",
+  "risposte": [
+   "riesumano",
+   "ci ballano insieme"
+  ],
+  "spiegazione": "Si chiama famadihana: si cambia il lenzuolo al defunto e gli si raccontano le novità.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "DRK-088",
+  "categoria": "Dark/Politically incorrect",
+  "frase": "In Tibet molti morti vengono ____.",
+  "risposte": [
+   "dati in pasto agli avvoltoi"
+  ],
+  "spiegazione": "È la \"sepoltura celeste\": il terreno è duro e la legna è poca.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "DRK-089",
+  "categoria": "Dark/Politically incorrect",
+  "frase": "Nell'Ottocento, per chi temeva di essere sepolto vivo, si inventarono bare con ____.",
+  "risposte": [
+   "una campanella"
+  ],
+  "spiegazione": "Una corda arrivava fino alla mano del morto: se si svegliava poteva suonare.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "DRK-090",
+  "categoria": "Dark/Politically incorrect",
+  "frase": "Nell'Ottocento molte dentiere si facevano con ____.",
+  "risposte": [
+   "i denti dei soldati morti"
+  ],
+  "spiegazione": "Dopo Waterloo ce n'erano così tanti che li chiamavano \"denti di Waterloo\".",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "DRK-091",
+  "categoria": "Dark/Politically incorrect",
+  "frase": "Dal 1854 da Londra partiva ogni giorno un treno speciale per ____.",
+  "risposte": [
+   "i morti"
+  ],
+  "spiegazione": "Portava le bare a un cimitero fuori città. Anche per i defunti c'erano tre classi.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "DRK-092",
+  "categoria": "Dark/Politically incorrect",
+  "frase": "Nel 1976, sul set di un telefilm americano, un manichino appeso si rivelò ____.",
+  "risposte": [
+   "un cadavere vero"
+  ],
+  "spiegazione": "Era un rapinatore ucciso nel 1911, finito di fiera in fiera. Se ne accorsero quando si staccò un braccio.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "DRK-093",
+  "categoria": "Dark/Politically incorrect",
+  "frase": "Dopo il naufragio del Titanic, alla famiglia di un violinista arrivò ____.",
+  "risposte": [
+   "il conto della divisa"
+  ],
+  "spiegazione": "Jock Hume, 21 anni, aveva suonato fino alla fine. L'agenzia chiese i soldi al padre.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "DRK-094",
+  "categoria": "Dark/Politically incorrect",
+  "frase": "Nel 1963 un condannato a morte americano chiese come ultimo pasto ____.",
+  "risposte": [
+   "una sola oliva"
+  ],
+  "spiegazione": "La volle con il nocciolo: sperava che dalla sua tomba crescesse un ulivo.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "DRK-095",
+  "categoria": "Dark/Politically incorrect",
+  "frase": "In Giappone alcuni monaci ____ da soli, quando erano ancora vivi.",
+  "risposte": [
+   "si mummificavano"
+  ],
+  "spiegazione": "Per anni mangiavano solo radici e cortecce, poi si facevano chiudere in una tomba.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "DRK-096",
+  "categoria": "Dark/Politically incorrect",
+  "frase": "Nella biblioteca di Harvard c'era un libro rilegato ____.",
+  "risposte": [
+   "in pelle umana"
+  ],
+  "spiegazione": "Un medico francese aveva usato la pelle di una paziente, senza permesso. Harvard l'ha tolta nel 2024.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "DRK-097",
+  "categoria": "Dark/Politically incorrect",
+  "frase": "Al funerale di Guglielmo il Conquistatore il corpo ____.",
+  "risposte": [
+   "esplose"
+  ],
+  "spiegazione": "Era gonfio e non entrava nella tomba: lo spinsero e la pancia cedette.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "DRK-098",
+  "categoria": "Dark/Politically incorrect",
+  "frase": "Fino al 1983 in un paese del Lazio si portava in processione ____.",
+  "risposte": [
+   "il prepuzio di Gesù"
+  ],
+  "spiegazione": "Succedeva a Calcata, ogni primo gennaio. Poi il parroco annunciò che l'avevano rubato.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "DRK-099",
+  "categoria": "Dark/Politically incorrect",
+  "frase": "A Correggio, tra il 1939 e il 1940, una donna uccise tre amiche e ne fece ____ e ____.",
+  "risposte": [
+   "sapone",
+   "pasticcini"
+  ],
+  "spiegazione": "Era Leonarda Cianciulli, la \"saponificatrice\": credeva così di proteggere il figlio dalla guerra. I dolci li offriva agli ospiti.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "DRK-100",
+  "categoria": "Dark/Politically incorrect",
+  "frase": "Un boss della Banda della Magliana fu sepolto ____.",
+  "risposte": [
+   "in una basilica di Roma"
+  ],
+  "spiegazione": "Enrico De Pedis restò nella cripta di Sant'Apollinare dal 1990 al 2012.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "DRK-101",
+  "categoria": "Dark/Politically incorrect",
+  "frase": "Nel 1803 a Londra uno scienziato italiano ____ davanti al pubblico.",
+  "risposte": [
+   "fece muovere un cadavere con la corrente"
+  ],
+  "spiegazione": "Giovanni Aldini usò un uomo appena impiccato, che aprì un occhio e strinse il pugno.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "DRK-102",
+  "categoria": "Dark/Politically incorrect",
+  "frase": "Nel Seicento Giulia Tofana vendeva alle donne un veleno per ____.",
+  "risposte": [
+   "liberarsi dei mariti"
+  ],
+  "spiegazione": "L'\"acqua tofana\" non aveva colore né sapore. Si parla di circa 600 morti.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "DRK-103",
+  "categoria": "Dark/Politically incorrect",
+  "frase": "Un tiranno di Agrigento bruciava i nemici dentro ____.",
+  "risposte": [
+   "un toro di bronzo"
+  ],
+  "spiegazione": "Le urla uscivano dal muso come muggiti. Secondo la leggenda lo provò per primo chi l'aveva costruito.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "DRK-104",
+  "categoria": "Dark/Politically incorrect",
+  "frase": "Mastro Titta, il boia di Roma, nel tempo libero ____.",
+  "risposte": [
+   "fabbricava ombrelli"
+  ],
+  "spiegazione": "Lavorò dal 1796 al 1864 ed eseguì 516 condanne.",
+  "stato": "Verificato"
+ },
+ {
+  "id": "DRK-105",
+  "categoria": "Dark/Politically incorrect",
+  "frase": "Nel 1891 a New Orleans una folla linciò undici ____.",
+  "risposte": [
+   "italiani"
+  ],
+  "spiegazione": "Erano accusati di aver ucciso il capo della polizia, ma non erano stati condannati. La città ha chiesto scusa nel 2019.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "DRK-106",
+  "categoria": "Dark/Politically incorrect",
+  "frase": "Nella guerra d'Etiopia l'Italia di Mussolini usò ____.",
+  "risposte": [
+   "i gas velenosi"
+  ],
+  "spiegazione": "Erano già vietati. Il ministero della Difesa lo ha ammesso solo nel 1996.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "DRK-107",
+  "categoria": "Dark/Politically incorrect",
+  "frase": "L'aeronautica della Finlandia ha usato fino a pochi anni fa ____.",
+  "risposte": [
+   "la svastica come simbolo"
+  ],
+  "spiegazione": "L'aveva scelta nel 1918, prima dei nazisti: era il portafortuna di un conte svedese.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "DRK-108",
+  "categoria": "Dark/Politically incorrect",
+  "frase": "Nel 2020 in Namibia vinse un'elezione locale ____.",
+  "risposte": [
+   "un politico di nome Adolf Hitler"
+  ],
+  "spiegazione": "Il padre gli aveva dato quel nome senza sapere bene chi fosse Hitler.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "DRK-109",
+  "categoria": "Dark/Politically incorrect",
+  "frase": "Fino al 2015 gli inglesi hanno pagato con le tasse ____.",
+  "risposte": [
+   "i risarcimenti ai padroni di schiavi"
+  ],
+  "spiegazione": "Con la legge del 1833 lo Stato si indebitò per rimborsare i proprietari. Agli schiavi non andò niente.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "DRK-110",
+  "categoria": "Dark/Politically incorrect",
+  "frase": "Nell'Inghilterra dell'Ottocento, per separarsi, alcuni mariti ____.",
+  "risposte": [
+   "vendevano la moglie all'asta"
+  ],
+  "spiegazione": "La portavano al mercato con una corda al collo: il divorzio costava troppo.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "DRK-111",
+  "categoria": "Dark/Politically incorrect",
+  "frase": "Fino al ____ a Parigi una legge vietava alle donne di ____.",
+  "risposte": [
+   "2013",
+   "portare i pantaloni"
+  ],
+  "spiegazione": "Era del 1800: non la applicava più nessuno, ma non era mai stata cancellata.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "DRK-112",
+  "categoria": "Dark/Politically incorrect",
+  "frase": "Negli anni '30 a Londra si appendevano fuori dalle finestre ____.",
+  "risposte": [
+   "gabbie con dentro i neonati"
+  ],
+  "spiegazione": "Servivano a far prendere aria ai bambini di chi viveva in appartamento.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "DRK-113",
+  "categoria": "Dark/Politically incorrect",
+  "frase": "A inizio Novecento in un luna park americano si pagava il biglietto per vedere ____.",
+  "risposte": [
+   "i neonati prematuri"
+  ],
+  "spiegazione": "Gli ospedali non avevano incubatrici: un medico le pagava così, e salvò circa 6.500 bambini.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "DRK-114",
+  "categoria": "Dark/Politically incorrect",
+  "frase": "Nel 2017 il fratellastro di Kim Jong-un fu ucciso da due donne convinte di ____.",
+  "risposte": [
+   "fare uno scherzo per la TV"
+  ],
+  "spiegazione": "All'aeroporto di Kuala Lumpur gli spalmarono sul viso una crema: era gas nervino.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "DRK-115",
+  "categoria": "Dark/Politically incorrect",
+  "frase": "Nel 1978 la Corea del Nord rapì ____ per ____.",
+  "risposte": [
+   "un famoso regista",
+   "fargli girare dei film"
+  ],
+  "spiegazione": "Lo volle il figlio del dittatore, patito di cinema. Girò anche una specie di Godzilla, poi scappò.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "DRK-116",
+  "categoria": "Dark/Politically incorrect",
+  "frase": "Nel 1968 i Beach Boys incisero una canzone scritta da ____.",
+  "risposte": [
+   "Charles Manson"
+  ],
+  "spiegazione": "Viveva a casa del batterista. L'anno dopo la sua setta uccise l'attrice Sharon Tate.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "DRK-117",
+  "categoria": "Dark/Politically incorrect",
+  "frase": "Nel 1987 in Brasile dei rottamai trovarono una polvere blu luminosa e ____.",
+  "risposte": [
+   "la regalarono a parenti e amici"
+  ],
+  "spiegazione": "Era cesio radioattivo, preso da una macchina per curare i tumori. I morti furono quattro.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "DRK-118",
+  "categoria": "Dark/Politically incorrect",
+  "frase": "Nel 1995 un americano rapinò due banche con la faccia coperta di ____, convinto di essere ____.",
+  "risposte": [
+   "succo di limone",
+   "invisibile"
+  ],
+  "spiegazione": "Lo arrestarono grazie ai video. Il suo caso ispirò uno studio sugli incompetenti che si credono bravissimi.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "DRK-119",
+  "categoria": "Dark/Politically incorrect",
+  "frase": "In un romanzo del 1838 dei naufraghi mangiano un certo Richard Parker: nel 1884 ____.",
+  "risposte": [
+   "successe davvero, con lo stesso nome"
+  ],
+  "spiegazione": "Il romanzo è di Edgar Allan Poe. Il vero Richard Parker era un mozzo di 17 anni.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "DRK-120",
+  "categoria": "Dark/Politically incorrect",
+  "frase": "Quello che si dice sia il pene di Napoleone fu comprato all'asta da ____.",
+  "risposte": [
+   "un urologo americano"
+  ],
+  "spiegazione": "Lo avrebbe preso un prete dopo l'autopsia. L'urologo lo tenne per anni sotto il letto.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "SCI-089",
+  "categoria": "Science",
+  "frase": "Nel 1965 un astronauta americano portò di nascosto nello spazio ____.",
+  "risposte": [
+   "un panino"
+  ],
+  "spiegazione": "Era al manzo: le briciole volarono dappertutto e il Congresso chiese spiegazioni.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "SCI-090",
+  "categoria": "Science",
+  "frase": "Per vent'anni i cosmonauti russi portarono nello spazio ____ per difendersi ____.",
+  "risposte": [
+   "una pistola",
+   "dagli orsi"
+  ],
+  "spiegazione": "Al ritorno la capsula poteva finire nelle foreste della Siberia.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "SCI-091",
+  "categoria": "Science",
+  "frase": "Un cosmonauta partì nel 1991 e, quando tornò, ____.",
+  "risposte": [
+   "il suo paese non esisteva più"
+  ],
+  "spiegazione": "Sergei Krikalev era in orbita mentre l'Unione Sovietica si scioglieva.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "SCI-092",
+  "categoria": "Science",
+  "frase": "L'astronomo che scoprì Urano voleva chiamarlo ____.",
+  "risposte": [
+   "Stella di Giorgio"
+  ],
+  "spiegazione": "In onore di Giorgio III, re d'Inghilterra. Lui, contento, gli diede uno stipendio.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "SCI-093",
+  "categoria": "Science",
+  "frase": "Alla NASA c'è chi per lavoro ____ gli oggetti da mandare nello spazio.",
+  "risposte": [
+   "annusa"
+  ],
+  "spiegazione": "Lassù non si può aprire la finestra: una puzza resterebbe a bordo per mesi.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "SCI-094",
+  "categoria": "Science",
+  "frase": "Per 17 anni un radiotelescopio australiano captò strani segnali che venivano ____.",
+  "risposte": [
+   "dal microonde della cucina"
+  ],
+  "spiegazione": "Partivano quando qualcuno apriva lo sportello prima della fine.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "SCI-095",
+  "categoria": "Science",
+  "frase": "Nel 1964 due scienziati captarono l'eco del Big Bang, ma diedero la colpa ____.",
+  "risposte": [
+   "alla cacca dei piccioni"
+  ],
+  "spiegazione": "Pulirono l'antenna, ma il rumore restava. Vinsero il Nobel.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "SCI-096",
+  "categoria": "Science",
+  "frase": "Sul disco per gli alieni delle sonde Voyager ci sono anche ____.",
+  "risposte": [
+   "le onde cerebrali di una donna innamorata"
+  ],
+  "spiegazione": "Ann Druyan le registrò nel 1977, pochi giorni dopo essersi fidanzata con l'astronomo Carl Sagan.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "SCI-097",
+  "categoria": "Science",
+  "frase": "Nel 1999 la NASA perse una sonda perché un'azienda ____.",
+  "risposte": [
+   "non aveva usato il sistema metrico"
+  ],
+  "spiegazione": "I calcoli erano in libbre e non in newton: 125 milioni di dollari in fumo su Marte.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "SCI-098",
+  "categoria": "Science",
+  "frase": "Vedendo la prima radiografia della storia, la moglie dello scopritore disse: \"____\".",
+  "risposte": [
+   "Ho visto la mia morte"
+  ],
+  "spiegazione": "Era il 1895 e la mano era la sua: si vedevano le ossa e l'anello.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "SCI-099",
+  "categoria": "Science",
+  "frase": "Lo stetoscopio nacque perché un medico si vergognava di ____.",
+  "risposte": [
+   "appoggiare l'orecchio sul seno delle pazienti"
+  ],
+  "spiegazione": "Nel 1816 il francese Laennec arrotolò dei fogli di carta e ascoltò da lì.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "SCI-100",
+  "categoria": "Science",
+  "frase": "Per secoli i medici hanno riconosciuto il diabete ____.",
+  "risposte": [
+   "assaggiando la pipì"
+  ],
+  "spiegazione": "Se era dolce, c'era troppo zucchero: \"mellito\" viene proprio da miele.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "SCI-101",
+  "categoria": "Science",
+  "frase": "Fino agli anni '60 il test di gravidanza si faceva con ____.",
+  "risposte": [
+   "una rana"
+  ],
+  "spiegazione": "Le si iniettava la pipì della donna: se deponeva le uova, il test era positivo.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "SCI-102",
+  "categoria": "Science",
+  "frase": "Per sessant'anni un medico ____ per vedere se veniva l'artrite.",
+  "risposte": [
+   "si scrocchiò le dita di una sola mano"
+  ],
+  "spiegazione": "Nessuna differenza tra le due mani. Vinse l'Ig Nobel, il premio per le ricerche più assurde.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "SCI-103",
+  "categoria": "Science",
+  "frase": "Un ragazzo americano visse 555 giorni ____.",
+  "risposte": [
+   "senza cuore"
+  ],
+  "spiegazione": "In attesa del trapianto lo teneva in vita una macchina in uno zaino. Giocava anche a basket.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "SCI-104",
+  "categoria": "Science",
+  "frase": "Un contadino americano ebbe ____ per 68 anni di fila.",
+  "risposte": [
+   "il singhiozzo"
+  ],
+  "spiegazione": "Charles Osborne cominciò nel 1922, mentre pesava un maiale.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "SCI-105",
+  "categoria": "Science",
+  "frase": "Nel 2002 una mamma americana rischiò di perdere i figli perché il test del DNA ____.",
+  "risposte": [
+   "diceva che non erano suoi"
+  ],
+  "spiegazione": "Lydia Fairchild aveva due DNA diversi: prima di nascere aveva assorbito una gemella.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "SCI-106",
+  "categoria": "Science",
+  "frase": "Due gemelli possono avere ____.",
+  "risposte": [
+   "due padri diversi"
+  ],
+  "spiegazione": "Succede se la madre ha rapporti con due uomini negli stessi giorni. È rarissimo.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "SCI-107",
+  "categoria": "Science",
+  "frase": "In un test sull'attenzione metà delle persone non si accorse ____.",
+  "risposte": [
+   "di un finto gorilla"
+  ],
+  "spiegazione": "Attraversava la scena battendosi il petto, ma loro contavano i passaggi di una palla.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "SCI-108",
+  "categoria": "Science",
+  "frase": "Un finto antidolorifico funziona meglio se ____.",
+  "risposte": [
+   "costa di più"
+  ],
+  "spiegazione": "Stessa pillola senza niente dentro: chi la credeva cara sentiva meno dolore.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "SCI-109",
+  "categoria": "Science",
+  "frase": "Nessuno riesce a ____ da solo.",
+  "risposte": [
+   "farsi il solletico"
+  ],
+  "spiegazione": "Il cervello sa già dove arriveranno le dita, e toglie la sorpresa.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "SCI-110",
+  "categoria": "Science",
+  "frase": "Nel 1989 un'italiana passò 130 giorni ____ per un esperimento.",
+  "risposte": [
+   "da sola in una grotta"
+  ],
+  "spiegazione": "Quando Stefania Follini uscì, credeva che fossero passati solo due mesi.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "SCI-111",
+  "categoria": "Science",
+  "frase": "Il forno a microonde nacque quando a un ingegnere ____.",
+  "risposte": [
+   "si sciolse il cioccolato in tasca"
+  ],
+  "spiegazione": "Nel 1945 Percy Spencer lavorava vicino a un radar. Poi provò con i popcorn.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "SCI-112",
+  "categoria": "Science",
+  "frase": "La plastica nacque per sostituire l'avorio ____.",
+  "risposte": [
+   "delle palle da biliardo"
+  ],
+  "spiegazione": "Nell'Ottocento una ditta offrì 10.000 dollari a chi trovava un'alternativa alle zanne di elefante.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "SCI-113",
+  "categoria": "Science",
+  "frase": "Prima di vincere ____, un fisico fece fluttuare in aria ____.",
+  "risposte": [
+   "il Nobel",
+   "una rana viva"
+  ],
+  "spiegazione": "Andre Geim usò una calamita potentissima. È l'unico ad aver vinto sia il Nobel sia l'Ig Nobel.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "SCI-114",
+  "categoria": "Science",
+  "frase": "In certe condizioni l'acqua può ____ nello stesso momento.",
+  "risposte": [
+   "bollire e congelare"
+  ],
+  "spiegazione": "Succede a 0,01 gradi e con pochissima pressione: si chiama punto triplo.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "SCI-115",
+  "categoria": "Science",
+  "frase": "Una parte dell'acqua che beviamo è più vecchia ____.",
+  "risposte": [
+   "del Sole"
+  ],
+  "spiegazione": "Si è formata nello spazio prima che nascesse il sistema solare.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "SCI-116",
+  "categoria": "Science",
+  "frase": "Sotto il Gran Sasso un esperimento di fisica è protetto da ____.",
+  "risposte": [
+   "piombo di una nave romana"
+  ],
+  "spiegazione": "Dopo 2.000 anni in fondo al mare non è quasi più radioattivo.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "SCI-117",
+  "categoria": "Science",
+  "frase": "Nel 2016 l'acceleratore di particelle di Ginevra si spense per colpa di ____.",
+  "risposte": [
+   "una faina"
+  ],
+  "spiegazione": "Aveva mandato in corto un trasformatore. Nel 2009 era stato un pezzo di pane.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "SCI-118",
+  "categoria": "Science",
+  "frase": "Nel 2009 Stephen Hawking organizzò una festa per ____, ma non venne nessuno.",
+  "risposte": [
+   "i viaggiatori nel tempo"
+  ],
+  "spiegazione": "Spedì gli inviti il giorno dopo: solo chi veniva dal futuro poteva saperlo.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "SCI-119",
+  "categoria": "Science",
+  "frase": "Il primo elemento chimico artificiale fu scoperto ____.",
+  "risposte": [
+   "a Palermo"
+  ],
+  "spiegazione": "È il tecnezio: nel 1937 Emilio Segrè lo trovò in un pezzo di metallo arrivato dalla California.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "SCI-120",
+  "categoria": "Science",
+  "frase": "Alan Turing, il padre dei computer, teneva incatenata al termosifone ____.",
+  "risposte": [
+   "la sua tazza"
+  ],
+  "spiegazione": "Aveva paura che gliela rubassero. In bici portava la maschera antigas contro il polline.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "SCI-121",
+  "categoria": "Science",
+  "frase": "Uno dei geni più importanti del corpo umano si chiama come ____.",
+  "risposte": [
+   "Sonic, il riccio dei videogiochi"
+  ],
+  "spiegazione": "Decide, tra le altre cose, dove crescono le dita.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "SCI-122",
+  "categoria": "Science",
+  "frase": "Nel Settecento un osso di dinosauro fu scambiato per ____.",
+  "risposte": [
+   "i testicoli di un gigante"
+  ],
+  "spiegazione": "Era la punta di un femore. Un libro del 1763 lo chiama proprio \"Scrotum humanum\".",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "SCI-123",
+  "categoria": "Science",
+  "frase": "Nel 1964 un ricercatore americano fece tagliare un albero e scoprì che era ____.",
+  "risposte": [
+   "il più vecchio del mondo"
+  ],
+  "spiegazione": "Contò quasi 5.000 anelli, ma ormai era tardi.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "SCI-124",
+  "categoria": "Science",
+  "frase": "Nel 2012 in Russia è fiorita una pianta nata da ____.",
+  "risposte": [
+   "un frutto di 32.000 anni fa"
+  ],
+  "spiegazione": "L'aveva nascosto uno scoiattolo, e il ghiaccio della Siberia l'aveva conservato.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "SCI-125",
+  "categoria": "Science",
+  "frase": "Un esperimento australiano va avanti dal 1927 e consiste nel ____.",
+  "risposte": [
+   "guardare la pece che gocciola"
+  ],
+  "spiegazione": "Sembra solida ma cola lentissima: una goccia ci mette circa dieci anni a cadere.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "HIS-117",
+  "categoria": "History",
+  "frase": "Rapito dai pirati, Giulio Cesare protestò perché ____.",
+  "risposte": [
+   "il riscatto era troppo basso"
+  ],
+  "spiegazione": "Lo fece alzare da 20 a 50 talenti. Una volta libero tornò e li fece crocifiggere.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "HIS-118",
+  "categoria": "History",
+  "frase": "Nel 67 d.C. Nerone vinse la corsa dei carri alle Olimpiadi anche se ____.",
+  "risposte": [
+   "era caduto e non l'aveva finita"
+  ],
+  "spiegazione": "Correva con dieci cavalli invece di quattro, e nessun giudice ebbe il coraggio di fiatare.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "HIS-119",
+  "categoria": "History",
+  "frase": "Arrivato con l'esercito davanti alla Manica, Caligola ordinò ai soldati di ____.",
+  "risposte": [
+   "raccogliere conchiglie"
+  ],
+  "spiegazione": "Secondo Svetonio le chiamò bottino di guerra, strappato all'oceano.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "HIS-120",
+  "categoria": "History",
+  "frase": "Il primo sciopero della storia lo fecero ____.",
+  "risposte": [
+   "gli operai delle tombe dei faraoni"
+  ],
+  "spiegazione": "Nel 1157 a.C. non arrivava più il cibo. Il papiro che lo racconta è a Torino.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "HIS-121",
+  "categoria": "History",
+  "frase": "Una tavoletta d'argilla di quasi 4.000 anni fa contiene ____.",
+  "risposte": [
+   "il reclamo di un cliente"
+  ],
+  "spiegazione": "In Mesopotamia un certo Nanni si lamentava del rame scadente vendutogli dal mercante Ea-nasir.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "HIS-122",
+  "categoria": "History",
+  "frase": "Secondo la tradizione, nel 1325 Modena e Bologna si fecero guerra per ____.",
+  "risposte": [
+   "un secchio di legno"
+  ],
+  "spiegazione": "I modenesi l'avevano rubato da un pozzo: è ancora esposto in città.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "HIS-123",
+  "categoria": "History",
+  "frase": "La guerra tra l'Olanda e le isole Scilly durò 335 anni perché ____.",
+  "risposte": [
+   "si dimenticarono di fare la pace"
+  ],
+  "spiegazione": "Cominciò nel 1651 e finì nel 1986, senza un solo colpo.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "HIS-124",
+  "categoria": "History",
+  "frase": "Nel 1514 il re del Portogallo regalò al papa ____.",
+  "risposte": [
+   "un elefante bianco"
+  ],
+  "spiegazione": "Leone X lo adorava: quando morì gli fece dipingere un ritratto da Raffaello.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "HIS-125",
+  "categoria": "History",
+  "frase": "Nel 1865 un muratore di Ravenna trovò per caso in un muro ____.",
+  "risposte": [
+   "le ossa di Dante"
+  ],
+  "spiegazione": "Le avevano nascoste i frati secoli prima, per non darle a Firenze.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "HIS-126",
+  "categoria": "History",
+  "frase": "Cristoforo Colombo si convinse che la Terra avesse la forma di ____.",
+  "risposte": [
+   "una pera"
+  ],
+  "spiegazione": "Con una punta \"come il capezzolo di una donna\": lassù metteva il Paradiso terrestre.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "HIS-127",
+  "categoria": "History",
+  "frase": "Nel 1746 un abate francese diede la scossa a ____ per misurare la velocità dell'elettricità.",
+  "risposte": [
+   "200 monaci in fila"
+  ],
+  "spiegazione": "Erano collegati da fili di ferro per più di un chilometro: saltarono tutti insieme.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "HIS-128",
+  "categoria": "History",
+  "frase": "Un re di Prussia collezionava ____.",
+  "risposte": [
+   "soldati altissimi"
+  ],
+  "spiegazione": "Federico Guglielmo I li cercava in tutta Europa, e alcuni li fece rapire.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "HIS-129",
+  "categoria": "History",
+  "frase": "Nel 1861 Lincoln offrì a ____ un comando nella guerra civile americana.",
+  "risposte": [
+   "Garibaldi"
+  ],
+  "spiegazione": "Rifiutò: voleva guidare tutto l'esercito e liberare subito gli schiavi.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "HIS-130",
+  "categoria": "History",
+  "frase": "Nel 1896 un inglese prese la prima multa per eccesso di velocità perché andava a ____.",
+  "risposte": [
+   "13 km/h"
+  ],
+  "spiegazione": "Il limite era di 3. Un poliziotto lo inseguì in bicicletta.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "HIS-131",
+  "categoria": "History",
+  "frase": "Prima delle sveglie, gli operai inglesi pagavano qualcuno per ____.",
+  "risposte": [
+   "bussare alla loro finestra"
+  ],
+  "spiegazione": "Usava una canna lunga, oppure sparava piselli secchi con una cerbottana.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "HIS-132",
+  "categoria": "History",
+  "frase": "Nel 1925 un truffatore riuscì a vendere ____ a un rottamaio.",
+  "risposte": [
+   "la Torre Eiffel"
+  ],
+  "spiegazione": "Victor Lustig si finse un funzionario, un po' come Totò con la Fontana di Trevi.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "HIS-133",
+  "categoria": "History",
+  "frase": "Durante il fascismo, invece di \"cocktail\", bisognava dire \"____\".",
+  "risposte": [
+   "bevanda arlecchina"
+  ],
+  "spiegazione": "Le parole straniere erano vietate: anche il sandwich diventò tramezzino.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "HIS-134",
+  "categoria": "History",
+  "frase": "Nel 1943 gli inglesi ingannarono Hitler sullo sbarco in Sicilia usando ____.",
+  "risposte": [
+   "un cadavere con documenti falsi"
+  ],
+  "spiegazione": "Lo lasciarono in mare vestito da ufficiale: i tedeschi andarono ad aspettarli in Grecia.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "HIS-135",
+  "categoria": "History",
+  "frase": "Durante la guerra un nipote di Hitler ____.",
+  "risposte": [
+   "combatté per gli americani"
+  ],
+  "spiegazione": "William Patrick Hitler si arruolò nella Marina degli Stati Uniti. Poi cambiò cognome.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "HIS-136",
+  "categoria": "History",
+  "frase": "La CIA studiò un modo per far cadere ____ a ____.",
+  "risposte": [
+   "la barba",
+   "Fidel Castro"
+  ],
+  "spiegazione": "Voleva mettergli una polvere nelle scarpe: senza barba avrebbe perso il suo fascino.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "HIS-137",
+  "categoria": "History",
+  "frase": "Il muro di Berlino cadde quella notte perché un portavoce ____.",
+  "risposte": [
+   "lesse male un foglio"
+  ],
+  "spiegazione": "A un giornalista italiano che chiedeva da quando si poteva passare rispose: \"Da subito\".",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "POP-114",
+  "categoria": "Pop culture",
+  "frase": "In Italia Darth Vader fu ribattezzato Dart Fener perché \"Vader\" ____.",
+  "risposte": [
+   "faceva pensare al water"
+  ],
+  "spiegazione": "Nel 1977 si temeva che il cattivo della galassia facesse ridere tutto il cinema.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "POP-115",
+  "categoria": "Pop culture",
+  "frase": "I versi dei velociraptor di \"Jurassic Park\" sono ____.",
+  "risposte": [
+   "di tartarughe che si accoppiano"
+  ],
+  "spiegazione": "Il tecnico del suono le registrò in un parco marino, dove andavano avanti per ore.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "POP-116",
+  "categoria": "Pop culture",
+  "frase": "Sul set, il pescecane meccanico di \"Lo squalo\" si chiamava come ____.",
+  "risposte": [
+   "l'avvocato di Spielberg"
+  ],
+  "spiegazione": "Bruce si rompeva sempre: per questo nel film si vede così poco.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "POP-117",
+  "categoria": "Pop culture",
+  "frase": "La voce originale di E.T. era di ____.",
+  "risposte": [
+   "una signora che fumava due pacchetti al giorno"
+  ],
+  "spiegazione": "Pat Welsh fu scoperta per caso in un negozio di macchine fotografiche.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "POP-118",
+  "categoria": "Pop culture",
+  "frase": "Nel 1998 la Pixar cancellò per sbaglio quasi tutto \"Toy Story 2\": lo salvò ____.",
+  "risposte": [
+   "una neomamma che lavorava da casa"
+  ],
+  "spiegazione": "Aveva una copia sul suo computer: lo riportarono in ufficio avvolto nelle coperte.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "POP-119",
+  "categoria": "Pop culture",
+  "frase": "James Bond prende il nome da ____.",
+  "risposte": [
+   "un esperto di uccelli"
+  ],
+  "spiegazione": "Ian Fleming aveva in casa il suo libro e cercava il nome più noioso possibile.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "POP-120",
+  "categoria": "Pop culture",
+  "frase": "L'autore di Sherlock Holmes credeva ____.",
+  "risposte": [
+   "alle fate"
+  ],
+  "spiegazione": "Conan Doyle si fece ingannare dalle foto di due ragazzine con delle fatine di carta.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "POP-121",
+  "categoria": "Pop culture",
+  "frase": "L'inventore di Wonder Woman contribuì a creare anche ____.",
+  "risposte": [
+   "la macchina della verità"
+  ],
+  "spiegazione": "Non a caso lei ha un lazo che costringe a dire la verità.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "POP-122",
+  "categoria": "Pop culture",
+  "frase": "In tour Freddie Mercury telefonava a casa per parlare con ____.",
+  "risposte": [
+   "i suoi gatti"
+  ],
+  "spiegazione": "Qualcuno avvicinava la cornetta al loro muso. A Delilah dedicò anche una canzone.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "POP-123",
+  "categoria": "Pop culture",
+  "frase": "Gli occhi di David Bowie sembravano di due colori diversi per colpa di ____.",
+  "risposte": [
+   "un pugno di un amico"
+  ],
+  "spiegazione": "Avevano litigato per una ragazza: una pupilla gli restò sempre dilatata.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "POP-124",
+  "categoria": "Pop culture",
+  "frase": "Mozart scrisse un canone a sei voci intitolato \"____\".",
+  "risposte": [
+   "Leccami il culo"
+  ],
+  "spiegazione": "È del 1782. Dopo la sua morte l'editore cambiò le parole.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "POP-125",
+  "categoria": "Pop culture",
+  "frase": "Il nome d'arte di Jovanotti nacque da ____.",
+  "risposte": [
+   "un errore di stampa"
+  ],
+  "spiegazione": "Sul manifesto di una serata doveva esserci scritto \"Joe Vanotti\".",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "POP-126",
+  "categoria": "Pop culture",
+  "frase": "I Pooh devono il nome a ____.",
+  "risposte": [
+   "Winnie the Pooh"
+  ],
+  "spiegazione": "Lo propose la segretaria inglese della casa discografica, che adorava l'orsetto.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "POP-127",
+  "categoria": "Pop culture",
+  "frase": "Da bambina Shakira fu scartata dal coro della scuola perché ____.",
+  "risposte": [
+   "sembrava una capra"
+  ],
+  "spiegazione": "Così disse il maestro del suo vibrato. Oggi ha venduto decine di milioni di dischi.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "POP-128",
+  "categoria": "Pop culture",
+  "frase": "Negli anni '60 ____ era una star della TV americana.",
+  "risposte": [
+   "Topo Gigio"
+  ],
+  "spiegazione": "Fu ospite decine di volte dell'Ed Sullivan Show, lo stesso che lanciò i Beatles.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "POP-129",
+  "categoria": "Pop culture",
+  "frase": "Nella realtà Barbie e Ken erano ____.",
+  "risposte": [
+   "fratello e sorella"
+  ],
+  "spiegazione": "L'inventrice delle bambole usò i nomi dei suoi figli, Barbara e Kenneth.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "POP-130",
+  "categoria": "Pop culture",
+  "frase": "Secondo chi la produce, Hello Kitty non è ____.",
+  "risposte": [
+   "una gatta"
+  ],
+  "spiegazione": "È una bambina, vive vicino a Londra e ha a sua volta una gattina.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "POP-131",
+  "categoria": "Pop culture",
+  "frase": "Super Mario ha i baffi perché ____.",
+  "risposte": [
+   "era troppo difficile disegnargli la bocca"
+  ],
+  "spiegazione": "Nel 1981 c'erano pochissimi pixel. Anche il cappello serve a non disegnare i capelli.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "POP-132",
+  "categoria": "Pop culture",
+  "frase": "Il Subbuteo prende il nome da ____.",
+  "risposte": [
+   "un uccello"
+  ],
+  "spiegazione": "È il falco lodolaio, che in inglese si chiama \"hobby\": il nome che voleva l'inventore.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "POP-133",
+  "categoria": "Pop culture",
+  "frase": "Nel 1966 la Coppa del Mondo rubata fu ritrovata da ____.",
+  "risposte": [
+   "un cane"
+  ],
+  "spiegazione": "Si chiamava Pickles: era sotto un cespuglio di Londra, avvolta in un giornale.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "POP-134",
+  "categoria": "Pop culture",
+  "frase": "Mike Tyson offrì 10.000 dollari ____ per ____.",
+  "risposte": [
+   "al custode di uno zoo",
+   "fare a pugni con un gorilla"
+  ],
+  "spiegazione": "Voleva dare una lezione a un maschio prepotente. Il custode disse di no.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "FOO-119",
+  "categoria": "Food & Drink",
+  "frase": "Secondo una leggenda, il tiramisù fu inventato ____.",
+  "risposte": [
+   "in un bordello di Treviso"
+  ],
+  "spiegazione": "La padrona lo offriva ai clienti per rimetterli in forze: da qui il nome.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "FOO-120",
+  "categoria": "Food & Drink",
+  "frase": "Lo zucchero filato fu inventato da ____.",
+  "risposte": [
+   "un dentista"
+  ],
+  "spiegazione": "William Morrison, nel 1897, insieme a un pasticcere. Lo chiamarono \"filo delle fate\".",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "FOO-121",
+  "categoria": "Food & Drink",
+  "frase": "Per oltre un secolo il rosso del Campari si ottenne da ____.",
+  "risposte": [
+   "insetti schiacciati"
+  ],
+  "spiegazione": "Erano cocciniglie, seccate e macinate. Dal 2006 l'azienda usa coloranti artificiali.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "FOO-122",
+  "categoria": "Food & Drink",
+  "frase": "Dentro alcuni fichi c'è ____.",
+  "risposte": [
+   "una vespa digerita"
+  ],
+  "spiegazione": "Entra per impollinarli e non esce più: il frutto la scioglie. Molti fichi in vendita ne fanno a meno.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "FOO-123",
+  "categoria": "Food & Drink",
+  "frase": "Nel Seicento la Chiesa stabilì che ____ era un pesce.",
+  "risposte": [
+   "il castoro"
+  ],
+  "spiegazione": "Così in Canada si poteva mangiare anche in Quaresima. Nuotava, e tanto bastava.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "FOO-124",
+  "categoria": "Food & Drink",
+  "frase": "Fino al 2000 negli Stati Uniti era vietata ____.",
+  "risposte": [
+   "la mortadella"
+  ],
+  "spiegazione": "Per paura della peste suina. Nel 1971 Sophia Loren ci fece anche un film.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "FOO-125",
+  "categoria": "Food & Drink",
+  "frase": "Ad Altamura, in Puglia, il McDonald's chiuse per colpa di ____.",
+  "risposte": [
+   "una focacceria"
+  ],
+  "spiegazione": "Aveva aperto proprio accanto: in meno di due anni il fast food si arrese.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "FOO-126",
+  "categoria": "Food & Drink",
+  "frase": "Nel dopoguerra la Coca-Cola fece una versione ____ per ____.",
+  "risposte": [
+   "trasparente",
+   "un generale sovietico"
+  ],
+  "spiegazione": "Zhukov la adorava, ma non voleva farsi vedere con una bibita americana: così sembrava vodka.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "FOO-127",
+  "categoria": "Food & Drink",
+  "frase": "La Red Bull nacque come tonico per ____.",
+  "risposte": [
+   "camionisti thailandesi"
+  ],
+  "spiegazione": "Un austriaco la provò contro il jet lag e nel 1987 la portò in Europa.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "FOO-128",
+  "categoria": "Food & Drink",
+  "frase": "Prima della gomma, gli errori a matita si cancellavano con ____.",
+  "risposte": [
+   "la mollica di pane"
+  ],
+  "spiegazione": "Nel 1770 un inglese afferrò per sbaglio un pezzo di gomma: funzionava meglio.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "FOO-129",
+  "categoria": "Food & Drink",
+  "frase": "Nel 1940 gli inglesi fecero credere che i loro piloti vedessero al buio grazie ____.",
+  "risposte": [
+   "alle carote"
+  ],
+  "spiegazione": "Serviva a nascondere ai tedeschi che avevano il radar.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "FOO-130",
+  "categoria": "Food & Drink",
+  "frase": "Nel Medioevo molti religiosi consideravano ____ uno strumento del diavolo.",
+  "risposte": [
+   "la forchetta"
+  ],
+  "spiegazione": "Quando una principessa bizantina la usò a Venezia fu uno scandalo: Dio ci aveva già dato le dita.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "FOO-131",
+  "categoria": "Food & Drink",
+  "frase": "Il cibo più rubato del mondo è ____.",
+  "risposte": [
+   "il formaggio"
+  ],
+  "spiegazione": "Secondo uno studio sparisce circa il 4% di tutto quello messo in vendita.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "FOO-132",
+  "categoria": "Food & Drink",
+  "frase": "Nel 2010 i servizi segreti inglesi sostituirono le istruzioni per una bomba con ____.",
+  "risposte": [
+   "ricette di dolcetti"
+  ],
+  "spiegazione": "Erano in una rivista online di al-Qaida: chi la scaricò trovò dei cupcake.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "FOO-133",
+  "categoria": "Food & Drink",
+  "frase": "Si racconta che un re svedese condannò un assassino a ____ fino alla morte.",
+  "risposte": [
+   "bere caffè"
+  ],
+  "spiegazione": "Gustavo III voleva dimostrare che era un veleno. Morirono prima il re e i medici.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "FOO-134",
+  "categoria": "Food & Drink",
+  "frase": "La saccarina fu scoperta perché un chimico ____.",
+  "risposte": [
+   "non si era lavato le mani"
+  ],
+  "spiegazione": "Nel 1879, a cena, il pane gli sembrò dolcissimo: aveva ancora addosso una sostanza del laboratorio.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "FOO-135",
+  "categoria": "Food & Drink",
+  "frase": "Se pieghi uno spaghetto crudo, quasi mai si spezza ____.",
+  "risposte": [
+   "in due"
+  ],
+  "spiegazione": "Si rompe in tre o più pezzi: i fisici hanno capito il perché solo nel 2005.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "FOO-136",
+  "categoria": "Food & Drink",
+  "frase": "Il primo pasto consumato sulla Luna fu ____.",
+  "risposte": [
+   "pane e vino"
+  ],
+  "spiegazione": "Buzz Aldrin fece la comunione prima di uscire, e la NASA preferì non farlo sapere.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "FOO-137",
+  "categoria": "Food & Drink",
+  "frase": "Rossini raccontava di aver pianto per ____ caduto in acqua.",
+  "risposte": [
+   "un tacchino ai tartufi"
+  ],
+  "spiegazione": "Successe durante una gita in barca. Diceva di aver pianto solo tre volte in vita sua.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "FOO-138",
+  "categoria": "Food & Drink",
+  "frase": "Per la scena dei fagioli di \"Lo chiamavano Trinità\", Terence Hill ____.",
+  "risposte": [
+   "digiunò per 36 ore"
+  ],
+  "spiegazione": "Poi svuotò davvero tutta la padella, pane compreso.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "GEO-103",
+  "categoria": "Geography",
+  "frase": "In mezzo al deserto egiziano c'è una valle piena di ____.",
+  "risposte": [
+   "scheletri di balene"
+  ],
+  "spiegazione": "40 milioni di anni fa lì c'era il mare, e le balene avevano ancora le zampe.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "GEO-104",
+  "categoria": "Geography",
+  "frase": "Circa 6 milioni di anni fa il Mediterraneo ____.",
+  "risposte": [
+   "si prosciugò quasi del tutto"
+  ],
+  "spiegazione": "Restarono laghi salatissimi. Poi l'Atlantico lo riempì di nuovo passando da Gibilterra.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "GEO-105",
+  "categoria": "Geography",
+  "frase": "Dal punto di vista geologico Lampedusa fa parte ____.",
+  "risposte": [
+   "dell'Africa"
+  ],
+  "spiegazione": "Sta sulla stessa piattaforma della Tunisia, che è più vicina della Sicilia.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "GEO-106",
+  "categoria": "Geography",
+  "frase": "Secondo molti studiosi, la Bocca della Verità in origine era ____.",
+  "risposte": [
+   "un tombino"
+  ],
+  "spiegazione": "Raccoglieva l'acqua piovana ai tempi dei Romani. La leggenda sui bugiardi arrivò nel Medioevo.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "GEO-107",
+  "categoria": "Geography",
+  "frase": "Le finestrelle ad arco nei palazzi di Firenze servivano a ____.",
+  "risposte": [
+   "vendere il vino"
+  ],
+  "spiegazione": "Durante la peste evitavano i contatti. Con il Covid alcune hanno riaperto.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "GEO-108",
+  "categoria": "Geography",
+  "frase": "Nel 1944, vicino a Napoli, gli americani persero circa 80 aerei per colpa ____.",
+  "risposte": [
+   "del Vesuvio"
+  ],
+  "spiegazione": "È stata la sua ultima eruzione: cenere e sassi distrussero i bombardieri parcheggiati.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "GEO-109",
+  "categoria": "Geography",
+  "frase": "Il presidente francese è anche ____.",
+  "risposte": [
+   "principe di Andorra"
+  ],
+  "spiegazione": "Divide il titolo con il vescovo di una cittadina spagnola.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "GEO-110",
+  "categoria": "Geography",
+  "frase": "Il confine più lungo della Francia è con ____.",
+  "risposte": [
+   "il Brasile"
+  ],
+  "spiegazione": "Sono 730 km di foresta: la Guyana francese è Francia a tutti gli effetti.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "GEO-111",
+  "categoria": "Geography",
+  "frase": "In Islanda i lavori di una strada si fermarono per non disturbare ____.",
+  "risposte": [
+   "gli elfi"
+  ],
+  "spiegazione": "Un masso era considerato la loro chiesa: nel 2015 lo spostarono con una gru.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "GEO-112",
+  "categoria": "Geography",
+  "frase": "In fondo al Grand Canyon la posta arriva ancora ____.",
+  "risposte": [
+   "a dorso di mulo"
+  ],
+  "spiegazione": "È a Supai, un villaggio senza strade: la discesa dura circa tre ore.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "GEO-113",
+  "categoria": "Geography",
+  "frase": "Sul Monte Athos, in Grecia, da mille anni è vietato l'ingresso ____.",
+  "risposte": [
+   "alle donne"
+  ],
+  "spiegazione": "Vale anche per le femmine degli animali. Fanno eccezione le gatte, per via dei topi.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "GEO-114",
+  "categoria": "Geography",
+  "frase": "Negli anni '70 l'isola di Nauru era tra i paesi più ricchi del mondo grazie ____.",
+  "risposte": [
+   "alla cacca degli uccelli"
+  ],
+  "spiegazione": "La vendeva come concime. Con quei soldi finanziò anche un musical su Leonardo da Vinci: un disastro.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "GEO-115",
+  "categoria": "Geography",
+  "frase": "Nel 1915 un inglese comprò all'asta ____ per fare un regalo alla moglie.",
+  "risposte": [
+   "Stonehenge"
+  ],
+  "spiegazione": "Pare che lei non abbia gradito: tre anni dopo lui lo donò allo Stato.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "GEO-116",
+  "categoria": "Geography",
+  "frase": "La Statua della Libertà all'inizio era pensata per ____.",
+  "risposte": [
+   "l'Egitto"
+  ],
+  "spiegazione": "Doveva stare all'ingresso del canale di Suez, vestita da contadina. Costava troppo.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "GEO-117",
+  "categoria": "Geography",
+  "frase": "La scritta Hollywood nacque come ____.",
+  "risposte": [
+   "pubblicità di case in vendita"
+  ],
+  "spiegazione": "Nel 1923 diceva \"Hollywoodland\" e doveva durare solo un anno e mezzo.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "GEO-118",
+  "categoria": "Geography",
+  "frase": "A Osaka, in Giappone, l'autostrada passa ____.",
+  "risposte": [
+   "in mezzo a un palazzo"
+  ],
+  "spiegazione": "Occupa dal quinto al settimo piano: il proprietario non voleva cedere il terreno.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "GEO-119",
+  "categoria": "Geography",
+  "frase": "Nel 1950 una città americana cambiò nome per ____.",
+  "risposte": [
+   "un concorso alla radio"
+  ],
+  "spiegazione": "Da Hot Springs diventò Truth or Consequences, come il quiz: si chiama ancora così.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "GEO-120",
+  "categoria": "Geography",
+  "frase": "Nel 2013 un grattacielo di Londra ____.",
+  "risposte": [
+   "fuse un'auto parcheggiata"
+  ],
+  "spiegazione": "La facciata curva concentrava i raggi del sole: un giornalista ci cosse un uovo.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "GEO-121",
+  "categoria": "Geography",
+  "frase": "Alcuni turisti giapponesi a Parigi si sentono male per ____.",
+  "risposte": [
+   "la delusione"
+  ],
+  "spiegazione": "È la sindrome di Parigi: la città vera è troppo diversa da quella sognata.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "GEO-122",
+  "categoria": "Geography",
+  "frase": "Ogni anno dai canali di Amsterdam si ripescano circa ____.",
+  "risposte": [
+   "12.000 biciclette"
+  ],
+  "spiegazione": "C'è una barca apposta, con una gru a pinza.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "ANI-105",
+  "categoria": "Animal kingdom",
+  "frase": "Il taglio a pompon del barboncino serviva a ____.",
+  "risposte": [
+   "scaldargli le articolazioni in acqua"
+  ],
+  "spiegazione": "Era un cane da caccia alle anatre: con tutto il pelo bagnato nuotava a fatica.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "ANI-106",
+  "categoria": "Animal kingdom",
+  "frase": "I cuccioli di dalmata nascono ____.",
+  "risposte": [
+   "senza macchie"
+  ],
+  "spiegazione": "Sono tutti bianchi: le macchie spuntano dopo un paio di settimane.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "ANI-107",
+  "categoria": "Animal kingdom",
+  "frase": "Anche rasata a zero, una tigre ____.",
+  "risposte": [
+   "resta a strisce"
+  ],
+  "spiegazione": "Il disegno c'è anche sulla pelle, ed è diverso in ogni animale.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "ANI-108",
+  "categoria": "Animal kingdom",
+  "frase": "Un piccolo marsupiale australiano muore ogni anno per ____.",
+  "risposte": [
+   "troppo sesso"
+  ],
+  "spiegazione": "È l'antechino: il maschio si accoppia per settimane quasi senza dormire, finché il corpo crolla.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "ANI-109",
+  "categoria": "Animal kingdom",
+  "frase": "Per evitare i maschi insistenti, la libellula ____.",
+  "risposte": [
+   "si finge morta"
+  ],
+  "spiegazione": "Precipita a terra e resta immobile. Quando lui se ne va, riparte.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "ANI-110",
+  "categoria": "Animal kingdom",
+  "frase": "I delfini si passano un pesce palla per ____.",
+  "risposte": [
+   "drogarsi"
+  ],
+  "spiegazione": "Lo stuzzicano finché libera un po' di veleno, poi restano a galla come incantati.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "ANI-111",
+  "categoria": "Animal kingdom",
+  "frase": "Alcune femmine di pinguino si concedono in cambio di ____.",
+  "risposte": [
+   "un sasso per il nido"
+  ],
+  "spiegazione": "Lo ha scoperto una ricercatrice in Antartide. A volte prendono il sasso e scappano.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "ANI-112",
+  "categoria": "Animal kingdom",
+  "frase": "A Cambridge hanno insegnato alle pecore a riconoscere ____.",
+  "risposte": [
+   "Barack Obama"
+  ],
+  "spiegazione": "E anche Emma Watson: in foto ci riuscivano otto volte su dieci.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "ANI-113",
+  "categoria": "Animal kingdom",
+  "frase": "In laboratorio i bombi hanno imparato a ____.",
+  "risposte": [
+   "giocare a pallone"
+  ],
+  "spiegazione": "Chi spingeva la pallina in buca riceveva in premio acqua e zucchero.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "ANI-114",
+  "categoria": "Animal kingdom",
+  "frase": "Quando cacciano insieme ai pesci, i polpi ____.",
+  "risposte": [
+   "li prendono a pugni"
+  ],
+  "spiegazione": "Non sempre, e a volte senza motivo apparente: lo hanno filmato nel Mar Rosso.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "ANI-115",
+  "categoria": "Animal kingdom",
+  "frase": "Nel 2020 ____ è stato venduto per 1,6 milioni di euro.",
+  "risposte": [
+   "un piccione"
+  ],
+  "spiegazione": "È New Kim, una femmina belga da gara: la comprò un cinese.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "ANI-116",
+  "categoria": "Animal kingdom",
+  "frase": "La NASA ha studiato le ragnatele fatte da ragni ____.",
+  "risposte": [
+   "drogati"
+  ],
+  "spiegazione": "Con la marijuana le lasciavano a metà. Le peggiori erano quelle con la caffeina.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "ANI-117",
+  "categoria": "Animal kingdom",
+  "frase": "Se si sentono osservati, gli scoiattoli fingono di ____.",
+  "risposte": [
+   "seppellire una nocciola"
+  ],
+  "spiegazione": "Coprono la buca vuota e vanno a nasconderla da un'altra parte.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "ANI-118",
+  "categoria": "Animal kingdom",
+  "frase": "In Svezia un'alce ubriaca fu trovata ____.",
+  "risposte": [
+   "incastrata in un melo"
+  ],
+  "spiegazione": "Era il 2011: aveva mangiato troppe mele fermentate. La liberarono i pompieri.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "ANI-119",
+  "categoria": "Animal kingdom",
+  "frase": "Un pappagallo inglese ha usato ____ per ____.",
+  "risposte": [
+   "Alexa",
+   "fare la spesa"
+  ],
+  "spiegazione": "Rocco imitava la voce della padrona e ordinava fragole, gelato e perfino un aquilone.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "ANI-120",
+  "categoria": "Animal kingdom",
+  "frase": "A Bali le scimmie rubano ____ per ____.",
+  "risposte": [
+   "occhiali e telefoni",
+   "scambiarli col cibo"
+  ],
+  "spiegazione": "Succede in un tempio: hanno anche imparato quali oggetti valgono di più.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "ANI-121",
+  "categoria": "Animal kingdom",
+  "frase": "Molti allevatori fanno ingoiare alle mucche ____.",
+  "risposte": [
+   "una calamita"
+  ],
+  "spiegazione": "Resta nello stomaco e cattura chiodi e fili di ferro finiti nel fieno.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "ANI-122",
+  "categoria": "Animal kingdom",
+  "frase": "In Toscana il cane Fido aspettò ogni sera per 14 anni ____.",
+  "risposte": [
+   "il padrone morto"
+  ],
+  "spiegazione": "Lo aspettava alla fermata della corriera. A Borgo San Lorenzo c'è la sua statua.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "ANI-123",
+  "categoria": "Animal kingdom",
+  "frase": "Se un pipistrello vampiro resta a digiuno, un amico ____.",
+  "risposte": [
+   "gli vomita sangue in bocca"
+  ],
+  "spiegazione": "E si ricorda di chi non ricambia il favore.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "ANI-124",
+  "categoria": "Animal kingdom",
+  "frase": "Un cavallo tedesco divenne famoso perché sapeva ____.",
+  "risposte": [
+   "fare i conti"
+  ],
+  "spiegazione": "In realtà Hans guardava il padrone: quando si rilassava, smetteva di battere lo zoccolo.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "DRK-121",
+  "categoria": "Dark/Politically incorrect",
+  "frase": "Per anni la polizia tedesca cercò una serial killer: il DNA era ____.",
+  "risposte": [
+   "di chi fabbricava i tamponi"
+  ],
+  "spiegazione": "Compariva in 40 luoghi del delitto. La chiamavano \"il fantasma di Heilbronn\".",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "DRK-122",
+  "categoria": "Dark/Politically incorrect",
+  "frase": "Nel 1944 un soldato finlandese ____ dopo ____.",
+  "risposte": [
+   "sciò per 400 km",
+   "aver preso 30 pasticche di metanfetamina"
+  ],
+  "spiegazione": "Erano le dosi di tutta la squadra. Lo ritrovarono vivo: pesava 43 chili.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "DRK-123",
+  "categoria": "Dark/Politically incorrect",
+  "frase": "A 95 anni una donna tedesca rivelò che da giovane ____.",
+  "risposte": [
+   "assaggiava il cibo di Hitler"
+  ],
+  "spiegazione": "Erano in quindici: se dopo un'ora stavano bene, il piatto arrivava a lui.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "DRK-124",
+  "categoria": "Dark/Politically incorrect",
+  "frase": "Nel 1961 in Antartide un medico russo ____.",
+  "risposte": [
+   "si tolse l'appendice da solo"
+  ],
+  "spiegazione": "Era l'unico dottore della base: ad aiutarlo c'erano un autista e un meteorologo.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "DRK-125",
+  "categoria": "Dark/Politically incorrect",
+  "frase": "Secondo la leggenda il poeta greco Eschilo morì colpito da ____.",
+  "risposte": [
+   "una tartaruga caduta dal cielo"
+  ],
+  "spiegazione": "Un'aquila avrebbe scambiato la sua testa pelata per un sasso su cui romperla.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "DRK-126",
+  "categoria": "Dark/Politically incorrect",
+  "frase": "La neve che cade su Dorothy nel \"Mago di Oz\" era ____.",
+  "risposte": [
+   "amianto"
+  ],
+  "spiegazione": "Negli anni '30 si vendeva anche per decorare l'albero di Natale.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "DRK-127",
+  "categoria": "Dark/Politically incorrect",
+  "frase": "Keith Richards dei Rolling Stones ha raccontato di aver sniffato ____.",
+  "risposte": [
+   "le ceneri del padre"
+  ],
+  "spiegazione": "Erano cadute sul tavolo e non voleva buttarle via.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "DRK-128",
+  "categoria": "Dark/Politically incorrect",
+  "frase": "Sull'isola di North Sentinel i visitatori vengono accolti ____.",
+  "risposte": [
+   "a colpi di freccia"
+  ],
+  "spiegazione": "È nell'oceano Indiano: chi ci vive rifiuta ogni contatto. Nel 2018 fu ucciso un missionario americano.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "DRK-129",
+  "categoria": "Dark/Politically incorrect",
+  "frase": "Nelle catacombe di Palermo le famiglie andavano a ____.",
+  "risposte": [
+   "cambiare i vestiti ai parenti morti"
+  ],
+  "spiegazione": "Ci sono ancora circa 8.000 corpi, in piedi lungo i muri, divisi anche per mestiere.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "DRK-130",
+  "categoria": "Dark/Politically incorrect",
+  "frase": "Nel 2008 il corpo di Padre Pio fu esposto con ____.",
+  "risposte": [
+   "una maschera di silicone"
+  ],
+  "spiegazione": "La fece un laboratorio di Londra che lavora per i musei delle cere.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "DRK-131",
+  "categoria": "Dark/Politically incorrect",
+  "frase": "L'autrice di \"Frankenstein\" conservava in casa ____.",
+  "risposte": [
+   "il cuore del marito"
+  ],
+  "spiegazione": "Il poeta Shelley annegò davanti a Viareggio: lo bruciarono in spiaggia, ma il cuore resistette.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "DRK-132",
+  "categoria": "Dark/Politically incorrect",
+  "frase": "La testa della spia Mata Hari ____.",
+  "risposte": [
+   "è sparita da un museo"
+  ],
+  "spiegazione": "Fu fucilata nel 1917 e nessuno reclamò il corpo. Il museo se ne accorse nel 2000.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "DRK-133",
+  "categoria": "Dark/Politically incorrect",
+  "frase": "Nel 1912 un sarto si buttò dalla Torre Eiffel per provare ____.",
+  "risposte": [
+   "un cappotto paracadute"
+  ],
+  "spiegazione": "Aveva promesso di usare un manichino. Morì sul colpo, davanti alle cineprese.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "DRK-134",
+  "categoria": "Dark/Politically incorrect",
+  "frase": "Il proprietario della Segway morì ____.",
+  "risposte": [
+   "cadendo da una scogliera in Segway"
+  ],
+  "spiegazione": "Aveva comprato l'azienda da meno di un anno. Successe in Inghilterra nel 2010.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "DRK-135",
+  "categoria": "Dark/Politically incorrect",
+  "frase": "Nella Seconda guerra mondiale i sovietici usarono ____ contro ____.",
+  "risposte": [
+   "cani con le bombe addosso",
+   "i carri armati"
+  ],
+  "spiegazione": "Cercavano il cibo sotto i carri. Alcuni però correvano sotto quelli sovietici, usati per addestrarli.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "DRK-136",
+  "categoria": "Dark/Politically incorrect",
+  "frase": "Fino al 1963 in Italia le donne non potevano diventare ____.",
+  "risposte": [
+   "giudici"
+  ],
+  "spiegazione": "Si diceva che fossero troppo emotive. Oggi sono più della metà dei magistrati.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "DRK-137",
+  "categoria": "Dark/Politically incorrect",
+  "frase": "In un cantone svizzero le donne hanno il pieno diritto di voto solo dal ____.",
+  "risposte": [
+   "1990"
+  ],
+  "spiegazione": "Gli uomini dell'Appenzello Interno dissero no fino all'ultimo: lo impose il tribunale federale.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "DRK-138",
+  "categoria": "Dark/Politically incorrect",
+  "frase": "La prima trasfusione a un essere umano fu fatta con ____.",
+  "risposte": [
+   "sangue di agnello"
+  ],
+  "spiegazione": "Era il 1667, in Francia. Il ragazzo sopravvisse, altri pazienti no, e la vietarono.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "DRK-139",
+  "categoria": "Dark/Politically incorrect",
+  "frase": "Nel 1941 i sovietici aprirono la tomba maledetta di Tamerlano e ____.",
+  "risposte": [
+   "pochi giorni dopo Hitler li invase"
+  ],
+  "spiegazione": "Lo riseppellirono con tutti gli onori mentre stavano per vincere a Stalingrado.",
+  "stato": "Non verificato (da memoria)"
+ },
+ {
+  "id": "DRK-140",
+  "categoria": "Dark/Politically incorrect",
+  "frase": "A Napoli la gente adottava ____.",
+  "risposte": [
+   "i teschi di morti sconosciuti"
+  ],
+  "spiegazione": "Li pulivano e pregavano per loro, in cambio di grazie e numeri del lotto.",
+  "stato": "Non verificato (da memoria)"
  }
 ]

@@ -85,12 +85,12 @@ mockups/     sorgenti dei mockup
 ```
 
 ## Stato
-Aggiornato al 22/12/2026 (pagina stampata). Cronologia completa in `docs/STORIA.md`.
+Aggiornato al 24/12/2026 (archivio v14). Cronologia completa in `docs/STORIA.md`.
 - Gioco completo e provato con gli amici: lobby, tamburo condiviso, censura scelta dal narratore, scrittura con balle in diretta, lettura e correzione, voto, rivelazione, spiegazione, classifica, dibattito, tutorial, stanza di prova. La modalità attuale resta finché non arriva un nuovo feedback.
 - Database: migration 0001-0021 (l'ultima: `0021_flag_single_censor.sql`, da eseguire a mano prima del merge). La prossima è la 0022.
 - Segnalazione "troppo simile" del narratore, voto che aspetta tutti, cronometro spento di default, categoria nell'etichetta della notizia: provati da Dom (18/12). L'avviso della segnalazione è a tutto schermo finché non lo si tocca; con più censure il narratore segnala solo quelle da cambiare (non ancora provato su telefono).
 - Restyling "pagina stampata" su tutte le schermate (22/12): controllato con screenshot nelle due edizioni, anche a 320px con 12 giocatori; non ancora provato su telefoni veri. Nessuna migration.
-- Archivio: 531 fatti importati con `facts_all.sql`, 250 verificati; si usano tutti (`fact_filter = all`). Con `verified` Animali (0), Geografia (3), Dark (16) e Scienza (17) restano quasi vuote.
+- Archivio v14 (24/12): 840 fatti, 120 per categoria (obiettivo di Dom); nel gioco 830, fuori i 10 dell'Ultim'ora. Da importare nel database con `facts_all.sql`. 253 verificati, i 299 nuovi quasi tutti a memoria; si usano tutti (`fact_filter = all`). Con `verified` Animali (1), Geografia (4), Dark (17), Scienza (17) e Storia (26) restano quasi vuote.
 - Obiettivo finale: stampare Sotto Censura come gioco fisico; l'app è il banco di prova.
 
 Problemi aperti:
