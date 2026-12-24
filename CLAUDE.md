@@ -91,6 +91,7 @@ Aggiornato al 24/12/2026 (archivio v14). Cronologia completa in `docs/STORIA.md`
 - Segnalazione "troppo simile" del narratore, voto che aspetta tutti, cronometro spento di default, categoria nell'etichetta della notizia: provati da Dom (18/12). L'avviso della segnalazione è a tutto schermo finché non lo si tocca; con più censure il narratore segnala solo quelle da cambiare (non ancora provato su telefono).
 - Restyling "pagina stampata" su tutte le schermate (22/12): controllato con screenshot nelle due edizioni, anche a 320px con 12 giocatori; non ancora provato su telefoni veri. Nessuna migration.
 - Archivio v14 (24/12): 840 fatti, 120 per categoria (obiettivo di Dom); nel gioco 830, fuori i 10 dell'Ultim'ora. Da importare nel database con `facts_all.sql`. 253 verificati, i 299 nuovi quasi tutti a memoria; si usano tutti (`fact_filter = all`). Con `verified` Animali (1), Geografia (4), Dark (17), Scienza (17) e Storia (26) restano quasi vuote.
+- Stanza di prova (24/12): cambio giocatore senza "Caricamento" né animazioni d'ingresso, un solo canale Realtime per stanza, battiti di tutti i giocatori finti (prima partivano solo per quello attivo, gli altri finivano offline). Nessuna migration; non ancora provato su telefono.
 - Obiettivo finale: stampare Sotto Censura come gioco fisico; l'app è il banco di prova.
 
 Problemi aperti:

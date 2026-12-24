@@ -3,3 +3,4 @@
 .prova-bar button { padding: 7px 10px; border: 1px solid #888; background: transparent; color: inherit; font: inherit; border-radius: 3px; }
 .prova-bar button.on { background: #fff; color: #111; }
 body:has(.prova-bar) { padding-bottom: 56px; }
+.prova-cambio :is(.page > *, .roster li, .opt, .lies li, .read-card, .board li, .pod, .cat-list li, .fill) { animation-duration: .01ms !important; animation-delay: 0s !important; }
