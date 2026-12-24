@@ -22,10 +22,10 @@ body.intro-on .page > *:not(.mast) { animation-play-state: paused; }
   background: radial-gradient(var(--bg-dot) 1px, transparent 1.2px) 0 0 / 4px 4px, var(--bg); color: var(--ink);
   border-top: var(--mast-top); border-bottom: 1px solid var(--rule); box-shadow: 0 30px 60px -16px rgba(0,0,0,.75);
   animation: edi-spin 2.9s cubic-bezier(.2,.8,.2,1) both; }
-.edi-mast { font: italic 900 20px/1 var(--f-mast); border-bottom: 1px solid var(--rule); padding-bottom: 8px; width: 100%; text-align: center; }
+.edi-mast { font: var(--head-w) 20px/1 var(--f-head); border-bottom: 1px solid var(--rule); padding-bottom: 8px; width: 100%; text-align: center; }
 .edi-mast em { color: var(--accent); }
 .edi-head { margin: 2px 0 0; font: var(--head-w) 58px/.95 var(--f-head); text-transform: var(--head-case); letter-spacing: var(--head-track); }
-.edi-sub { margin: 0; font: italic 600 17px/1.3 var(--f-body); color: var(--muted); }
+.edi-sub { margin: 0; font: 500 15px/1.45 var(--f-note); letter-spacing: -.4px; color: var(--muted); }
 .edi-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; width: 100%; height: 54px; }
 .edi-cols i { background: repeating-linear-gradient(var(--rule-soft) 0 2px, transparent 2px 7px); }
 .edi-narr { margin: 0; font-size: 15px; }

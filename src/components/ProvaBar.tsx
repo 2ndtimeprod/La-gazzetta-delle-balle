@@ -2,6 +2,14 @@ import { useEffect } from 'react';
 import { heartbeat, type GameState } from '../lib/api';
 import { saveSession, type Session } from '../lib/session';
 
+// Cambiando giocatore la schermata compare subito: le animazioni d'ingresso (quasi 1 s) restano ai cambi di fase.
+let fine = 0;
+function senzaIngresso() {
+  document.body.classList.add('prova-cambio');
+  clearTimeout(fine);
+  fine = window.setTimeout(() => document.body.classList.remove('prova-cambio'), 2000);
+}
+
 // Barra della stanza di prova: cambia giocatore con un tocco e tiene vivi i battiti di tutti.
 export default function ProvaBar({ sessions, session, state, onPick }: {
   sessions: Session[]; session: Session; state: GameState | null; onPick: (s: Session) => void;
@@ -17,7 +25,7 @@ export default function ProvaBar({ sessions, session, state, onPick }: {
       <span>Prova:</span>
       {sessions.map((s) => (
         <button key={s.playerId} className={s.playerId === session.playerId ? 'on' : ''}
-          onClick={() => { saveSession(s); onPick(s); }}>
+          onClick={() => { senzaIngresso(); saveSession(s); onPick(s); }}>
           {nome(s.playerId)}{state?.round?.narrator_id === s.playerId ? ' (N)' : ''}
         </button>
       ))}

@@ -15,14 +15,14 @@
 .read-card .sub.k { color: var(--gold); }
 .pen { width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; padding: 0; border: 1px solid var(--edge); border-radius: 4px; background: transparent; color: var(--ink); cursor: pointer; }
 .pen:disabled { opacity: .5; cursor: default; }
-.orig { margin: 0; font-style: italic; font-size: 16px; line-height: 1.4; color: var(--muted); }
+.orig { margin: 0; font: 500 15px/1.45 var(--f-note); letter-spacing: -.4px; color: var(--muted); }
 .lede.small { font-size: 14px; }
 .label.center { text-align: center; }
 .row2 { display: flex; gap: 10px; }
 .row2 .btn { flex: 1; }
 .read-card .sub.bad { color: var(--accent); }
 .live-edit { display: flex; flex-direction: column; gap: 8px; padding: 12px 0; border-bottom: 1px solid var(--rule-soft); }
-.live-wait { margin: 0; padding: 12px 0; border-bottom: 1px dashed var(--rule-soft); font-style: italic; color: var(--muted); }
+.live-wait { margin: 0; padding: 12px 0; border-bottom: 1px dashed var(--rule-soft); font: 500 15px/1.4 var(--f-note); letter-spacing: -.4px; color: var(--muted); }
 .flag-btn { display: inline-block; margin-top: 8px; min-height: 40px; padding: 6px 8px; border: 1px solid var(--edge); border-radius: 4px; background: transparent; color: var(--ink);
   font: var(--meta-w) 12px/1.2 var(--f-meta); letter-spacing: 0; cursor: pointer; }
 .flag-btn:disabled { opacity: .5; cursor: default; }
