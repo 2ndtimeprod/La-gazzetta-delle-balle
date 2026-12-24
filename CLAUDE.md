@@ -56,7 +56,7 @@ Formato di ogni fatto:
 - `players`: id, room_code, name, score, seat_order (ordine dei narratori), connected, debate_used, kicked. Il segreto sta in `player_secrets` (mai leggibile): il client salva `{playerId, secret}` per stanza e li passa a ogni RPC. Presenza in `player_presence` (battito ogni 15 s, offline dopo 90 s).
 - `rounds`: id, room_code, narrator_id, category, fact_id, phase, deadline_at, write_secs, frase_custom/truth_custom (censura del narratore), drum_face/drum_at, debate_by/debate_until, revealed, contatori `bluff_count`/`vote_count` (fanno scattare Realtime).
 - `bluffs` (con `fix_parts`, correzione del narratore, e `flagged`/`flag_parts`, segnalazione "troppo simile" e censure da cambiare), `votes`, `facts`.
-- Tabelle segrete: `round_pending` (categoria e fatto estratti prima della scrittura), `round_options` (card mescolate, `original_parts`), `round_points`, `app_config`. `anon` legge solo `rooms`, `players`, `rounds`; il resto passa da `get_state` e dalle RPC (`supabase/migrations/`).
+- Tabelle segrete: `round_pending` (categoria e fatto estratti prima della scrittura), `round_options` (card mescolate, `original_parts`), `round_points`, `app_config`, `fact_reports` (frasi segnalate). `anon` legge solo `rooms`, `players`, `rounds`; il resto passa da `get_state` e dalle RPC (`supabase/migrations/`).
 Fasi del round: `picking` → `writing` → `reading` → `voting` → `reveal` → `explain` → `scores`.
 
 ## Regole sulle risposte
@@ -87,10 +87,11 @@ mockups/     sorgenti dei mockup
 ## Stato
 Aggiornato al 24/12/2026 (archivio v14). Cronologia completa in `docs/STORIA.md`.
 - Gioco completo e provato con gli amici: lobby, tamburo condiviso, censura scelta dal narratore, scrittura con balle in diretta, lettura e correzione, voto, rivelazione, spiegazione, classifica, dibattito, tutorial, stanza di prova. La modalità attuale resta finché non arriva un nuovo feedback.
-- Database: migration 0001-0022 (l'ultima: `0022_final_stats.sql`, statistiche di fine partita in sola lettura, da applicare prima del merge). La prossima è la 0023.
+- Database: migration 0001-0023 (l'ultima: `0023_fact_reports.sql`, frasi segnalate, da applicare prima del merge). La prossima è la 0024.
+- Tasto temporaneo "Segnala e cambia frase" (24/12): prima di censurare il narratore scarta la frase con un motivo e ne riceve un'altra della stessa categoria. Registro in `fact_reports` (leggibile solo da Supabase); la frase resta fuori da tutte le partite finché `rivista` è false. Le correzioni vanno anche nell'Excel. Per toglierlo: via `ReportFact` da `Censor.tsx`.
 - Segnalazione "troppo simile" del narratore, voto che aspetta tutti, cronometro spento di default, categoria nell'etichetta della notizia: provati da Dom (18/12). L'avviso della segnalazione è a tutto schermo finché non lo si tocca; con più censure il narratore segnala solo quelle da cambiare (non ancora provato su telefono).
 - Restyling "pagina stampata" su tutte le schermate (22/12): controllato con screenshot nelle due edizioni, anche a 320px con 12 giocatori; non ancora provato su telefoni veri. Nessuna migration.
-- Archivio v14 (24/12): 840 fatti, 120 per categoria (obiettivo di Dom); nel gioco 830, fuori i 10 dell'Ultim'ora. Da importare nel database con `facts_all.sql`. 253 verificati, i 299 nuovi quasi tutti a memoria; si usano tutti (`fact_filter = all`). Con `verified` Animali (1), Geografia (4), Dark (17), Scienza (17) e Storia (26) restano quasi vuote.
+- Archivio v14 (24/12): 840 fatti, 120 per categoria (obiettivo di Dom); nel gioco 830, fuori i 10 dell'Ultim'ora. Importato nel database (832 fatti: restano SCI-003 e POP-003, decisione di Dom). 253 verificati, i 299 nuovi quasi tutti a memoria; si usano tutti (`fact_filter = all`). Con `verified` Animali (1), Geografia (4), Dark (17), Scienza (17) e Storia (26) restano quasi vuote.
 - Stanza di prova (24/12): cambio giocatore senza "Caricamento" né animazioni d'ingresso, un solo canale Realtime per stanza, battiti di tutti i giocatori finti (prima partivano solo per quello attivo, gli altri finivano offline). Nessuna migration; non ancora provato su telefono.
 - Via tutti i corsivi (24/12): IBM Plex Mono al loro posto nelle due edizioni, controllato con screenshot su tutte le schermate a 390 e 320px.
 - Fine partita: "Le pagelle" al posto del podio (scelta di Dom, 24/12). Titolo e commento per ogni giocatore ricavati dai voti (`lib/pagelle.ts`, regole e testi), con la balla più creduta di chi vince. Senza la 0022 restano solo nomi e punti.

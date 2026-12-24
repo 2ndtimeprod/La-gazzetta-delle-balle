@@ -14,3 +14,4 @@
 textarea.input { resize: none; font-family: inherit; line-height: 1.35; }
 .censor-tools { display: flex; flex-direction: column; align-items: center; gap: 2px; margin-top: -4px; }
 .censor-tools .btn.link { width: auto; min-height: 40px; padding: 0 14px; }
+.report-reasons { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }

@@ -99,6 +99,9 @@ export const deleteRoom = (s: Session) => rpc<void>('delete_room', who(s));
 export const updateSettings = (s: Session, p: Partial<Settings>) => rpc<void>('update_settings', { ...who(s), p_settings: p });
 export const spin = (s: Session) => rpc<{ face: string }>('spin', who(s));
 export const startWriting = (s: Session, censor?: number[]) => rpc<void>('start_writing', { ...who(s), p_censor: censor ?? null });
+export type ReportReason = 'poco_interessante' | 'scritta_male' | 'poco_strana' | 'altro';
+// Scarta la frase estratta; false = segnalata ma la categoria non ne ha altre, resta la stessa.
+export const reportFact = (s: Session, motivo: ReportReason) => rpc<boolean>('report_fact', { ...who(s), p_motivo: motivo });
 export const pickCategory = (s: Session, c: string) => rpc<void>('pick_category', { ...who(s), p_category: c });
 export const submitBluff = (s: Session, parts: string[]) => rpc<void>('submit_bluff', { ...who(s), p_parts: parts });
 export const closeWriting = (s: Session) => rpc<void>('close_writing', who(s));
