@@ -11,6 +11,7 @@ import './theme/fonts';
 import './theme/tokens.css';
 import './theme/base.css';
 import './theme/game.css';
+import './theme/pagelle.css';
 import './theme/drum.css';
 import './theme/tutorial.css';
 import './theme/intro.css';
