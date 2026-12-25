@@ -17,7 +17,7 @@ import Drum from '../components/Drum';
 import CategoryReveal from '../components/CategoryReveal';
 import { FINALI } from './finale';
 
-// Solo in sviluppo (npm run dev): /?anteprima=lobby|tamburo|censura|censurato|scrive|segnalata|segnalata2|narratore|narratore2|lettura|ascolta|vota|rivela|spiega|punti|fine|fine-pari|fine-12|fine-zero|fine-senza
+// Solo in sviluppo (npm run dev): /?anteprima=lobby|tamburo|censura|censurato|scrive|segnalata|segnalata2|narratore|narratore2|lettura|ascolta|vota|saltato|rivela|spiega|punti|fine|fine-pari|fine-12|fine-zero|fine-senza
 const S: Session = { code: 'KUBO', playerId: 'p1', secret: 's' };
 const P = ['Dom', 'Giulia', 'Ale', 'Bea', 'Marco'].map((name, i) => ({ id: `p${i + 1}`, name, score: [7, 9, 4, 6, 2][i], seat: i, connected: i !== 4 }));
 const FRASE = "Alla fine degli anni Novanta l'NSA vietò il Furby nei suoi uffici perché temeva che ____.";
@@ -65,6 +65,7 @@ export default function Anteprima({ which }: { which: string }) {
     ] }, 'p2'),
     ascolta: state({ phase: 'reading', option_count: 4 }),
     vota: state({ phase: 'voting', options: OPTS, voted: ['p3'], my_vote: null }),
+    saltato: state({ phase: 'voting', options: OPTS, voted: ['p1', 'p3'], my_vote: null }),
     rivela: state({ phase: 'reveal', revealed: true, options: [
       { ...OPTS[0], is_true: false, authors: ['p3'], voters: ['p4'] },
       { ...OPTS[1], voters: ['p1', 'p5'] },
@@ -103,6 +104,7 @@ export default function Anteprima({ which }: { which: string }) {
     case 'lettura': return <Reading {...p} state={st.lettura} />;
     case 'ascolta': return <Reading {...p} state={st.ascolta} />;
     case 'vota': return <Voting {...p} state={st.vota} />;
+    case 'saltato': return <Voting {...p} state={st.saltato} />;
     case 'rivela-narratore': return <Reveal {...p} state={st.rivelanarr} />;
     case 'rivela': return <Reveal {...p} state={st.rivela} />;
     case 'spiega': return <Explain {...p} state={st.spiega} />;

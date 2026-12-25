@@ -23,6 +23,7 @@ import './theme/title.css';
 import './theme/prova.css';
 import ProvaBar from './components/ProvaBar';
 import { loadProva } from './lib/prova';
+import { creatore } from './lib/creatore';
 import { InkFilter } from './components/Title';
 import Intro from './components/Intro';
 import EdizioneStraordinaria from './components/EdizioneStraordinaria';
@@ -32,6 +33,8 @@ import Waiting from './components/Waiting';
 
 import Anteprima from './dev/Anteprima';
 const ANTEPRIMA = import.meta.env.DEV ? new URLSearchParams(location.search).get('anteprima') : null;
+
+creatore(); // /?creatore si salva all'apertura, anche se si rientra subito in una stanza
 
 const DEAD = ['Stanza non trovata.', 'Sessione non valida.'];
 

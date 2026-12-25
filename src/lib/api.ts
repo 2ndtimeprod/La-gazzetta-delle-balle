@@ -107,6 +107,8 @@ export const submitBluff = (s: Session, parts: string[]) => rpc<void>('submit_bl
 export const closeWriting = (s: Session) => rpc<void>('close_writing', who(s));
 export const startDebate = (s: Session) => rpc<void>('start_debate', who(s));
 export const castVote = (s: Session, option: number) => rpc<void>('cast_vote', { ...who(s), p_option: option });
+// Passa il voto (solo modalità creatore): conta come votato, senza punti.
+export const skipVote = (s: Session) => rpc<void>('skip_vote', who(s));
 // `from`: la fase vista sullo schermo; se nel frattempo è cambiata il server non fa nulla (niente salti da doppio tocco).
 export const advance = (s: Session, from?: string) => rpc<void>('advance', { ...who(s), p_from: from ?? null });
 // parts: censure da cambiare (da 1); vuoto = segnalazione tolta

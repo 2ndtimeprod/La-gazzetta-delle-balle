@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { advance, castVote } from '../../lib/api';
+import { advance, castVote, skipVote } from '../../lib/api';
+import { creatore } from '../../lib/creatore';
 import { everyone, roles, type RoundProps } from '../../lib/round';
 import { useAct } from '../../lib/useAct';
 import { vibrate } from '../../lib/drum';
@@ -14,15 +15,16 @@ const LETTERS = 'ABCDEFGHIJKLM';
 export default function Voting({ session, state, refresh }: RoundProps) {
   const r = state.round!;
   const { err, busy, run } = useAct(refresh);
-  const { isNarrator, canAdvance } = roles(state);
+  const { me, isNarrator, canAdvance } = roles(state);
   const [pick, setPick] = useState<number | null>(null);
-  const voted = r.my_vote != null;
+  const voted = !!r.voted?.includes(me);
+  const skipped = voted && r.my_vote == null;
   const canVote = !isNarrator && !voted;
-  const chosen = r.my_vote ?? pick;
+  const chosen = r.my_vote ?? (skipped ? null : pick);
   const opts = r.options ?? [];
   const letter = (id: number) => LETTERS[opts.findIndex((o) => o.id === id)];
 
-  const title = isNarrator ? 'Si vota' : voted ? 'Voto depositato' : 'Qual è la notizia vera?';
+  const title = isNarrator ? 'Si vota' : skipped ? 'Voto saltato' : voted ? 'Voto depositato' : 'Qual è la notizia vera?';
 
   return (
     <main className="page">
@@ -44,6 +46,9 @@ export default function Voting({ session, state, refresh }: RoundProps) {
             onClick={() => run(async () => { await castVote(session, pick!); vibrate([10, 40, 10]); })}>
             {pick == null ? 'Scegli una risposta' : `Ci credo: voto la ${letter(pick)}`}
           </button>
+        )}
+        {canVote && creatore() && (
+          <button className="btn small" disabled={busy} onClick={() => run(() => skipVote(session))}>La so già: salto il voto</button>
         )}
         {canAdvance && <button className="btn small" disabled={busy} onClick={() => run(() => advance(session, 'voting'))}>Chiudi le votazioni e rivela</button>}
         <Toast msg={err} />

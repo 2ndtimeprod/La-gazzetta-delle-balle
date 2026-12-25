@@ -502,6 +502,31 @@ ok((await db.query(`select count(*) c from public.facts where private.fact_ok(st
   ok((await gs(ps, n)).round.phase === 'writing', 'segnalata: il round prosegue');
   await db.exec(`delete from public.fact_reports`); }
 
+// --- Salta il voto (0024): conta come votato, niente punti, fuori dalle pagelle
+{ const ps = await mkRoom(['H', 'A', 'B']); for (const p of ps) await hb(ps, p);
+  await act(ps, 'start_game', ps[0]);
+  const [n, dom, o] = ps, code = n.code;
+  const sp = await act(ps, 'spin', n); if (sp.face === 'Jolly') await act(ps, 'pick_category', n, 'Science');
+  await act(ps, 'start_writing', n);
+  const h = (await gs(ps, n)).round.holes, mk = (t) => Array.from({ length: h }, (_, i) => `${t} ${i}`);
+  await act(ps, 'submit_bluff', dom, mk('Zebra')); await act(ps, 'submit_bluff', o, mk('Cobra'));
+  ok(await fails_with('bad_phase', 'skip_vote', code, dom.player_id, dom.secret), 'salta voto: solo durante il voto');
+  await act(ps, 'advance', n);
+  ok(await fails_with('is_narrator', 'skip_vote', code, n.player_id, n.secret), 'salta voto: il narratore no');
+  ok(await fails_with('unauthorized', 'skip_vote', code, dom.player_id, o.secret), 'salta voto: segreto sbagliato rifiutato');
+  await act(ps, 'skip_vote', dom);
+  const sd = await gs(ps, dom), z = sd.round.options.find((x) => x.mine).id;
+  ok(sd.round.phase === 'voting' && sd.round.voted.includes(dom.player_id) && sd.round.my_vote === null, 'salta voto: conta come votato, si aspettano gli altri');
+  ok(await fails_with('already_voted', 'cast_vote', code, dom.player_id, dom.secret, sd.round.options.find((x) => !x.mine).id), 'salta voto: poi non si vota più');
+  await act(ps, 'cast_vote', o, z);
+  const sr = await gs(ps, n);
+  ok(sr.round.phase === 'reveal' && sr.round.points[dom.player_id] === 1 && !sr.round.points[o.player_id], 'salta voto: il round si chiude e la sua balla prende punti');
+  ok(sr.round.options.every((x) => !x.voters.includes(dom.player_id)), 'salta voto: non compare tra i voti di nessuna card');
+  await act(ps, 'advance', n, 'reveal');
+  await db.query(`update public.rooms set phase = 'finished' where code = $1`, [code]);
+  const f = (await act(ps, 'final_stats', n))[dom.player_id];
+  ok(f.cast === 0 && f.truths === 0 && f.fooled === 1, 'salta voto: fuori dal conto dei voti nelle pagelle'); }
+
 // --- Archivio completo (supabase/seed/facts_all.sql): carico, riesecuzione e filtro per categoria
 await db.exec(readFileSync('supabase/seed/facts_all.sql', 'utf8'));
 await db.exec(readFileSync('supabase/seed/facts_all.sql', 'utf8'));
