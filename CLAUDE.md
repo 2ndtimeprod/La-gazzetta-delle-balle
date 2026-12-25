@@ -71,7 +71,7 @@ Nome dell'app: "Sotto Censura" (decisione di Dom, 21/11/2026; prima "La Gazzetta
 - Edizione della sera (scura): sfondo #0A0A0A, testo #F1E9D8, rosso #D9574B; font Anton, Source Serif 4, IBM Plex Mono.
 - Il Quotidiano (chiara): sfondo #FAF7F0, testo #111111, rosso #9E2A36; font Playfair Display, Inter (pulsanti), Source Serif 4, IBM Plex Mono.
 Mockup di riferimento in `mockups/` e nei canvas di Claude Design. Font inclusi con `@fontsource` (`src/theme/fonts.ts`), niente Google Fonts.
-Anteprime con dati finti solo in `npm run dev` (`src/dev/Anteprima.tsx`): `/?anteprima=home|categoria|edizione|tutorial|lobby|tamburo|tamburo-dark|censura|censurato|scrive|segnalata|segnalata2|narratore|narratore2|lettura|ascolta|vota|rivela|rivela-narratore|spiega|punti|fine|fine-pari|fine-12|fine-zero|fine-senza` (per `categoria`: `&cat=Science`). Stanza di prova con 4 giocatori su un solo telefono: `/?prova` (funziona anche in produzione e nelle anteprime Vercel).
+Anteprime con dati finti solo in `npm run dev` (`src/dev/Anteprima.tsx`): `/?anteprima=home|categoria|edizione|tutorial|lobby|tamburo|tamburo-dark|censura|censurato|scrive|segnalata|segnalata2|narratore|narratore2|lettura|ascolta|vota|saltato|rivela|rivela-narratore|spiega|punti|fine|fine-pari|fine-12|fine-zero|fine-senza` (per `categoria`: `&cat=Science`). Stanza di prova con 4 giocatori su un solo telefono: `/?prova` (funziona anche in produzione e nelle anteprime Vercel).
 
 ## Struttura del repo
 ```
@@ -87,7 +87,8 @@ mockups/     sorgenti dei mockup
 ## Stato
 Aggiornato al 24/12/2026 (archivio v14). Cronologia completa in `docs/STORIA.md`.
 - Gioco completo e provato con gli amici: lobby, tamburo condiviso, censura scelta dal narratore, scrittura con balle in diretta, lettura e correzione, voto, rivelazione, spiegazione, classifica, dibattito, tutorial, stanza di prova. La modalità attuale resta finché non arriva un nuovo feedback.
-- Database: migration 0001-0023 (l'ultima: `0023_fact_reports.sql`, frasi segnalate, da applicare prima del merge). La prossima è la 0024.
+- Database: migration 0001-0024 (l'ultima: `0024_skip_vote.sql`, da applicare prima del merge). La prossima è la 0025.
+- Modalità creatore (25/12): `/?creatore` la accende sul dispositivo (si spegne dalla home) e al voto compare "La so già: salto il voto". Il salto conta come votato (`votes.option_id` null), senza punti per chi salta; le sue balle ne prendono come sempre. Non ancora provata in una partita vera.
 - Tasto temporaneo "Segnala e cambia frase" (24/12): prima di censurare il narratore scarta la frase con un motivo e ne riceve un'altra della stessa categoria. Registro in `fact_reports` (leggibile solo da Supabase); la frase resta fuori da tutte le partite finché `rivista` è false. Le correzioni vanno anche nell'Excel. Per toglierlo: via `ReportFact` da `Censor.tsx`.
 - Segnalazione "troppo simile" del narratore, voto che aspetta tutti, cronometro spento di default, categoria nell'etichetta della notizia: provati da Dom (18/12). L'avviso della segnalazione è a tutto schermo finché non lo si tocca; con più censure il narratore segnala solo quelle da cambiare (non ancora provato su telefono).
 - Restyling "pagina stampata" su tutte le schermate (22/12): controllato con screenshot nelle due edizioni, anche a 320px con 12 giocatori; non ancora provato su telefoni veri. Nessuna migration.

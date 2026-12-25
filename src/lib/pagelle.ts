@@ -10,7 +10,9 @@ const voti = (n: number) => uno(n, 'voto', 'voti');
 
 type Regola = { titolo: string; se: (s: Stats, max: { fooled: number; truths: number }) => boolean; commento: (s: Stats) => string };
 
-const riassunto = (s: Stats) => s.truths
+const riassunto = (s: Stats) => !s.cast
+  ? `Non ha mai votato${s.fooled ? `, ma le sue balle hanno preso ${voti(s.fooled)}` : ''}.`
+  : s.truths
   ? `Ha riconosciuto ${vere(s.truths)} su ${s.cast}${s.fooled ? ` e preso ${voti(s.fooled)} con le sue balle` : ''}.`
   : `Nessuna notizia vera riconosciuta${s.fooled ? `, ${voti(s.fooled)} alle sue balle` : ''}.`;
 

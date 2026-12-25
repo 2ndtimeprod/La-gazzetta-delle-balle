@@ -5,6 +5,7 @@ import Masthead from '../components/Masthead';
 import Toast from '../components/Toast';
 import { openTutorial } from '../components/Tutorial';
 import { creaProva, provaAbilitata } from '../lib/prova';
+import { creatore, spegniCreatore } from '../lib/creatore';
 import { ULTIMORA } from '../data/ultimora';
 
 export default function Home({ onSession, notice }: { onSession: (s: Session) => void; notice?: string }) {
@@ -12,6 +13,7 @@ export default function Home({ onSession, notice }: { onSession: (s: Session) =>
   const [code, setCode] = useState(() => new URLSearchParams(location.search).get('c')?.toUpperCase().slice(0, 4) ?? '');
   const [busy, setBusy] = useState<'' | 'create' | 'join'>('');
   const [err, setErr] = useState('');
+  const [autore, setAutore] = useState(creatore);
 
   const run = async (kind: 'create' | 'join', f: () => Promise<Session>) => {
     setBusy(kind); setErr('');
@@ -48,6 +50,9 @@ export default function Home({ onSession, notice }: { onSession: (s: Session) =>
         <button className={`btn small${busy === 'create' ? ' busy' : ''}`} disabled={!!busy} onClick={() => run('create', () => creaProva(4))}>
           Stanza di prova: 4 giocatori su questo dispositivo
         </button>
+      )}
+      {autore && (
+        <button className="btn small" onClick={() => { spegniCreatore(); setAutore(false); }}>Modalità creatore accesa: tocca per spegnerla</button>
       )}
       <ol className="howto">
         <li><span><b>Il narratore</b> estrae una notizia vera, con una parte censurata.</span></li>
