@@ -19,8 +19,9 @@ export default function Voting({ session, state, refresh }: RoundProps) {
   const [pick, setPick] = useState<number | null>(null);
   const voted = !!r.voted?.includes(me);
   const skipped = voted && r.my_vote == null;
-  const canVote = !isNarrator && !voted;
-  const chosen = r.my_vote ?? (skipped ? null : pick);
+  const canVote = !isNarrator && !skipped; // il voto si cambia finché non hanno votato tutti
+  const chosen = pick ?? r.my_vote ?? null;
+  const same = voted && chosen === r.my_vote;
   const opts = r.options ?? [];
   const letter = (id: number) => LETTERS[opts.findIndex((o) => o.id === id)];
 
@@ -42,12 +43,12 @@ export default function Voting({ session, state, refresh }: RoundProps) {
       <div className="actions">
         {(isNarrator || voted) && <Waiting>Hanno votato {r.voted?.length ?? 0} di {everyone(state)}</Waiting>}
         {canVote && (
-          <button className={`btn primary${busy ? ' busy' : ''}`} disabled={busy || pick == null}
-            onClick={() => run(async () => { await castVote(session, pick!); vibrate([10, 40, 10]); })}>
-            {pick == null ? 'Scegli una risposta' : `Ci credo: voto la ${letter(pick)}`}
+          <button className={`btn primary${busy ? ' busy' : ''}`} disabled={busy || chosen == null || same}
+            onClick={() => run(async () => { await castVote(session, chosen!); vibrate([10, 40, 10]); })}>
+            {chosen == null ? 'Scegli una risposta' : same ? `Hai votato la ${letter(chosen)}: puoi cambiare` : voted ? `Cambio: voto la ${letter(chosen)}` : `Ci credo: voto la ${letter(chosen)}`}
           </button>
         )}
-        {canVote && creatore() && (
+        {canVote && !voted && creatore() && (
           <button className="btn small" disabled={busy} onClick={() => run(() => skipVote(session))}>La so già: salto il voto</button>
         )}
         {canAdvance && <button className="btn small" disabled={busy} onClick={() => run(() => advance(session, 'voting'))}>Chiudi le votazioni e rivela</button>}

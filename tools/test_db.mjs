@@ -24,7 +24,7 @@ const fails_with = async (msg, fn, ...args) => { try { await rpc(fn, ...args); r
   catch (e) { return e.message.includes(msg); } };
 
 // --- Sicurezza: anon non legge i dati segreti
-for (const t of ['facts', 'bluffs', 'votes', 'round_options', 'player_secrets', 'app_config', 'round_points', 'player_presence', 'round_pending', 'fact_reports']) {
+for (const t of ['facts', 'bluffs', 'votes', 'round_options', 'player_secrets', 'app_config', 'round_points', 'player_presence', 'round_pending', 'fact_reports', 'round_bonus']) {
   let denied = false;
   try { await as('anon', `select * from public.${t}`); } catch { denied = true; }
   ok(denied, `anon non può leggere ${t}`);
@@ -139,8 +139,12 @@ const trueText = (await db.query(`select id from public.round_options where is_t
 const bluffOpt = (await db.query(`select id from public.round_options where not is_true and $1 = any(author_ids)`, [others[0].player_id])).rows[0].id;
 ok(await fails_with('own_bluff', 'cast_vote', C, others[0].player_id, others[0].secret, bluffOpt), 'non si vota la propria balla');
 ok(s.round.options.find(o => o.id === Number(bluffOpt)).mine === true, 'la card propria è marcata mine');
-await call('cast_vote', others[0], Number(trueText));
-ok(await fails_with('already_voted', 'cast_vote', C, others[0].player_id, others[0].secret, trueText), 'voto doppio rifiutato');
+const altra = (await db.query(`select id from public.round_options where not is_true and not ($1 = any(author_ids))`, [others[0].player_id])).rows[0].id;
+await call('cast_vote', others[0], Number(altra));
+await call('cast_vote', others[0], Number(trueText)); // ci ripensa
+s = await st(others[0]);
+ok(s.round.phase === 'voting' && s.round.my_vote === Number(trueText) && s.round.vote_count === 1, 'voto cambiato: conta una volta sola e vale l\'ultimo');
+ok(await fails_with('own_bluff', 'cast_vote', C, others[0].player_id, others[0].secret, bluffOpt), 'voto cambiato: mai sulla propria balla');
 await call('cast_vote', others[1], Number(trueText));
 s = await st(host);
 ok(s.round.phase === 'reveal', 'tutti hanno votato: rivelazione');
@@ -526,6 +530,41 @@ ok((await db.query(`select count(*) c from public.facts where private.fact_ok(st
   await db.query(`update public.rooms set phase = 'finished' where code = $1`, [code]);
   const f = (await act(ps, 'final_stats', n))[dom.player_id];
   ok(f.cast === 0 && f.truths === 0 && f.fooled === 1, 'salta voto: fuori dal conto dei voti nelle pagelle'); }
+
+// --- Punti doppi a sorpresa (0025)
+for (const seen of [true, false]) {
+  const ps = await mkRoom(['H', 'A', 'B']); for (const p of ps) await hb(ps, p);
+  await act(ps, 'start_game', ps[0]);
+  const [n, x, y] = ps, code = n.code, t = seen ? 'visto' : 'non visto';
+  const sp = await act(ps, 'spin', n); if (sp.face === 'Jolly') await act(ps, 'pick_category', n, 'Science');
+  await act(ps, 'start_writing', n);
+  const rid = (await gs(ps, n)).round.id, h = (await gs(ps, n)).round.holes, mk = (w) => Array.from({ length: h }, (_, i) => `${w} ${i}`);
+  await db.query(`insert into public.round_bonus (round_id, player_id) values ($1, $2) on conflict (round_id) do update set player_id = $2, seen = false`, [rid, x.player_id]);
+  ok((await gs(ps, x)).round.my_bonus?.seen === false && !(await gs(ps, y)).round.my_bonus && !(await gs(ps, n)).round.my_bonus, `punti doppi (${t}): lo sa solo chi li riceve`);
+  await act(ps, 'see_bonus', y); // chi non ce l'ha non lo attiva
+  ok((await gs(ps, x)).round.my_bonus.seen === false, `punti doppi (${t}): un altro giocatore non li attiva`);
+  if (seen) await act(ps, 'see_bonus', x);
+  await act(ps, 'submit_bluff', x, mk('Zebra')); await act(ps, 'submit_bluff', y, mk('Cobra')); await act(ps, 'advance', n);
+  const sv = await gs(ps, y);
+  ok(!JSON.stringify(sv).includes('bonus_player'), `punti doppi (${t}): al voto gli altri non sanno nulla`);
+  const vera = Number((await db.query(`select id from public.round_options where is_true and round_id = $1`, [rid])).rows[0].id);
+  await act(ps, 'cast_vote', x, vera);
+  await act(ps, 'cast_vote', y, (await gs(ps, x)).round.options.find((o) => o.mine).id);
+  ok(!('bonus_player' in (await gs(ps, y)).round), `punti doppi (${t}): prima di "Mostra a tutti" li vede solo il narratore`);
+  await act(ps, 'advance', n, 'reveal');
+  const s = await gs(ps, y);
+  ok(s.round.points[x.player_id] === (seen ? 3 : 2), `punti doppi (${t}): ${seen ? '2 per il voto preso + 1 per la vera' : 'senza avviso visto i punti restano normali'}`);
+  ok(s.players.find((p) => p.id === x.player_id).score === (seen ? 3 : 2) && s.round.bonus_player === (seen ? x.player_id : null), `punti doppi (${t}): classifica e rivelazione coerenti`);
+  if (seen) { // estrazione: circa un round su 3, mai il narratore
+    let c = 0, narr = 0;
+    for (let i = 0; i < 300; i++) {
+      await db.exec(`delete from public.round_bonus where round_id = ${rid}; update public.rounds set phase = 'picking' where id = ${rid}; update public.rounds set phase = 'writing' where id = ${rid}`);
+      const b = (await db.query(`select player_id from public.round_bonus where round_id = $1`, [rid])).rows[0];
+      if (b) { c++; if (b.player_id === n.player_id) narr++; }
+    }
+    ok(c > 60 && c < 140 && narr === 0, `punti doppi: estratti ${c} volte su 300, mai al narratore`);
+  }
+}
 
 // --- Archivio completo (supabase/seed/facts_all.sql): carico, riesecuzione e filtro per categoria
 await db.exec(readFileSync('supabase/seed/facts_all.sql', 'utf8'));
