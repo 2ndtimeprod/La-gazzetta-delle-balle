@@ -5,6 +5,8 @@
 --    privato: i voti presi dalla sua balla in quel round valgono 2 invece di 1. Il punto per la vera resta 1.
 --    Nessun altro lo sa fino alla rivelazione. Vale solo se l'avviso è stato visto (see_bonus): così un telefono
 --    con la versione vecchia dell'app non raddoppia punti senza dirlo.
+-- 3. start_writing: il narratore può scegliere la durata del cronometro (p_secs: 60, 90 o 120). Senza scelta resta
+--    60 s, 90 con più di 6 parole censurate. Il cronometro riacceso a metà scrittura riparte dalla stessa durata.
 
 create table public.round_bonus (
   round_id bigint primary key references public.rounds(id) on delete cascade,
@@ -190,4 +192,66 @@ begin
     'players', coalesce((select jsonb_agg(jsonb_build_object('id', p.id, 'name', p.name, 'score', p.score,
                 'seat', p.seat_order, 'connected', p.connected, 'debate_used', p.debate_used, 'kicked', p.kicked) order by p.seat_order, p.created_at)
                 from public.players p where p.room_code = v_room.code), '[]'));
+end $$;
+
+-- Come nella 0017, più p_secs. La firma vecchia sparisce, ma chi chiama senza p_secs (app già online) funziona lo stesso.
+drop function public.start_writing(text, uuid, uuid, int[]);
+create function public.start_writing(p_code text, p_player uuid, p_secret uuid, p_censor int[] default null, p_secs int default null) returns void
+language plpgsql security definer set search_path = public, extensions, pg_temp as $$
+declare v_me public.players := private.auth(p_code, p_player, p_secret);
+        v_r public.rounds := private.lock_round(v_me.room_code); v_host uuid; v_p public.round_pending; v_timer boolean;
+        v_f public.facts; v_c jsonb; v_secs int := 60;
+begin
+  if v_r.phase <> 'picking' then return; end if; -- già aperta da un altro client
+  select host_player_id, coalesce((settings->>'timer')::boolean, true) into v_host, v_timer
+    from public.rooms where code = v_r.room_code;
+  if not private.can_lead(v_r, v_me.id) then raise exception 'not_narrator'; end if;
+  if p_censor is not null and cardinality(p_censor) > 0 and v_me.id <> v_r.narrator_id then raise exception 'not_narrator'; end if;
+  select * into v_p from public.round_pending where round_id = v_r.id;
+  if v_p.round_id is null then raise exception 'bad_phase'; end if;
+  if p_censor is not null and cardinality(p_censor) > 0 then
+    select * into v_f from public.facts where id = v_p.fact_id;
+    v_c := private.censor(v_f, p_censor);
+    if (v_c->>'words')::int > 6 then v_secs := 90; end if;
+  end if;
+  if p_secs is not null then
+    if p_secs not in (60, 90, 120) then raise exception 'bad_secs'; end if;
+    v_secs := p_secs;
+  end if;
+  update public.rounds
+     set category = v_p.category, fact_id = v_p.fact_id, phase = 'writing', write_secs = v_secs,
+         frase_custom = v_c->>'frase',
+         truth_custom = case when v_c is null then null else array(select jsonb_array_elements_text(v_c->'parts')) end,
+         deadline_at = case when v_timer then now() + make_interval(secs => v_secs) end
+   where id = v_r.id;
+  delete from public.round_pending where round_id = v_r.id;
+end $$;
+revoke all on function public.start_writing(text, uuid, uuid, int[], int) from public, anon, authenticated;
+grant execute on function public.start_writing(text, uuid, uuid, int[], int) to anon, authenticated;
+
+-- Come nella 0012, ma riparte da write_secs invece che sempre da 60.
+create or replace function public.update_settings(p_code text, p_player uuid, p_secret uuid, p_settings jsonb) returns void
+language plpgsql security definer set search_path = public, extensions, pg_temp as $$
+declare v_me public.players := private.auth(p_code, p_player, p_secret);
+        v_r public.rounds := private.lock_round(v_me.room_code); v_room public.rooms; v_timer boolean;
+begin
+  select * into v_room from public.rooms where code = v_me.room_code for update;
+  if v_room.host_player_id <> v_me.id then raise exception 'not_host'; end if;
+  if v_room.phase = 'finished' then raise exception 'game_started'; end if;
+  if v_room.phase <> 'lobby' and p_settings ?| array['giri', 'dark', 'estremi', 'dibattito'] then raise exception 'game_started'; end if;
+  v_timer := coalesce((p_settings->>'timer')::boolean, (v_room.settings->>'timer')::boolean, true);
+  update public.rooms set settings = jsonb_build_object(
+    'giri', least(3, greatest(1, coalesce((p_settings->>'giri')::int, (settings->>'giri')::int))),
+    'dark', coalesce((p_settings->>'dark')::boolean, (settings->>'dark')::boolean),
+    'estremi', coalesce((p_settings->>'estremi')::boolean, (settings->>'estremi')::boolean),
+    'timer', v_timer,
+    'dibattito', coalesce((p_settings->>'dibattito')::boolean, (v_room.settings->>'dibattito')::boolean, true))
+   where code = v_me.room_code;
+  if v_room.phase = 'playing' and v_r.phase = 'writing' then
+    if not v_timer then
+      update public.rounds set deadline_at = null where id = v_r.id;
+    elsif v_r.deadline_at is null then
+      update public.rounds set deadline_at = now() + make_interval(secs => v_r.write_secs) where id = v_r.id;
+    end if;
+  end if;
 end $$;

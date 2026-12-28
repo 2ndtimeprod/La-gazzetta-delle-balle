@@ -26,7 +26,7 @@ const SLIDES: Slide[] = [
   },
   {
     kicker: '3 · Scrivi', title: 'Riempi le censure con una balla',
-    body: <>Tutti gli altri <u className="hl">inventano il pezzo mancante più credibile possibile</u>. Con cronometro acceso avete <u className="hl">fino a 90 secondi</u>; senza cronometro <u className="hl">non c'è limite di tempo</u>.</>,
+    body: <>Tutti gli altri <u className="hl">inventano il pezzo mancante più credibile possibile</u>. Con cronometro acceso avete <u className="hl">60, 90 o 120 secondi</u>, li sceglie il narratore; senza cronometro <u className="hl">non c'è limite di tempo</u>.</>,
     art: <div className="tu-art"><p className="tu-sent">Il Furby fu vietato all'NSA perché temeva che <span className="gap" />.</p></div>,
   },
   {

@@ -294,6 +294,19 @@ await db.exec(`delete from public.rooms where code in (${fill})`);
   ok(s2.round.phase === 'scores' && (await gs(ps, ps[2])).round.deadline_at !== null, 'timer riacceso: il round dopo ha la scadenza');
 }
 
+// --- Durata del cronometro scelta dal narratore (0025)
+{ const ps = await mkRoom(['H', 'A', 'B']), n = ps[0];
+  await act(ps, 'update_settings', n, JSON.stringify({ timer: true })); await act(ps, 'start_game', n);
+  const sp = await act(ps, 'spin', n); if (sp.face === 'Jolly') await act(ps, 'pick_category', n, 'Science');
+  ok(await fails_with('bad_secs', 'start_writing', n.code, n.player_id, n.secret, null, 45), 'durata: solo 60, 90 o 120');
+  await act(ps, 'start_writing', n, null, 120);
+  const left = (s) => (Date.parse(s.round.deadline_at) - Date.parse(s.now)) / 1000;
+  const s1 = await gs(ps, ps[1]);
+  ok(s1.round.write_secs === 120 && left(s1) > 115 && left(s1) <= 120, 'durata: 120 secondi scelti dal narratore');
+  await act(ps, 'update_settings', n, JSON.stringify({ timer: false })); await act(ps, 'update_settings', n, JSON.stringify({ timer: true }));
+  ok(left(await gs(ps, ps[1])) > 115, 'durata: riacceso a metà scrittura riparte dalla durata scelta');
+}
+
 // --- Filtro fatti
 await db.exec(`update public.app_config set value='verified' where key='fact_filter'`);
 ok((await db.query(`select count(*) c from public.facts where private.fact_ok(stato)`)).rows[0].c < 35, 'filtro "verified" attivo');

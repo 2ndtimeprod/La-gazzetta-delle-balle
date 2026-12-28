@@ -54,6 +54,7 @@ const MESSAGES: Record<string, string> = {
   still_close: 'È ancora troppo simile: cambiala di più.',
   duplicate: 'Troppo simile a una risposta: scrivine una diversa.',
   bad_text: 'Testo non valido (1-80 caratteri).',
+  bad_secs: 'Il cronometro può durare 60, 90 o 120 secondi.',
   bad_parts: 'Compila tutti i campi.',
   already_voted: 'Hai già votato.',
   own_bluff: 'Non puoi votare la tua balla.',
@@ -100,7 +101,8 @@ export const kickPlayer = (s: Session, target: string) => rpc<void>('kick_player
 export const deleteRoom = (s: Session) => rpc<void>('delete_room', who(s));
 export const updateSettings = (s: Session, p: Partial<Settings>) => rpc<void>('update_settings', { ...who(s), p_settings: p });
 export const spin = (s: Session) => rpc<{ face: string }>('spin', who(s));
-export const startWriting = (s: Session, censor?: number[]) => rpc<void>('start_writing', { ...who(s), p_censor: censor ?? null });
+// secs: durata del cronometro scelta dal narratore (60, 90, 120); senza, decide il server
+export const startWriting = (s: Session, censor?: number[], secs?: number) => rpc<void>('start_writing', { ...who(s), p_censor: censor ?? null, ...(secs ? { p_secs: secs } : {}) });
 export type ReportReason = 'poco_interessante' | 'scritta_male' | 'poco_strana' | 'altro';
 // Scarta la frase estratta; false = segnalata ma la categoria non ne ha altre, resta la stessa.
 export const reportFact = (s: Session, motivo: ReportReason) => rpc<boolean>('report_fact', { ...who(s), p_motivo: motivo });

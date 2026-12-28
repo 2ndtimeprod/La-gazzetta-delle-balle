@@ -52,3 +52,4 @@ Cronologia completa delle sessioni, spostata da CLAUDE.md il 18/12/2026. Le voci
   Il salto non è protetto da un segreto, perché non dà vantaggi. Nelle pagelle chi non ha mai votato non risulta più "nessuna notizia vera riconosciuta".
 - 28/12/2026 (appunti di Dom): migration `0025_change_vote_double_points.sql` (da applicare prima del merge). `cast_vote` sostituisce il voto precedente; `round_bonus` estrae i punti doppi con un trigger all'apertura della scrittura (un round su 3) e valgono solo dopo `see_bonus`, così un telefono con l'app vecchia non raddoppia punti senza dirlo.
   Il testo della balla rifiutata è uguale per la vera e per un'altra balla. "Punteggiatura", negli appunti, è stata lasciata perdere da Dom.
+  Nella stessa migration `start_writing` accetta `p_secs` (60, 90, 120) e il cronometro riacceso a metà scrittura riparte da quella durata, non più da 60 s.
