@@ -33,13 +33,14 @@ export default function Reveal({ session, state, refresh }: RoundProps) {
         <ul className="lies">
           {lies.map((o, i) => {
             const v = o.voters ?? [];
+            const doppi = !!r.bonus_player && !!o.authors?.includes(r.bonus_player);
             return (
               <li key={o.id} className={v.length ? 'hit' : ''} style={{ animationDelay: `${i * step}s` }}>
                 <b>{o.parts.join(' · ')}</b>
                 <div className="rv-row">
-                  <span>di {names(o.authors).join(', ')}</span>
+                  <span>di {names(o.authors).join(', ')}{doppi && <b className="rv-doppi">punti doppi</b>}</span>
                   {v.length
-                    ? <><span className="rv-who">{faces(v)}{v.length > 1 ? 'ci cascano' : 'ci casca'} {names(v).join(', ')}</span><span className="plus">+{v.length}</span></>
+                    ? <><span className="rv-who">{faces(v)}{v.length > 1 ? 'ci cascano' : 'ci casca'} {names(v).join(', ')}</span><span className="plus">+{v.length * (doppi ? 2 : 1)}</span></>
                     : <span>nessuno ci casca</span>}
                 </div>
               </li>

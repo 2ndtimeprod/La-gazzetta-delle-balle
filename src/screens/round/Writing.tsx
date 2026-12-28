@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { closeWriting, submitBluff } from '../../lib/api';
+import { closeWriting, seeBonus, submitBluff } from '../../lib/api';
 import { CATEGORIE, everyone, needed, roles, type RoundProps } from '../../lib/round';
 import { useAct } from '../../lib/useAct';
 import { useCountdown } from '../../lib/useCountdown';
@@ -51,6 +51,21 @@ export default function Writing({ session, state, refresh }: RoundProps) {
   const fixKey = toFix.join(',');
   useEffect(() => { setAlertOn(flagged); if (flagged) vibrate([20, 60, 20]); }, [flagged, fixKey]);
 
+  // Balla rifiutata perché troppo simile: stesso avviso a tutto schermo, senza dire a quale risposta somiglia.
+  const [rejected, setRejected] = useState(false);
+  const send = async () => {
+    try { await submitBluff(session, parts); vibrate(12); }
+    catch (e) {
+      if (['too_close', 'duplicate', 'still_close'].includes((e as Error).cause as string)) { setRejected(true); vibrate([20, 60, 20]); }
+      throw e;
+    }
+  };
+  // Punti doppi: avviso privato all'arrivo della frase; valgono da quando lo si chiude.
+  const bonus = !isNarrator && !!r.my_bonus;
+  const [bonusRead, setBonusRead] = useState(false);
+  const closeBonus = () => { setBonusRead(true); seeBonus(session).then(refresh, () => setBonusRead(false)); };
+  useEffect(() => { if (bonus && !r.my_bonus!.seen) vibrate([20, 60, 20]); }, [bonus]); // eslint-disable-line react-hooks/exhaustive-deps
+
   // Allo scadere chiunque chiude la scrittura (il server accetta solo dopo la scadenza).
   useEffect(() => {
     if (r.deadline_at && left === 0 && !closed.current) { closed.current = true; closeWriting(session).then(refresh, refresh); }
@@ -81,7 +96,8 @@ export default function Writing({ session, state, refresh }: RoundProps) {
         </>
       ) : (
         <>
-          <div className="news" data-label={`Notizia vera, censurata${cat ? ' · ' + cat : ''}`}><Sentence frase={r.frase!} parts={sent && same ? r.my_bluff! : undefined} censor={r.custom} /></div>
+          <div className="news"><p className="news-top"><span>Notizia vera, censurata</span>{cat && <b>{cat}</b>}</p><Sentence frase={r.frase!} parts={sent && same ? r.my_bluff! : undefined} censor={r.custom} /></div>
+          {bonus && (r.my_bonus!.seen || bonusRead) && <p className="flag-note"><b>Punti doppi:</b> in questo round ogni voto alla tua balla vale 2. Non dirlo a nessuno.</p>}
           {flagged && (
             <p className="flag-note" role="alert"><b>Il narratore ti chiede di cambiare {what}:</b> somiglia troppo a un'altra risposta. Finché non la cambi la balla non è consegnata.</p>
           )}
@@ -100,12 +116,21 @@ export default function Writing({ session, state, refresh }: RoundProps) {
         </>
       )}
 
-      {alertOn && !isNarrator && <FlagAlert what={what} onClose={() => setAlertOn(false)} />}
+      {alertOn && !isNarrator ? (
+        <FlagAlert kicker="Dal narratore" title={`Cambia ${what}`} cta="Ho capito, la cambio" onClose={() => setAlertOn(false)}>
+          Somiglia troppo a un'altra risposta. Finché non la cambi la balla non è consegnata.</FlagAlert>
+      ) : rejected ? (
+        <FlagAlert kicker="Non è andata in stampa" title="Cambia la tua balla" cta="Ho capito, la cambio" onClose={() => setRejected(false)}>
+          Troppo simile a una risposta. {sent && !flagged ? 'Per ora resta quella che avevi mandato prima.' : 'Non è stata consegnata: scrivine una diversa e rimandala.'}</FlagAlert>
+      ) : bonus && !r.my_bonus!.seen && !bonusRead && (
+        <FlagAlert kicker="Riservato a te" title="Punti doppi" cta="Ho capito, acqua in bocca" onClose={closeBonus}>
+          In questo round ogni voto alla tua balla vale 2 punti invece di 1. Gli altri lo scopriranno solo alla rivelazione.</FlagAlert>
+      )}
       <div className="actions">
-        <div className="progress"><span className="label">Balle consegnate</span><Pips done={r.bluff_count} total={total} />{r.bluff_count < total && <i className="live" />}</div>
+        {(isNarrator || canAdvance) && <div className="progress"><span className="label">Balle consegnate</span><Pips done={r.bluff_count} total={total} />{r.bluff_count < total && <i className="live" />}</div>}
         {!isNarrator && (
           <button className={`btn primary${busy ? ' busy' : ''}`} disabled={busy || !ready || same || !fixed}
-            onClick={() => run(async () => { await submitBluff(session, parts); vibrate(12); })}>
+            onClick={() => run(send)}>
             {flagged ? (!fixed ? `Prima cambia ${what}` : 'Manda la nuova balla') : sent ? (same ? 'Consegnata: puoi ancora cambiarla' : 'Correggi la balla') : 'Manda in stampa'}
           </button>
         )}

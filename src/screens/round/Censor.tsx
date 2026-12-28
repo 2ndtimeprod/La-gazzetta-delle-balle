@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { startWriting } from '../../lib/api';
 import { archiveHole, censorPreview } from '../../lib/censor';
-import { CATEGORIE, type RoundProps } from '../../lib/round';
+import { CATEGORIE, timerOn, type RoundProps } from '../../lib/round';
 import { useAct } from '../../lib/useAct';
 import { vibrate } from '../../lib/drum';
 import RoundHeader from '../../components/RoundHeader';
@@ -29,6 +29,9 @@ export default function Censor({ session, state, refresh, onDone }: RoundProps &
   useEffect(() => { window.scrollTo(0, 0); }, []); // anche quando arriva una frase nuova
   const pv = censorPreview(tokens, sel);
   const isArchive = sel.size === archive.size && [...sel].every((i) => archive.has(i));
+  const timer = timerOn(state);
+  const [scelta, setScelta] = useState<number | null>(null); // durata toccata dal narratore; senza, 60 o 90 secondi in base alle parole
+  const secs = scelta ?? (pv.words > 6 && !isArchive ? 90 : 60);
   const problem = sel.size === 0 ? 'Tocca almeno una parola da censurare'
     : !pv.kept ? 'Lascia almeno una parola visibile'
     : pv.holes > 3 ? `${pv.holes} censure: al massimo 3, unisci le parole censurate` : '';
@@ -38,7 +41,7 @@ export default function Censor({ session, state, refresh, onDone }: RoundProps &
     setSel(n); vibrate(5);
   };
   const publish = () => run(async () => {
-    await startWriting(session, isArchive ? undefined : [...sel].sort((a, b) => a - b));
+    await startWriting(session, isArchive ? undefined : [...sel].sort((a, b) => a - b), timer ? secs : undefined);
     vibrate(12); onDone();
   });
 
@@ -67,9 +70,16 @@ export default function Censor({ session, state, refresh, onDone }: RoundProps &
         <span className="label">Gli altri vedranno</span>
         <Sentence frase={pv.frase} quote censor />
         <span className={`censor-count${problem ? ' bad' : ''}`}>
-          {problem || `${pv.words} ${pv.words === 1 ? 'parola censurata' : 'parole censurate'} · ${pv.holes} ${pv.holes === 1 ? 'censura' : 'censure'}${pv.words > 6 && !isArchive ? ' · 90 secondi per scrivere' : ''}`}
+          {problem || `${pv.words} ${pv.words === 1 ? 'parola censurata' : 'parole censurate'} · ${pv.holes} ${pv.holes === 1 ? 'censura' : 'censure'}`}
         </span>
       </div>
+      {timer && (
+        <div className="rules-row"><b>Secondi per scrivere</b>
+          <div className="seg">
+            {[60, 90, 120].map((n) => <button key={n} className={secs === n ? 'on' : ''} aria-pressed={secs === n} disabled={busy} onClick={() => { setScelta(n); vibrate(5); }}>{n}</button>)}
+          </div>
+        </div>
+      )}
       <div className="actions">
         <button className={`btn primary${busy ? ' busy' : ''}`} disabled={busy || !!problem} onClick={publish}>Manda in stampa</button>
         <Toast msg={err} />

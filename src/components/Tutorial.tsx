@@ -26,24 +26,24 @@ const SLIDES: Slide[] = [
   },
   {
     kicker: '3 · Scrivi', title: 'Riempi le censure con una balla',
-    body: <>Tutti gli altri <u className="hl">inventano il pezzo mancante più credibile possibile</u>. Con cronometro acceso avete <u className="hl">fino a 90 secondi</u>; senza cronometro <u className="hl">non c'è limite di tempo</u>.</>,
+    body: <>Tutti gli altri <u className="hl">inventano il pezzo mancante più credibile possibile</u>. Con cronometro acceso avete <u className="hl">60, 90 o 120 secondi</u>, li sceglie il narratore; senza cronometro <u className="hl">non c'è limite di tempo</u>.</>,
     art: <div className="tu-art"><p className="tu-sent">Il Furby fu vietato all'NSA perché temeva che <span className="gap" />.</p></div>,
   },
   {
     kicker: 'Attenzione', title: 'Non devi indovinare. Devi ingannare.',
-    body: <><u className="hl">Scrivere la risposta vera non serve a niente</u>: se la tua balla è uguale o troppo simile alla vera <u className="hl">viene rifiutata e devi riscriverla</u>. Se pensi di saperla, tienitela per il voto.</>,
+    body: <><u className="hl">Scrivere la risposta vera non serve a niente</u>: se la tua balla è uguale o troppo simile a una delle risposte, vera compresa, <u className="hl">viene rifiutata e devi riscriverla</u>. Se pensi di saperla, tienitela per il voto.</>,
     art: <div className="tu-art"><span className="tu-stamp">Troppo simile</span></div>,
   },
   {
     kicker: '4 · Vota', title: 'Trova la notizia vera',
-    body: <>Il narratore riceve le risposte di tutti e <u className="hl">può correggere maiuscole e refusi</u>, qualora necessario. Poi legge ad alta voce tutte le risposte mescolate, vera compresa, e le manda a tutti i giocatori, che <u className="hl">votano quella che credono vera</u>. <u className="hl">La tua balla non la puoi votare</u>.</>,
+    body: <>Il narratore riceve le risposte di tutti e <u className="hl">può correggere maiuscole e refusi</u>, qualora necessario. Poi legge ad alta voce tutte le risposte mescolate, vera compresa, e le manda a tutti i giocatori, che <u className="hl">votano quella che credono vera</u>. <u className="hl">La tua balla non la puoi votare</u>; il voto si può cambiare finché non hanno votato tutti.</>,
     art: <div className="tu-art tu-letters"><i>A</i><i className="on">B</i><i>C</i><i>D</i></div>,
   },
   {
     kicker: '5 · Punti', title: 'Si vince in due modi',
-    body: <>Finiti i voti <u className="hl">il narratore li rivela a voce alta</u>. <u className="hl"><b>+1</b> se voti la risposta vera</u>. <u className="hl"><b>+1</b> per ogni giocatore che vota la tua balla</u>. Due balle uguali non sono ammesse: <u className="hl">se qualcuno ha già scritto la stessa cosa, la tua balla non viene accettata</u>.</>,
+    body: <>Finiti i voti <u className="hl">il narratore li rivela a voce alta</u>. <u className="hl"><b>+1</b> se voti la risposta vera</u>. <u className="hl"><b>+1</b> per ogni giocatore che vota la tua balla</u>. Ogni tanto, a sorpresa, un avviso privato <u className="hl">raddoppia i voti presi dalla tua balla</u> in quel round. Due balle uguali non sono ammesse: <u className="hl">se qualcuno ha già scritto la stessa cosa, la tua balla non viene accettata</u>.</>,
     art: <div className="tu-art tu-points"><span>+1</span><span>+1</span><span>+1</span></div>,
-    extra: <div className="tu-shot"><div className="tu-field">la Torre Eiffel</div><div className="tu-err">Un altro giocatore ha già scritto una risposta uguale: scrivine una diversa.</div></div>,
+    extra: <div className="tu-shot"><div className="tu-field">la Torre Eiffel</div><div className="tu-err">Troppo simile a una risposta: scrivine una diversa.</div></div>,
   },
   {
     kicker: 'Mossa speciale', title: 'Il dibattito',

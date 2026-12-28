@@ -18,6 +18,7 @@ export type RoundState = {
   custom?: boolean; write_secs?: number; pending?: boolean; pending_category?: string; tokens?: Token[];
   frase?: string; holes?: number; truth?: string[]; spiegazione?: string;
   my_bluff?: string[] | null; my_flagged?: boolean; my_flag_parts?: number[] | null; submitted?: string[];
+  my_bonus?: { seen: boolean } | null; bonus_player?: string | null; // punti doppi: in privato durante la mano, a tutti alla rivelazione
   options?: Option[]; option_count?: number; voted?: string[]; my_vote?: number | null; points?: Record<string, number>;
 };
 // Statistiche di fine partita (final_stats): voti dati, notizie vere riconosciute, balle scritte, voti presi, balla più creduta.
@@ -43,15 +44,17 @@ const MESSAGES: Record<string, string> = {
   unauthorized: 'Sessione non valida.',
   not_narrator: 'Solo il narratore può farlo.',
   bad_phase: 'Azione non possibile in questa fase.',
-  too_close: 'Troppo simile alla risposta vera: riscrivila.',
+  // stesso testo per too_close (la vera) e duplicate (un'altra balla): se fossero diversi si capirebbe qual è la vera
+  too_close: 'Troppo simile a una risposta: scrivine una diversa.',
   edit_too_far: 'Correzione troppo diversa da quello che ha scritto il giocatore: solo maiuscole, accenti e refusi.',
   bad_censor: 'Si possono censurare solo parole.',
   nothing_kept: 'Lascia almeno una parola visibile.',
   too_many_holes: 'Al massimo 3 censure: unisci le parole censurate.',
   edit_true: 'La risposta vera non si corregge.',
   still_close: 'È ancora troppo simile: cambiala di più.',
-  duplicate: 'Un altro giocatore ha già scritto una risposta uguale: scrivine una diversa.',
+  duplicate: 'Troppo simile a una risposta: scrivine una diversa.',
   bad_text: 'Testo non valido (1-80 caratteri).',
+  bad_secs: 'Il cronometro può durare 60, 90 o 120 secondi.',
   bad_parts: 'Compila tutti i campi.',
   already_voted: 'Hai già votato.',
   own_bluff: 'Non puoi votare la tua balla.',
@@ -65,7 +68,7 @@ const MESSAGES: Record<string, string> = {
 
 async function rpc<T>(fn: string, args: Record<string, unknown>): Promise<T> {
   const { data, error } = await supabase.rpc(fn, args);
-  if (error) throw new Error(MESSAGES[error.message] ?? error.message);
+  if (error) throw new Error(MESSAGES[error.message] ?? error.message, { cause: error.message });
   return data as T;
 }
 
@@ -98,7 +101,8 @@ export const kickPlayer = (s: Session, target: string) => rpc<void>('kick_player
 export const deleteRoom = (s: Session) => rpc<void>('delete_room', who(s));
 export const updateSettings = (s: Session, p: Partial<Settings>) => rpc<void>('update_settings', { ...who(s), p_settings: p });
 export const spin = (s: Session) => rpc<{ face: string }>('spin', who(s));
-export const startWriting = (s: Session, censor?: number[]) => rpc<void>('start_writing', { ...who(s), p_censor: censor ?? null });
+// secs: durata del cronometro scelta dal narratore (60, 90, 120); senza, decide il server
+export const startWriting = (s: Session, censor?: number[], secs?: number) => rpc<void>('start_writing', { ...who(s), p_censor: censor ?? null, ...(secs ? { p_secs: secs } : {}) });
 export type ReportReason = 'poco_interessante' | 'scritta_male' | 'poco_strana' | 'altro';
 // Scarta la frase estratta; false = segnalata ma la categoria non ne ha altre, resta la stessa.
 export const reportFact = (s: Session, motivo: ReportReason) => rpc<boolean>('report_fact', { ...who(s), p_motivo: motivo });
@@ -107,6 +111,8 @@ export const submitBluff = (s: Session, parts: string[]) => rpc<void>('submit_bl
 export const closeWriting = (s: Session) => rpc<void>('close_writing', who(s));
 export const startDebate = (s: Session) => rpc<void>('start_debate', who(s));
 export const castVote = (s: Session, option: number) => rpc<void>('cast_vote', { ...who(s), p_option: option });
+// Avviso dei punti doppi letto: da qui valgono.
+export const seeBonus = (s: Session) => rpc<void>('see_bonus', who(s));
 // Passa il voto (solo modalità creatore): conta come votato, senza punti.
 export const skipVote = (s: Session) => rpc<void>('skip_vote', who(s));
 // `from`: la fase vista sullo schermo; se nel frattempo è cambiata il server non fa nulla (niente salti da doppio tocco).
