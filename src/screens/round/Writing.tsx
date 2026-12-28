@@ -96,7 +96,7 @@ export default function Writing({ session, state, refresh }: RoundProps) {
         </>
       ) : (
         <>
-          <div className="news" data-label={`Notizia vera, censurata${cat ? ' · ' + cat : ''}`}><Sentence frase={r.frase!} parts={sent && same ? r.my_bluff! : undefined} censor={r.custom} /></div>
+          <div className="news"><p className="news-top"><span>Notizia vera, censurata</span>{cat && <b>{cat}</b>}</p><Sentence frase={r.frase!} parts={sent && same ? r.my_bluff! : undefined} censor={r.custom} /></div>
           {bonus && (r.my_bonus!.seen || bonusRead) && <p className="flag-note"><b>Punti doppi:</b> in questo round ogni voto alla tua balla vale 2. Non dirlo a nessuno.</p>}
           {flagged && (
             <p className="flag-note" role="alert"><b>Il narratore ti chiede di cambiare {what}:</b> somiglia troppo a un'altra risposta. Finché non la cambi la balla non è consegnata.</p>
